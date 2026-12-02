@@ -63,7 +63,7 @@
       top: 68px;
       left: 50%;
       transform: translateX(-50%) translateY(-10px);
-      z-index: 300;
+      z-index: 350;
       background: #0f172a;
       color: #fff;
       padding: 9px 16px;
@@ -427,145 +427,220 @@
     }
     .qk-row strong { color: var(--primary-dark); }
 
-    /* Screenshot-Ready Result Card */
+    /* ============================================================
+       V6 MOBILE-FIRST SCREENSHOT-OPTIMIZED RESULT CARD
+       ============================================================ */
     .result-section {
       margin-bottom: 18px;
-      scroll-margin-top: 72px;
+      scroll-margin-top: 66px;
     }
     .score-shot-card {
-      background: linear-gradient(145deg, #172554 0%, #1d4ed8 60%, #0369a1 100%);
+      background: linear-gradient(148deg, #0f172a 0%, #1e3a8a 45%, #0369a1 100%);
       color: #fff;
       border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.25);
+      padding: 16px 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
       border: 1px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .score-shot-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      pointer-events: none;
     }
     .shot-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
     }
     .shot-org {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.45px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       opacity: 0.92;
     }
     .shot-code-pill {
       background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 3px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 11.8px;
-      font-weight: 700;
+      font-size: 11.2px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
     }
     .shot-hero {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .shot-score-block {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
     }
     .score-big {
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.5px;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.8px;
+      font-variant-numeric: tabular-nums;
     }
-    .score-big span {
-      font-size: 16px;
+    .score-max {
+      font-size: 15px;
       font-weight: 600;
-      opacity: 0.85;
+      opacity: 0.82;
+    }
+    .shot-hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
     }
     .grade-chip {
       display: inline-flex;
       align-items: center;
-      padding: 5px 13px;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.8px;
       font-weight: 800;
       background: #fef08a;
       color: #713f12;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
     }
     .grade-chip.good { background: #bbf7d0; color: #14532d; }
     .grade-chip.mid { background: #fde68a; color: #78350f; }
     .grade-chip.low { background: #fecaca; color: #7f1d1d; }
+    .shot-attempt-sub {
+      font-size: 11.5px;
+      opacity: 0.85;
+      font-weight: 600;
+    }
 
+    /* Compact 3-line student info grid (stays 2-col on mobile so never tall) */
     .shot-student-box {
-      background: rgba(15, 23, 42, 0.24);
+      background: rgba(15, 23, 42, 0.30);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 11px;
-      padding: 10px 13px;
-      margin-bottom: 11px;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 14px;
-      font-size: 13.2px;
+      gap: 5px 10px;
+      font-size: 12.8px;
+      line-height: 1.35;
     }
-    @media (max-width: 520px) {
-      .shot-student-box { grid-template-columns: 1fr; font-size: 13px; }
-      .score-big { font-size: 34px; }
+    .shot-kv-full {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 5px;
+      margin-bottom: 1px;
+      font-size: 13.8px;
     }
-    .shot-kv span { opacity: 0.78; margin-right: 4px; }
-    .shot-kv strong { font-weight: 700; }
+    .shot-kv {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shot-kv span { opacity: 0.76; margin-right: 4px; font-weight: 500; }
+    .shot-kv strong { font-weight: 700; word-break: break-word; }
 
+    /* Compact 3-part breakdown: 3 cols on desktop, compact 3-row table on mobile */
     .shot-breakdown {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 11px;
-    }
-    @media (max-width: 560px) {
-      .shot-breakdown { grid-template-columns: 1fr; }
+      gap: 7px;
+      margin-bottom: 9px;
     }
     .rb-box {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.20);
       border-radius: 9px;
-      padding: 8px 11px;
-      font-size: 12.2px;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2px;
     }
-    .rb-box strong { display: block; font-size: 14.5px; margin-top: 2px; }
+    .rb-lbl { opacity: 0.85; font-weight: 600; }
+    .rb-val { font-size: 13.8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 580px) {
+      .score-shot-card { padding: 13px 13px; border-radius: 14px; }
+      .score-big { font-size: 35px; }
+      .shot-student-box { font-size: 12.2px; padding: 7px 10px; gap: 4px 8px; }
+      .shot-kv-full { font-size: 13.5px; }
+      .shot-breakdown {
+        grid-template-columns: 1fr;
+        gap: 0;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.20);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .rb-box {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 0;
+        padding: 6px 10px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .rb-box:last-child { border-bottom: none; }
+      .rb-lbl { font-size: 12px; white-space: nowrap; }
+      .rb-val { font-size: 12.6px; text-align: right; }
+    }
 
     .shot-audit-strip {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px 12px;
-      font-size: 11.8px;
+      gap: 4px 10px;
+      font-size: 11.4px;
       opacity: 0.94;
-      padding-top: 9px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.25);
+      padding-top: 7px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.24);
     }
     .leave-warn-pill {
-      background: rgba(245, 158, 11, 0.32);
-      border: 1px solid rgba(252, 211, 77, 0.65);
-      padding: 1px 7px;
+      background: rgba(245, 158, 11, 0.34);
+      border: 1px solid rgba(252, 211, 77, 0.72);
+      padding: 1px 6px;
       border-radius: 5px;
-      font-weight: 700;
+      font-weight: 800;
+      color: #fef3c7;
     }
     .verify-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: rgba(255, 255, 255, 0.16);
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 5px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
     .sync-status-bar {
-      margin-top: 10px;
-      padding: 7px 11px;
+      margin-top: 8px;
+      padding: 6px 10px;
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -575,28 +650,82 @@
       background: rgba(255, 255, 255, 0.13);
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    .sync-status-bar.sync-ok { background: rgba(22, 163, 74, 0.28); border-color: rgba(134, 239, 172, 0.55); }
-    .sync-status-bar.sync-err { background: rgba(220, 38, 38, 0.30); border-color: rgba(252, 165, 165, 0.55); }
+    .sync-status-bar.sync-ok { background: rgba(22, 163, 74, 0.30); border-color: rgba(134, 239, 172, 0.58); }
+    .sync-status-bar.sync-err { background: rgba(220, 38, 38, 0.32); border-color: rgba(252, 165, 165, 0.58); }
     .btn-retry-sync {
       background: #fff;
       color: #1e3a8a;
       border: none;
       border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 12px;
+      padding: 3px 10px;
+      font-size: 11.8px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .result-actions-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
       margin-top: 10px;
     }
-    .result-actions-bar .btn {
-      flex: 1 1 140px;
+    .result-actions-bar .btn-shot-primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
     }
+    .result-actions-bar .btn-shot-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Full-Screen Screenshot & Save PNG Modal */
+    .shot-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: rgba(2, 6, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+    .shot-modal-inner {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .shot-modal-tip {
+      color: #cbd5e1;
+      font-size: 12.2px;
+      text-align: center;
+      margin: 0;
+    }
+    .shot-png-preview {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+    .shot-modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .shot-modal-btns .btn-close-shot {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .shot-modal-btns .btn-close-shot:hover { background: rgba(255, 255, 255, 0.22); }
 
     /* Section Header */
     .part-header {
@@ -1310,7 +1439,7 @@
     }
 
     @media print {
-      .topbar, .sidebar, .mobile-dock, .drawer-backdrop, .toast, .gv-toolbar, .student-card, .btn-sol-toggle, .btn-flag, .result-section { display: none !important; }
+      .topbar, .sidebar, .mobile-dock, .drawer-backdrop, .shot-modal-backdrop, .toast, .gv-toolbar, .student-card, .btn-sol-toggle, .btn-flag, .result-section { display: none !important; }
       body { background: #fff; padding-bottom: 0; }
       .layout { display: block; margin: 0; padding: 0; }
       .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
@@ -1470,9 +1599,22 @@
     </div>
   </div>
 
+  <!-- Full-Screen Mobile Screenshot & PNG Export Modal -->
+  <div id="shotModal" class="shot-modal-backdrop hidden" onclick="if (event.target === this) closeShotModal();">
+    <div class="shot-modal-inner" role="dialog" aria-modal="true" aria-label="Phiếu điểm chụp màn hình">
+      <p class="shot-modal-tip">📸 Chụp màn hình này hoặc nhấn giữ vào ảnh để Lưu vào máy gửi Zalo</p>
+      <img id="shotPngPreview" class="shot-png-preview" alt="Phiếu kết quả bài thi" />
+      <div class="shot-modal-btns">
+        <button type="button" class="btn btn-primary" onclick="downloadScorePng()">⬇ Tải ảnh PNG</button>
+        <button type="button" class="btn btn-outline" onclick="copyResultText()">📋 Sao chép chữ</button>
+        <button type="button" class="btn btn-close-shot" onclick="closeShotModal()">Đóng để xem lời giải</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // CẤU HÌNH CHUẨN v5 – ĐÃ GẮN SẴN LINK GOOGLE APPS SCRIPT THU ĐIỂM TỰ ĐỘNG
+    // CẤU HÌNH CHUẨN v6 – KHUÔN MẪU HOÀN CHỈNH CHO BỘ ĐỀ ÔN TN THPT
     // =========================================================================
     const EXAM_CONFIG = {
       sheetWebhookUrl: "https://script.google.com/macros/s/AKfycbxpwYr7dwpY2UGCOgAtCSM75p0eucKYIQxdjj_YlsNNojP5MB8pXGNFgnoPNBcoxw/exec",
@@ -1481,16 +1623,16 @@
       allowPause: false,          // false = bản HS không cho tạm dừng đồng hồ thi; true = cho phép tạm dừng
       trackTabLeave: true,        // true = ghi nhận số lần & tổng thời gian rời màn hình gửi về Google Sheets
       warnOnReturnLeave: true,    // true = hiện nhắc nhẹ khi HS quay lại sau khi rời màn hình
-      storageKey: "DE0109_state_hs_v5",
-      attemptKey: "DE0109_attempts_hs_v5"
+      storageKey: "DE0109_state_hs_v6",
+      attemptKey: "DE0109_attempts_hs_v6"
     };
 
     const EXAM = {"meta": {"org": "SỞ GD-ĐT PHÚ THỌ", "author": "THẦY HOÀN DZ", "examTitle": "KHẢO SÁT CHẤT LƯỢNG ÔN TN THPT", "subtitle": "LẦN THỨ 1 – NĂM HỌC 2026-2027", "code": "0109", "paperName": "ĐỀ ÔN SỐ 9", "subject": "Môn: TOÁN", "durationMinutes": 90}, "part1": [{"id": "p1_1", "num": 1, "prompt": "Cặp số $(x; y)$ nào sau đây <strong>không</strong> phải là nghiệm của hệ bất phương trình $\\begin{cases} x + y - 2 \\le 0 \\\\ 2x - y + 1 \\ge 0 \\\\ x - 3y < 4 \\end{cases}$?", "media": "", "mediaPos": "none", "options": ["$(0; 1)$", "$(1; 0)$", "$(2; 1)$", "$(0; 0)$"]}, {"id": "p1_2", "num": 2, "prompt": "Biểu đồ cột dưới đây thống kê số lượng học sinh lớp $12$A đăng ký môn thi tự chọn thứ nhất trong kỳ khảo sát chất lượng (mỗi học sinh chỉ đăng ký đúng một môn ở bảng này):<div class=\"center-media\"><svg viewBox=\"0 0 470 225\" class=\"exam-svg\" style=\"max-width:470px\" role=\"img\" aria-label=\"Biểu đồ cột thống kê môn thi tự chọn của học sinh lớp 12A\">\n  <defs>\n    <marker id=\"arr-q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"42.0\" y1=\"169.6\" x2=\"439.7\" y2=\"169.6\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"169.6\" x2=\"42.0\" y2=\"169.6\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"173.6\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">2</text><line x1=\"42.0\" y1=\"146.2\" x2=\"439.7\" y2=\"146.2\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"146.2\" x2=\"42.0\" y2=\"146.2\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"150.2\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">4</text><line x1=\"42.0\" y1=\"122.7\" x2=\"439.7\" y2=\"122.7\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"122.7\" x2=\"42.0\" y2=\"122.7\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"126.7\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">6</text><line x1=\"42.0\" y1=\"99.3\" x2=\"439.7\" y2=\"99.3\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"99.3\" x2=\"42.0\" y2=\"99.3\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"103.3\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">8</text><line x1=\"42.0\" y1=\"75.9\" x2=\"439.7\" y2=\"75.9\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"75.9\" x2=\"42.0\" y2=\"75.9\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"79.9\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">10</text><line x1=\"42.0\" y1=\"52.5\" x2=\"439.7\" y2=\"52.5\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"52.5\" x2=\"42.0\" y2=\"52.5\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"56.5\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">12</text>\n  <rect x=\"92.2\" y=\"75.9\" width=\"43.0\" height=\"117.1\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"113.7\" y=\"69.9\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">10</text><text x=\"113.7\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Vật lí</text><rect x=\"163.8\" y=\"99.3\" width=\"43.0\" height=\"93.7\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"185.3\" y=\"93.3\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">8</text><text x=\"185.3\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Hóa học</text><rect x=\"235.5\" y=\"146.2\" width=\"43.0\" height=\"46.8\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"257.0\" y=\"140.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">4</text><text x=\"257.0\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Sinh học</text><rect x=\"307.1\" y=\"52.5\" width=\"43.0\" height=\"140.5\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"328.6\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">12</text><text x=\"328.6\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Lịch sử</text><rect x=\"378.8\" y=\"122.7\" width=\"43.0\" height=\"70.3\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"400.3\" y=\"116.7\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">6</text><text x=\"400.3\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Địa lí</text>\n  <line x1=\"42.0\" y1=\"193.0\" x2=\"450.4\" y2=\"193.0\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr-q2)\"/>\n  <line x1=\"42.0\" y1=\"193.0\" x2=\"42.0\" y2=\"26.7\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr-q2)\"/>\n  <text x=\"42.0\" y=\"19.7\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e293b\">Số học sinh</text>\n  <text x=\"33.0\" y=\"207.0\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">0</text>\n</svg></div>Chọn ngẫu nhiên một học sinh của lớp $12$A. Xác suất để học sinh được chọn đăng ký môn Vật lí hoặc môn Địa lí bằng", "media": "", "mediaPos": "none", "options": ["$0{,}40$", "$0{,}25$", "$0{,}15$", "$0{,}55$"]}, {"id": "p1_3", "num": 3, "prompt": "Tập nghiệm của phương trình $\\sin x = -1$ là", "media": "", "mediaPos": "none", "options": ["$S = \\left\\{-\\dfrac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\pi + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{-\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$"]}, {"id": "p1_4", "num": 4, "prompt": "Thống kê chiều cao (đơn vị: $\\text{cm}$) của $40$ học sinh lớp $12$B tại một trường THPT, ta thu được bảng tần số ghép nhóm sau:<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Chiều cao ($\\text{cm}$)</th>\n      <th>$[150; 155)$</th>\n      <th>$[155; 160)$</th>\n      <th>$[160; 165)$</th>\n      <th>$[165; 170)$</th>\n      <th>$[170; 175)$</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td><strong>Số học sinh</strong></td><td>$4$</td><td>$10$</td><td>$16$</td><td>$6$</td><td>$4$</td></tr>\n  </tbody>\n</table></div>Số trung bình cộng của mẫu số liệu ghép nhóm trên bằng", "media": "", "mediaPos": "none", "options": ["$162{,}5$", "$162$", "$161{,}5$", "$163$"]}, {"id": "p1_5", "num": 5, "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình vẽ bên. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?", "media": "<svg viewBox=\"0 0 245 215\" class=\"exam-svg\" style=\"max-width:240px\" role=\"img\" aria-label=\"Đồ thị hàm số bậc ba\">\n  <defs>\n    <clipPath id=\"clip-q5\"><rect x=\"20.1\" y=\"22.3\" width=\"198.7\" height=\"176.3\"/></clipPath>\n    <marker id=\"arr-q5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q5)\">\n    <path d=\"M29.01,218.29 L30.49,206.41 L31.98,195.05 L33.47,184.19 L34.96,173.81 L36.44,163.92 L37.93,154.50 L39.42,145.55 L40.91,137.05 L42.39,129.00 L43.88,121.39 L45.37,114.20 L46.85,107.44 L48.34,101.09 L49.83,95.15 L51.32,89.60 L52.80,84.43 L54.29,79.65 L55.78,75.23 L57.26,71.17 L58.75,67.47 L60.24,64.11 L61.73,61.08 L63.21,58.37 L64.70,55.99 L66.19,53.91 L67.68,52.13 L69.16,50.65 L70.65,49.44 L72.14,48.51 L73.62,47.84 L75.11,47.43 L76.60,47.27 L78.09,47.34 L79.57,47.64 L81.06,48.17 L82.55,48.91 L84.03,49.85 L85.52,50.99 L87.01,52.31 L88.50,53.81 L89.98,55.48 L91.47,57.32 L92.96,59.30 L94.45,61.42 L95.93,63.68 L97.42,66.07 L98.91,68.57 L100.39,71.18 L101.88,73.89 L103.37,76.69 L104.86,79.58 L106.34,82.54 L107.83,85.56 L109.32,88.64 L110.80,91.76 L112.29,94.92 L113.78,98.12 L115.27,101.33 L116.75,104.56 L118.24,107.79 L119.73,111.02 L121.22,114.23 L122.70,117.43 L124.19,120.59 L125.68,123.71 L127.16,126.78 L128.65,129.80 L130.14,132.75 L131.63,135.62 L133.11,138.42 L134.60,141.12 L136.09,143.72 L137.58,146.21 L139.06,148.59 L140.55,150.84 L142.04,152.95 L143.52,154.92 L145.01,156.74 L146.50,158.39 L147.99,159.88 L149.47,161.18 L150.96,162.30 L152.45,163.23 L153.93,163.95 L155.42,164.45 L156.91,164.74 L158.40,164.79 L159.88,164.61 L161.37,164.17 L162.86,163.48 L164.35,162.52 L165.83,161.29 L167.32,159.78 L168.81,157.97 L170.29,155.87 L171.78,153.45 L173.27,150.72 L174.76,147.66 L176.24,144.27 L177.73,140.53 L179.22,136.44 L180.70,131.99 L182.19,127.17 L183.68,121.98 L185.17,116.39 L186.65,110.41 L188.14,104.02 L189.63,97.22 L191.12,90.00 L192.60,82.35 L194.09,74.26 L195.58,65.72 L197.06,56.72 L198.55,47.26 L200.04,37.33 L201.53,26.91 L203.01,16.00 L204.50,4.59 L205.99,-7.33 L207.47,-19.77\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  </g>\n  <line x1=\"18.1\" y1=\"135.4\" x2=\"224.9\" y2=\"135.4\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q5)\"/>\n  <line x1=\"158.0\" y1=\"200.1\" x2=\"158.0\" y2=\"16.4\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q5)\"/>\n  <polyline points=\"76.9,135.4 76.9,47.3 158.0,47.3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.15\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"158.0\" cy=\"135.4\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"158.0\" cy=\"164.8\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"76.9\" cy=\"135.4\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"76.9\" cy=\"47.3\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"158.0\" cy=\"47.3\" r=\"2.4\" fill=\"#1e293b\"/>\n  <text x=\"220.9\" y=\"149.4\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"145.0\" y=\"26.4\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"164.0\" y=\"130.4\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"76.9\" y=\"150.4\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">−2</text>\n  <text x=\"166.0\" y=\"51.3\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">3</text>\n  <text x=\"165.0\" y=\"176.8\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n</svg>", "mediaPos": "side", "options": ["$(-2; 0)$", "$(-\\infty; -2)$", "$(0; +\\infty)$", "$(-1; 3)$"]}, {"id": "p1_6", "num": 6, "prompt": "Cho hàm số $y = \\dfrac{ax^2 + bx + c}{mx + n}$ ($a \\neq 0$, $m \\neq 0$) có bảng biến thiên như sau:<div class=\"center-media\"><svg viewBox=\"0 0 520 154\" class=\"exam-svg bbt-svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Bảng biến thiên hàm phân thức bậc hai trên bậc nhất\">\n  <defs>\n    <marker id=\"arr-bbt6\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <rect x=\"1\" y=\"1\" width=\"518\" height=\"152\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\" rx=\"3\"/>\n  <line x1=\"64\" y1=\"1\" x2=\"64\" y2=\"153\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"34\" x2=\"519\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"68\" x2=\"519\" y2=\"68\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"287.5\" y1=\"34\" x2=\"287.5\" y2=\"153\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"292.5\" y1=\"34\" x2=\"292.5\" y2=\"153\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"32\" y=\"22\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"32\" y=\"56\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">y'</text>\n  <text x=\"32\" y=\"114\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">y</text>\n  <text x=\"98\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−∞</text>\n  <text x=\"192\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−2</text>\n  <text x=\"290\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text>\n  <text x=\"388\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"482\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">+∞</text>\n  <text x=\"145.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"192\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"241.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"339.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"388\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"435.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"98\" y=\"142\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−∞</text>\n  <text x=\"192\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−3</text>\n  <text x=\"272\" y=\"142\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#0f172a\">−∞</text>\n  <text x=\"308\" y=\"86\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#0f172a\">+∞</text>\n  <text x=\"388\" y=\"142\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">1</text>\n  <text x=\"482\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">+∞</text>\n  <line x1=\"112\" y1=\"133\" x2=\"178\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n  <line x1=\"206\" y1=\"87\" x2=\"260\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n  <line x1=\"320\" y1=\"88\" x2=\"376\" y2=\"133\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n  <line x1=\"400\" y1=\"133\" x2=\"468\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n</svg></div>Điểm cực đại của hàm số đã cho là", "media": "", "mediaPos": "none", "options": ["$x = 0$", "$x = -3$", "$x = -2$", "$x = 1$"]}, {"id": "p1_7", "num": 7, "prompt": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 4]$ và có bảng biến thiên như sau:<div class=\"center-media\"><svg viewBox=\"0 0 460 156\" class=\"exam-svg bbt-svg\" style=\"max-width:460px\" role=\"img\" aria-label=\"Bảng biến thiên hàm số f(x) trên đoạn [-1; 4]\">\n  <defs>\n    <marker id=\"arr-bbt7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <rect x=\"1\" y=\"1\" width=\"458\" height=\"154\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\" rx=\"3\"/>\n  <line x1=\"66\" y1=\"1\" x2=\"66\" y2=\"155\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"34\" x2=\"459\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"68\" x2=\"459\" y2=\"68\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"33\" y=\"22\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"33\" y=\"56\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f'(x)</text>\n  <text x=\"33\" y=\"116\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f(x)</text>\n  <text x=\"98\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text>\n  <text x=\"202\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">1</text>\n  <text x=\"314\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">3</text>\n  <text x=\"424\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">4</text>\n  <text x=\"150.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"202\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"258.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"314\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"369.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"98\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">2</text>\n  <text x=\"202\" y=\"143\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−4</text>\n  <text x=\"314\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">3</text>\n  <text x=\"424\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−2</text>\n  <line x1=\"110\" y1=\"100\" x2=\"188\" y2=\"135\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n  <line x1=\"216\" y1=\"135\" x2=\"302\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n  <line x1=\"326\" y1=\"87\" x2=\"410\" y2=\"118\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n</svg></div>Giá trị nhỏ nhất của hàm số $y = f(x)$ trên đoạn $[-1; 4]$ bằng", "media": "", "mediaPos": "none", "options": ["$1$", "$-2$", "$3$", "$-4$"]}, {"id": "p1_8", "num": 8, "prompt": "Đường tiệm cận xiên của đồ thị hàm số $y = 3x + 2 - \\dfrac{5}{x - 1}$ có phương trình là", "media": "", "mediaPos": "none", "options": ["$y = 3x - 2$", "$y = 3x + 2$", "$x = 1$", "$y = 3$"]}, {"id": "p1_9", "num": 9, "prompt": "Đồ thị ở hình vẽ bên là đồ thị của hàm số nào trong bốn hàm số dưới đây?", "media": "<svg viewBox=\"0 0 250 225\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Đồ thị hàm số phân thức bậc nhất trên bậc nhất\">\n  <defs>\n    <clipPath id=\"clip-q9\"><rect x=\"15.5\" y=\"20.1\" width=\"211.8\" height=\"190.1\"/></clipPath>\n    <marker id=\"arr-q9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q9)\">\n    <line x1=\"100.2\" y1=\"210.3\" x2=\"100.2\" y2=\"20.1\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <line x1=\"15.5\" y1=\"97.6\" x2=\"227.2\" y2=\"97.6\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <path d=\"M15.46,69.46 L16.04,69.27 L16.62,69.07 L17.20,68.87 L17.77,68.67 L18.35,68.47 L18.93,68.26 L19.51,68.05 L20.09,67.84 L20.67,67.62 L21.24,67.40 L21.82,67.18 L22.40,66.95 L22.98,66.73 L23.56,66.49 L24.14,66.26 L24.71,66.02 L25.29,65.77 L25.87,65.52 L26.45,65.27 L27.03,65.02 L27.61,64.76 L28.18,64.50 L28.76,64.23 L29.34,63.96 L29.92,63.68 L30.50,63.40 L31.08,63.11 L31.65,62.82 L32.23,62.52 L32.81,62.22 L33.39,61.92 L33.97,61.61 L34.55,61.29 L35.13,60.97 L35.70,60.64 L36.28,60.30 L36.86,59.96 L37.44,59.62 L38.02,59.26 L38.60,58.90 L39.17,58.54 L39.75,58.16 L40.33,57.78 L40.91,57.40 L41.49,57.00 L42.07,56.60 L42.64,56.18 L43.22,55.76 L43.80,55.34 L44.38,54.90 L44.96,54.45 L45.54,53.99 L46.11,53.53 L46.69,53.05 L47.27,52.57 L47.85,52.07 L48.43,51.56 L49.01,51.04 L49.58,50.51 L50.16,49.96 L50.74,49.41 L51.32,48.84 L51.90,48.25 L52.48,47.65 L53.05,47.04 L53.63,46.41 L54.21,45.77 L54.79,45.11 L55.37,44.43 L55.95,43.74 L56.52,43.03 L57.10,42.29 L57.68,41.54 L58.26,40.77 L58.84,39.97 L59.42,39.16 L59.99,38.32 L60.57,37.45 L61.15,36.56 L61.73,35.64 L62.31,34.70 L62.89,33.72 L63.47,32.71 L64.04,31.68 L64.62,30.60 L65.20,29.50 L65.78,28.35 L66.36,27.17 L66.94,25.94 L67.51,24.67 L68.09,23.36 L68.67,22.00 L69.25,20.59 L69.83,19.12 L70.41,17.59 L70.98,16.01 L71.56,14.36 L72.14,12.64 L72.72,10.85 L73.30,8.99\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n    <path d=\"M119.45,221.03 L120.53,214.49 L121.61,208.61 L122.68,203.29 L123.76,198.46 L124.84,194.05 L125.92,190.01 L127.00,186.30 L128.07,182.87 L129.15,179.70 L130.23,176.75 L131.31,174.01 L132.38,171.45 L133.46,169.06 L134.54,166.82 L135.62,164.71 L136.70,162.73 L137.77,160.86 L138.85,159.10 L139.93,157.43 L141.01,155.85 L142.09,154.35 L143.16,152.93 L144.24,151.57 L145.32,150.28 L146.40,149.05 L147.47,147.88 L148.55,146.76 L149.63,145.69 L150.71,144.66 L151.79,143.68 L152.86,142.73 L153.94,141.83 L155.02,140.96 L156.10,140.12 L157.18,139.32 L158.25,138.54 L159.33,137.80 L160.41,137.08 L161.49,136.38 L162.56,135.71 L163.64,135.06 L164.72,134.44 L165.80,133.83 L166.88,133.24 L167.95,132.68 L169.03,132.13 L170.11,131.59 L171.19,131.08 L172.27,130.58 L173.34,130.09 L174.42,129.62 L175.50,129.16 L176.58,128.71 L177.65,128.28 L178.73,127.86 L179.81,127.45 L180.89,127.05 L181.97,126.66 L183.04,126.28 L184.12,125.91 L185.20,125.55 L186.28,125.20 L187.36,124.86 L188.43,124.53 L189.51,124.20 L190.59,123.89 L191.67,123.58 L192.75,123.27 L193.82,122.98 L194.90,122.69 L195.98,122.41 L197.06,122.13 L198.13,121.86 L199.21,121.59 L200.29,121.34 L201.37,121.08 L202.45,120.83 L203.52,120.59 L204.60,120.35 L205.68,120.12 L206.76,119.89 L207.84,119.67 L208.91,119.45 L209.99,119.24 L211.07,119.02 L212.15,118.82 L213.22,118.62 L214.30,118.42 L215.38,118.22 L216.46,118.03 L217.54,117.84 L218.61,117.66 L219.69,117.48 L220.77,117.30 L221.85,117.12 L222.93,116.95 L224.00,116.78 L225.08,116.62 L226.16,116.45 L227.24,116.29\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  </g>\n  <line x1=\"15.5\" y1=\"124.7\" x2=\"233.1\" y2=\"124.7\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q9)\"/>\n  <line x1=\"129.4\" y1=\"210.3\" x2=\"129.4\" y2=\"14.7\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q9)\"/>\n  <circle cx=\"129.4\" cy=\"124.7\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"100.2\" cy=\"124.7\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"187.8\" cy=\"124.7\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"129.4\" cy=\"97.6\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"129.4\" cy=\"179.0\" r=\"2.3\" fill=\"#1e293b\"/>\n  <text x=\"229.1\" y=\"138.7\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"116.4\" y=\"23.7\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"135.4\" y=\"137.7\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"94.2\" y=\"138.7\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n  <text x=\"192.8\" y=\"138.7\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">2</text>\n  <text x=\"136.4\" y=\"92.6\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"137.4\" y=\"183.0\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−2</text>\n</svg>", "mediaPos": "side", "options": ["$y = \\dfrac{x + 2}{x + 1}$", "$y = \\dfrac{x - 2}{x - 1}$", "$y = \\dfrac{x - 2}{x + 1}$", "$y = \\dfrac{-x - 2}{x + 1}$"]}, {"id": "p1_10", "num": 10, "prompt": "Giá trị nhỏ nhất của hàm số $y = x + \\dfrac{16}{x}$ trên đoạn $[2; 6]$ bằng", "media": "", "mediaPos": "none", "options": ["$8$", "$10$", "$\\dfrac{26}{3}$", "$4$"]}, {"id": "p1_11", "num": 11, "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$ (xem hình minh họa bên). Đẳng thức vectơ nào sau đây là đúng?", "media": "<svg viewBox=\"0 0 215 200\" class=\"exam-svg\" style=\"max-width:210px\" role=\"img\" aria-label=\"Hình lăng trụ tam giác ABC.A'B'C'\">\n  <line x1=\"79.3\" y1=\"131.5\" x2=\"28.0\" y2=\"169.8\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"79.3\" y1=\"131.5\" x2=\"161.4\" y2=\"169.8\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"79.3\" y1=\"131.5\" x2=\"102.4\" y2=\"30.2\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"28.0\" y1=\"169.8\" x2=\"161.4\" y2=\"169.8\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"161.4\" y1=\"169.8\" x2=\"184.5\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"184.5\" y1=\"68.5\" x2=\"51.1\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"51.1\" y1=\"68.5\" x2=\"28.0\" y2=\"169.8\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"102.4\" y1=\"30.2\" x2=\"51.1\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"102.4\" y1=\"30.2\" x2=\"184.5\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"79.3\" cy=\"131.5\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"69.3\" y=\"124.5\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"28.0\" cy=\"169.8\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"17.0\" y=\"182.8\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"161.4\" cy=\"169.8\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"170.4\" y=\"182.8\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"102.4\" cy=\"30.2\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"102.4\" y=\"21.2\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">A'</text><circle cx=\"51.1\" cy=\"68.5\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"37.1\" y=\"71.5\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">B'</text><circle cx=\"184.5\" cy=\"68.5\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"196.5\" y=\"71.5\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">C'</text>\n</svg>", "mediaPos": "side", "options": ["$\\overrightarrow{AB} + \\overrightarrow{B'C'} = \\overrightarrow{AC'}$", "$\\overrightarrow{AB} + \\overrightarrow{B'C'} = \\overrightarrow{AC}$", "$\\overrightarrow{AB} + \\overrightarrow{BB'} = \\overrightarrow{A'B}$", "$\\overrightarrow{BC} + \\overrightarrow{AA'} = \\overrightarrow{CB'}$"]}, {"id": "p1_12", "num": 12, "prompt": "Cho tứ diện đều $ABCD$ có cạnh bằng $4$ (xem hình minh họa bên). Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ bằng", "media": "<svg viewBox=\"0 0 215 200\" class=\"exam-svg\" style=\"max-width:205px\" role=\"img\" aria-label=\"Tứ diện đều ABCD\">\n  <line x1=\"30.5\" y1=\"134.4\" x2=\"184.5\" y2=\"134.4\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"104.9\" y1=\"30.0\" x2=\"30.5\" y2=\"134.4\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"30.5\" y1=\"134.4\" x2=\"104.9\" y2=\"169.1\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"104.9\" y1=\"169.1\" x2=\"184.5\" y2=\"134.4\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"184.5\" y1=\"134.4\" x2=\"104.9\" y2=\"30.0\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"104.9\" y1=\"30.0\" x2=\"104.9\" y2=\"169.1\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"104.9\" cy=\"30.0\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"104.9\" y=\"21.0\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"30.5\" cy=\"134.4\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"18.5\" y=\"138.4\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"104.9\" cy=\"169.1\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"104.9\" y=\"184.1\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"184.5\" cy=\"134.4\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"196.5\" y=\"138.4\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">D</text>\n</svg>", "mediaPos": "side", "options": ["$-8$", "$8\\sqrt{3}$", "$16$", "$8$"]}], "part2": [{"id": "p2_1", "num": 1, "prompt": "Một trung tâm y tế thử nghiệm ứng dụng trí tuệ nhân tạo (AI) hỗ trợ phân tích hồ sơ sức khỏe và gửi cảnh báo cho những người có nguy cơ cao mắc bệnh tiểu đường. Trong đợt thử nghiệm trên $80$ người, có $25$ người nhận cảnh báo từ AI, trong đó $20$ người thực sự có nguy cơ cao; trong $55$ người không nhận cảnh báo, có $4$ người thực sự có nguy cơ cao. Người ta chọn ngẫu nhiên một số người từ nhóm trên (mọi nhóm người cùng số lượng đều có khả năng được chọn như nhau).", "media": "", "mediaPos": "none", "items": ["Bảng phân loại $80$ người trên theo kết quả cảnh báo và tình trạng thực tế là:<div class=\"table-wrap\" style=\"margin:8px 0 2px;\"><table class=\"data-table\" style=\"font-size:13.5px;\">\n  <thead>\n    <tr>\n      <th>Kết quả cảnh báo</th>\n      <th>Nguy cơ cao</th>\n      <th>Không nguy cơ cao</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Nhận cảnh báo</td><td>$20$</td><td>$5$</td></tr>\n    <tr><td>Không nhận cảnh báo</td><td>$4$</td><td>$51$</td></tr>\n  </tbody>\n</table></div>", "Chọn ngẫu nhiên một người. Xác suất để người được chọn thực sự có nguy cơ cao bằng $0{,}25$.", "Chọn ngẫu nhiên đồng thời hai người. Xác suất để cả hai người đều nhận cảnh báo từ AI bằng $\\dfrac{25}{256}$.", "Chọn ngẫu nhiên đồng thời ba người. Xác suất để có đúng hai người thực sự có nguy cơ cao, trong đó có ít nhất một người nhận cảnh báo từ AI bằng $\\dfrac{189}{1027}$."]}, {"id": "p2_2", "num": 2, "prompt": "Cho hàm số $f(x) = \\dfrac{x^2 + 3}{x - 1}$ có đồ thị $(C)$ như hình vẽ bên.", "media": "<svg viewBox=\"0 0 265 240\" class=\"exam-svg\" style=\"max-width:260px\" role=\"img\" aria-label=\"Đồ thị hàm số f(x) = (x^2 + 3)/(x - 1)\">\n  <defs>\n    <clipPath id=\"clip-p2q2\"><rect x=\"17.2\" y=\"22.8\" width=\"224.2\" height=\"202.7\"/></clipPath>\n    <marker id=\"arr-p2q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-p2q2)\">\n    <line x1=\"130.9\" y1=\"225.5\" x2=\"130.9\" y2=\"22.8\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <line x1=\"17.2\" y1=\"179.8\" x2=\"241.4\" y2=\"63.5\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <path d=\"M17.20,198.54 L18.16,198.20 L19.12,197.86 L20.09,197.53 L21.05,197.20 L22.01,196.87 L22.97,196.55 L23.93,196.22 L24.89,195.91 L25.85,195.59 L26.81,195.28 L27.77,194.97 L28.73,194.67 L29.69,194.37 L30.65,194.07 L31.61,193.78 L32.58,193.49 L33.54,193.20 L34.50,192.92 L35.46,192.65 L36.42,192.38 L37.38,192.11 L38.34,191.85 L39.30,191.59 L40.26,191.34 L41.22,191.09 L42.18,190.85 L43.14,190.61 L44.11,190.38 L45.07,190.16 L46.03,189.94 L46.99,189.73 L47.95,189.53 L48.91,189.33 L49.87,189.14 L50.83,188.95 L51.79,188.78 L52.75,188.61 L53.71,188.45 L54.67,188.30 L55.64,188.16 L56.60,188.03 L57.56,187.90 L58.52,187.79 L59.48,187.69 L60.44,187.59 L61.40,187.51 L62.36,187.44 L63.32,187.39 L64.28,187.34 L65.24,187.31 L66.20,187.30 L67.16,187.29 L68.13,187.31 L69.09,187.33 L70.05,187.38 L71.01,187.44 L71.97,187.52 L72.93,187.62 L73.89,187.74 L74.85,187.89 L75.81,188.05 L76.77,188.24 L77.73,188.45 L78.69,188.69 L79.66,188.95 L80.62,189.25 L81.58,189.58 L82.54,189.93 L83.50,190.33 L84.46,190.76 L85.42,191.23 L86.38,191.74 L87.34,192.30 L88.30,192.90 L89.26,193.56 L90.22,194.26 L91.19,195.03 L92.15,195.86 L93.11,196.76 L94.07,197.73 L95.03,198.78 L95.99,199.92 L96.95,201.14 L97.91,202.47 L98.87,203.91 L99.83,205.46 L100.79,207.15 L101.75,208.99 L102.71,210.98 L103.68,213.14 L104.64,215.51 L105.60,218.09 L106.56,220.91 L107.52,224.00 L108.48,227.41 L109.44,231.16 L110.40,235.31 L111.36,239.92 L112.32,245.06 L113.28,250.81\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n    <path d=\"M148.51,-9.15 L149.44,-3.58 L150.37,1.42 L151.30,5.91 L152.23,9.97 L153.16,13.65 L154.09,17.00 L155.02,20.06 L155.94,22.85 L156.87,25.41 L157.80,27.75 L158.73,29.91 L159.66,31.90 L160.59,33.73 L161.52,35.43 L162.45,36.99 L163.37,38.44 L164.30,39.78 L165.23,41.02 L166.16,42.17 L167.09,43.24 L168.02,44.23 L168.95,45.15 L169.88,46.00 L170.80,46.79 L171.73,47.52 L172.66,48.20 L173.59,48.82 L174.52,49.40 L175.45,49.94 L176.38,50.43 L177.31,50.89 L178.23,51.31 L179.16,51.69 L180.09,52.04 L181.02,52.36 L181.95,52.65 L182.88,52.91 L183.81,53.15 L184.74,53.36 L185.66,53.55 L186.59,53.72 L187.52,53.86 L188.45,53.99 L189.38,54.09 L190.31,54.18 L191.24,54.25 L192.17,54.30 L193.10,54.34 L194.02,54.36 L194.95,54.37 L195.88,54.36 L196.81,54.34 L197.74,54.31 L198.67,54.26 L199.60,54.21 L200.53,54.14 L201.45,54.06 L202.38,53.97 L203.31,53.87 L204.24,53.76 L205.17,53.64 L206.10,53.51 L207.03,53.38 L207.96,53.23 L208.88,53.08 L209.81,52.92 L210.74,52.75 L211.67,52.57 L212.60,52.39 L213.53,52.20 L214.46,52.01 L215.39,51.81 L216.31,51.60 L217.24,51.38 L218.17,51.16 L219.10,50.94 L220.03,50.71 L220.96,50.47 L221.89,50.23 L222.82,49.99 L223.74,49.74 L224.67,49.48 L225.60,49.22 L226.53,48.96 L227.46,48.69 L228.39,48.42 L229.32,48.14 L230.25,47.86 L231.18,47.58 L232.10,47.29 L233.03,47.00 L233.96,46.71 L234.89,46.41 L235.82,46.11 L236.75,45.81 L237.68,45.50 L238.61,45.19 L239.53,44.88 L240.46,44.56 L241.39,44.24\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  </g>\n  <line x1=\"17.2\" y1=\"154.1\" x2=\"247.8\" y2=\"154.1\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-p2q2)\"/>\n  <line x1=\"98.9\" y1=\"225.5\" x2=\"98.9\" y2=\"15.3\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-p2q2)\"/>\n  <polyline points=\"66.8,154.1 66.8,187.3 98.9,187.3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/>\n  <polyline points=\"195.0,154.1 195.0,54.4 98.9,54.4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"98.9\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"66.8\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"130.9\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"195.0\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.9\" cy=\"137.4\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.9\" cy=\"187.3\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.9\" cy=\"54.4\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"66.8\" cy=\"187.3\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"195.0\" cy=\"54.4\" r=\"2.3\" fill=\"#1e293b\"/>\n  <text x=\"243.8\" y=\"168.1\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"85.9\" y=\"25.3\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"90.9\" y=\"166.1\" text-anchor=\"end\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"62.8\" y=\"148.1\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n  <text x=\"135.9\" y=\"167.1\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"195.0\" y=\"168.1\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">3</text>\n  <text x=\"92.9\" y=\"134.4\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"104.9\" y=\"191.3\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−2</text>\n  <text x=\"91.9\" y=\"58.4\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">6</text>\n</svg>", "mediaPos": "side", "items": ["Đồ thị $(C)$ có đường tiệm cận đứng là $x = 1$ và đường tiệm cận xiên là $y = x + 1$.", "Đạo hàm của hàm số là $f'(x) = \\dfrac{x^2 - 2x - 3}{(x - 1)^2}$ và phương trình $f'(x) = 0$ có hai nghiệm là $x = 1$ và $x = -3$.", "Hàm số đã cho nghịch biến trên khoảng $(1; 3)$.", "Tam giác tạo bởi hai đường tiệm cận của đồ thị $(C)$ và trục hoành có diện tích bằng $4$."]}, {"id": "p2_3", "num": 3, "prompt": "Một xe tải vận chuyển hàng hóa trên một đoạn quốc lộ dài $100\\text{ km}$ có cắm biển báo giới hạn tốc độ tối đa $50\\text{ km/h}$. Trong suốt đoạn đường, xe duy trì vận tốc không đổi $v$ ($\\text{km/h}$) với $0 < v \\le 50$. Biết rằng tổng chi phí cho cả chuyến đi (gồm nhiên liệu và công lái xe) được mô hình hóa bởi hàm số $C(v) = \\dfrac{16000}{v} + 2{,}5v$ (nghìn đồng).", "media": "", "mediaPos": "none", "items": ["Khi xe tải chạy với vận tốc $40\\text{ km/h}$ thì tổng chi phí cho cả chuyến đi là $480$ nghìn đồng.", "Đạo hàm của hàm chi phí là $C'(v) = \\dfrac{16000}{v^2} + 2{,}5$.", "Trong phạm vi vận tốc tuân thủ biển báo ($0 < v \\le 50$), khi xe chạy càng nhanh thì tổng chi phí chuyến đi càng giảm.", "Để tổng chi phí chuyến đi nhỏ nhất mà vẫn tuân thủ giới hạn tốc độ của biển báo, tài xế nên điều khiển xe chạy với vận tốc $50\\text{ km/h}$, khi đó tổng chi phí bằng $445$ nghìn đồng."]}, {"id": "p2_4", "num": 4, "prompt": "Một nhà kho thông minh có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với chiều rộng $AB = 9\\text{ m}$, chiều dài $AD = 12\\text{ m}$ và chiều cao $AA' = 8\\text{ m}$, trong đó mặt sàn là hình chữ nhật $ABCD$ và trần kho là $A'B'C'D'$. Người ta lắp đặt bộ điều khiển trung tâm tại góc sàn $A$ và một cảm biến báo khói tại góc trần $C'$ (xem hình minh họa bên).", "media": "<svg viewBox=\"0 0 280 200\" class=\"exam-svg\" style=\"max-width:275px\" role=\"img\" aria-label=\"Nhà kho hình hộp chữ nhật ABCD.A'B'C'D' kích thước 12m x 9m x 8m\">\n  <defs>\n    <marker id=\"arr-wh9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <line x1=\"93.7\" y1=\"124.1\" x2=\"41.7\" y2=\"165.9\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"124.1\" x2=\"247.4\" y2=\"124.1\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"124.1\" x2=\"93.7\" y2=\"29.8\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"124.1\" x2=\"195.4\" y2=\"165.9\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"93.7\" y1=\"124.1\" x2=\"192.3\" y2=\"73.0\" stroke=\"#dc2626\" stroke-width=\"1.9\" stroke-dasharray=\"5,3\" marker-end=\"url(#arr-wh9)\"/>\n  <line x1=\"41.7\" y1=\"165.9\" x2=\"195.4\" y2=\"165.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"165.9\" x2=\"247.4\" y2=\"124.1\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"247.4\" y1=\"124.1\" x2=\"247.4\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"247.4\" y1=\"29.8\" x2=\"93.7\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"29.8\" x2=\"41.7\" y2=\"71.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"41.7\" y1=\"71.5\" x2=\"41.7\" y2=\"165.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"41.7\" y1=\"71.5\" x2=\"195.4\" y2=\"71.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"71.5\" x2=\"247.4\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"165.9\" x2=\"195.4\" y2=\"71.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <text x=\"118.5\" y=\"181.9\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">12 m</text>\n  <text x=\"232.5\" y=\"155.2\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">9 m</text>\n  <text x=\"33.7\" y=\"122.9\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">8 m</text>\n  <circle cx=\"93.7\" cy=\"124.1\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"81.7\" y=\"120.1\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"41.7\" cy=\"165.9\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"31.7\" y=\"178.9\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"195.4\" cy=\"165.9\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"203.4\" y=\"178.9\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"247.4\" cy=\"124.1\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"258.4\" y=\"128.1\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D</text><circle cx=\"93.7\" cy=\"29.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"89.7\" y=\"20.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A'</text><circle cx=\"41.7\" cy=\"71.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"28.7\" y=\"74.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B'</text><circle cx=\"195.4\" cy=\"71.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"189.4\" y=\"61.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C'</text><circle cx=\"247.4\" cy=\"29.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"258.4\" y=\"23.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D'</text>\n</svg>", "mediaPos": "side", "items": ["Vectơ $\\overrightarrow{AC'}$ nối từ bộ điều khiển trung tâm đến cảm biến thỏa mãn $\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$.", "Hai vectơ $\\overrightarrow{AD}$ và $\\overrightarrow{C'B'}$ là hai vectơ bằng nhau.", "Độ dài đường chéo mặt sàn $AC = 15\\text{ m}$ và khoảng cách từ bộ điều khiển tại $A$ đến cảm biến tại $C'$ bằng $17\\text{ m}$.", "Côsin của góc giữa hai vectơ $\\overrightarrow{AC'}$ và $\\overrightarrow{AC}$ bằng $\\dfrac{8}{17}$."]}], "part3": [{"id": "p3_1", "num": 1, "prompt": "Trong kế hoạch bổ sung tài liệu ôn thi tốt nghiệp THPT cho thư viện của Cụm $08$ trường THPT tỉnh Phú Thọ, bốn trường THPT Chân Mộng, Quế Lâm, Nguyễn Duy Thì và Cù Chính Lan cùng đặt mua ba loại kiện sách chuyên đề: Toán, Ngữ văn và Tiếng Anh. Biết rằng đơn giá mỗi kiện sách của từng môn là cố định và không thay đổi giữa các trường. Số lượng kiện sách mỗi trường đặt mua và tổng số tiền phải thanh toán được thống kê trong bảng sau (số liệu giả định):<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Trường THPT</th>\n      <th>Toán (kiện)</th>\n      <th>Ngữ văn (kiện)</th>\n      <th>Tiếng Anh (kiện)</th>\n      <th>Tổng tiền (triệu đồng)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Chân Mộng</td><td>$10$</td><td>$5$</td><td>$8$</td><td>$20$</td></tr>\n    <tr><td>Quế Lâm</td><td>$5$</td><td>$10$</td><td>$6$</td><td>$17$</td></tr>\n    <tr><td>Nguyễn Duy Thì</td><td>$8$</td><td>$15$</td><td>$4$</td><td>$23{,}6$</td></tr>\n    <tr><td>Cù Chính Lan</td><td>$15$</td><td>$10$</td><td>$12$</td><td><strong>?</strong></td></tr>\n  </tbody>\n</table></div>Tính tổng số tiền mà Trường THPT Cù Chính Lan phải thanh toán để mua số kiện sách trên (đơn vị: triệu đồng).", "media": "", "mediaPos": "none", "unit": "triệu đồng"}, {"id": "p3_2", "num": 2, "prompt": "Trong một đợt quan trắc thủy văn vào mùa hè trên đoạn sông Lô chảy qua địa bàn tỉnh Phú Thọ, độ cao mực nước $h(t)$ (đơn vị: mét) so với mốc quan trắc tại thời điểm $t$ giờ tính từ lúc bắt đầu quan trắc (với $0 \\le t \\le 96$) được mô hình hóa bởi hàm số $h(t) = 6 + 0{,}8\\cos\\left(\\dfrac{\\pi t}{8}\\right)$. Hỏi trong $4$ ngày quan trắc đó, khoảng thời gian từ lần đầu tiên đến lần cuối cùng mực nước đạt độ cao $6$ mét là bao nhiêu giờ?", "media": "", "mediaPos": "none", "unit": "giờ"}, {"id": "p3_3", "num": 3, "prompt": "Một cơ sở chế biến đặc sản địa phương mỗi tháng phải chi $60$ triệu đồng cho các khoản chi phí cố định (thuê xưởng, nhân công quản lý, khấu hao máy móc) và chi thêm $55$ nghìn đồng cho mỗi sản phẩm làm ra. Cơ sở niêm yết giá bán <em>“đã bao gồm thuế giá trị gia tăng (VAT) $10\\%$”</em> là $110$ nghìn đồng/sản phẩm (khoản thuế VAT này cơ sở thu hộ rồi nộp ngân sách nhà nước, không tính vào doanh thu). Giả sử mỗi tháng cơ sở sản xuất bao nhiêu thì bán hết bấy nhiêu. Hỏi mỗi tháng cơ sở phải bán ít nhất bao nhiêu sản phẩm để có lợi nhuận tối thiểu $30$ triệu đồng?", "media": "", "mediaPos": "none", "unit": "sản phẩm"}, {"id": "p3_4", "num": 4, "prompt": "Một hãng ô tô đưa mẫu xe thể thao mới ra chạy thử trên đường đua thẳng. Tại thời điểm ban đầu $t = 0$, chiếc xe đứng yên ($v(0) = 0$). Trong $5$ giây đầu tiên kể từ lúc xuất phát, tốc độ tức thời $v(t)$ (đơn vị: $\\text{m/s}$) của xe được biểu diễn bởi hàm số bậc ba $v(t) = at^3 + bt^2 + ct + d$ ($a \\neq 0$). Qua thiết bị đo tốc độ, người ta ghi nhận kết quả tại các thời điểm $1$ giây, $2$ giây và $3$ giây như bảng sau:<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Thời điểm $t$ (giây)</th>\n      <th>$1$</th>\n      <th>$2$</th>\n      <th>$3$</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td><strong>Tốc độ $v(t)$ ($\\text{m/s}$)</strong></td><td>$6$</td><td>$16$</td><td>$28$</td></tr>\n  </tbody>\n</table></div>Hỏi tại thời điểm $t = 5$ giây, tốc độ của chiếc xe bằng bao nhiêu $\\text{m/s}$?", "media": "", "mediaPos": "none", "unit": "m/s"}, {"id": "p3_5", "num": 5, "prompt": "Một xưởng cơ khí nhận gia công một bể chứa nước bằng inox dạng hình hộp chữ nhật không nắp, đáy là hình vuông cạnh $x\\text{ (m)}$ và chiều cao $h\\text{ (m)}$ có thể tích đúng bằng $64\\text{ m}^3$ (xem hình minh họa bên). Do yêu cầu chịu lực, tấm inox làm mặt đáy dày hơn nên có đơn giá vật liệu và gia công là $600$ nghìn đồng/$\\text{m}^2$, còn đơn giá cho bốn mặt bên là $300$ nghìn đồng/$\\text{m}^2$ (bỏ qua độ dày thành bể và các mối hàn). Hỏi tổng chi phí nhỏ nhất để làm chiếc bể nước đó bằng bao nhiêu triệu đồng?", "media": "<svg viewBox=\"0 0 250 185\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Bể chứa nước inox không nắp đáy vuông cạnh x, chiều cao h\">\n  <polygon points=\"71.0,117.0 26.4,154.9 171.9,154.9 216.5,117.0\" fill=\"#cbd5e1\" fill-opacity=\"0.78\"/>\n  <polygon points=\"26.4,154.9 171.9,154.9 171.9,63.5 26.4,63.5\" fill=\"#e0f2fe\" fill-opacity=\"0.76\"/>\n  <polygon points=\"171.9,154.9 216.5,117.0 216.5,25.6 171.9,63.5\" fill=\"#bae6fd\" fill-opacity=\"0.76\"/>\n  <line x1=\"71.0\" y1=\"117.0\" x2=\"26.4\" y2=\"154.9\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"117.0\" x2=\"216.5\" y2=\"117.0\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"117.0\" x2=\"71.0\" y2=\"25.6\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"26.4\" y1=\"154.9\" x2=\"171.9\" y2=\"154.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"171.9\" y1=\"154.9\" x2=\"216.5\" y2=\"117.0\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"117.0\" x2=\"216.5\" y2=\"25.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"25.6\" x2=\"71.0\" y2=\"25.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"25.6\" x2=\"26.4\" y2=\"63.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"26.4\" y1=\"63.5\" x2=\"26.4\" y2=\"154.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"26.4\" y1=\"63.5\" x2=\"171.9\" y2=\"63.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"171.9\" y1=\"63.5\" x2=\"216.5\" y2=\"25.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"171.9\" y1=\"154.9\" x2=\"171.9\" y2=\"63.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <text x=\"99.2\" y=\"170.9\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"204.5\" y=\"145.2\" text-anchor=\"start\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"226.5\" y=\"75.5\" text-anchor=\"start\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">h</text>\n  <rect x=\"94.5\" y=\"38.5\" width=\"64\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.88\" rx=\"3\"/>\n  <text x=\"126.5\" y=\"49.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Không nắp</text>\n</svg>", "mediaPos": "side", "unit": "triệu đồng"}, {"id": "p3_6", "num": 6, "prompt": "Một máy đo trắc địa có trọng lượng $P = 36\\text{ N}$ được đặt cân bằng tại đỉnh $S$ của một giá đỡ ba chân $SA$, $SB$, $SC$ có độ dài bằng nhau trên mặt đất phẳng nằm ngang. Ba điểm tiếp đất $A$, $B$, $C$ tạo thành tam giác đều có trọng tâm $G$ (biết $SG \\perp (ABC)$), sao cho góc giữa mỗi chân giá đỡ và mặt đất đều bằng $60^\\circ$ (xem hình minh họa bên). Trọng lực $\\overrightarrow{P}$ hướng thẳng đứng xuống dưới cân bằng với ba phản lực $\\overrightarrow{F}_1$, $\\overrightarrow{F}_2$, $\\overrightarrow{F}_3$ có cùng độ lớn $F$ tác dụng lên máy tại $S$ lần lượt dọc theo các tia $AS$, $BS$, $CS$ (tức $\\overrightarrow{F}_1 + \\overrightarrow{F}_2 + \\overrightarrow{F}_3 + \\overrightarrow{P} = \\overrightarrow{0}$). Tính độ lớn $F$ (đơn vị: niu-tơn) của lực dọc theo mỗi chân giá đỡ (không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười).", "media": "<svg viewBox=\"0 0 285 225\" class=\"exam-svg\" style=\"max-width:280px\" role=\"img\" aria-label=\"Máy đo trắc địa đặt cân bằng trên giá đỡ ba chân\">\n  <defs>\n    <marker id=\"arr-tb\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"arr-tr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <polygon points=\"15.4,208.8 235.1,208.8 269.6,102.2 49.9,102.2\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <polygon points=\"59.0,151.4 178.8,194.5 222.4,114.5\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"153.4\" y1=\"42.8\" x2=\"153.4\" y2=\"153.5\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"59.0\" y1=\"151.4\" x2=\"153.4\" y2=\"153.5\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"59.0\" y1=\"151.4\" x2=\"153.4\" y2=\"42.8\" stroke=\"#334155\" stroke-width=\"1.35\"/>\n  <line x1=\"178.8\" y1=\"194.5\" x2=\"153.4\" y2=\"42.8\" stroke=\"#334155\" stroke-width=\"1.35\"/>\n  <line x1=\"222.4\" y1=\"114.5\" x2=\"153.4\" y2=\"42.8\" stroke=\"#334155\" stroke-width=\"1.35\"/>\n  <polyline points=\"153.4,146.0 145.9,145.8 145.9,153.3\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.15\"/>\n  <path d=\"M 77.0,151.8 A 18,18 0 0,0 70.8,137.9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n  <text x=\"98.3\" y=\"129.8\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">60°</text>\n  <line x1=\"153.4\" y1=\"42.8\" x2=\"153.4\" y2=\"36.6\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <rect x=\"139.6\" y=\"21.1\" width=\"27.6\" height=\"15.6\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.35\" rx=\"2\"/>\n  <line x1=\"94.9\" y1=\"110.2\" x2=\"136.4\" y2=\"62.4\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-tb)\"/>\n  <line x1=\"171.2\" y1=\"149.0\" x2=\"160.5\" y2=\"85.3\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-tb)\"/>\n  <line x1=\"204.4\" y1=\"95.9\" x2=\"171.3\" y2=\"61.5\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-tb)\"/>\n  <line x1=\"153.4\" y1=\"42.8\" x2=\"153.4\" y2=\"100.2\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr-tr)\"/>\n  <text x=\"110.3\" y=\"75.7\" text-anchor=\"end\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">1</tspan></text>\n  <text x=\"173.1\" y=\"110.5\" text-anchor=\"start\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">2</tspan></text>\n  <text x=\"195.4\" y=\"71.1\" text-anchor=\"start\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">3</tspan></text>\n  <text x=\"144.4\" y=\"83.7\" text-anchor=\"end\" font-size=\"12\" font-style=\"italic\" font-weight=\"600\" fill=\"#dc2626\">P</text>\n  <circle cx=\"59.0\" cy=\"151.4\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"47.0\" y=\"154.4\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"178.8\" cy=\"194.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"190.8\" y=\"199.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"222.4\" cy=\"114.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"234.4\" y=\"112.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"153.4\" cy=\"153.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"152.4\" y=\"168.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">G</text><circle cx=\"153.4\" cy=\"42.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"141.4\" y=\"45.8\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">S</text>\n</svg>", "mediaPos": "side", "unit": "N"}]};
-    const _P = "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";
+    const _P = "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";
 let _K_CACHE = null;
 function getAnswerKey() {
   if (_K_CACHE) return _K_CACHE;
-  const k = new TextEncoder().encode("DE0109-PT-2026-HS-V5");
+  const k = new TextEncoder().encode("DE0109-PT-2026-HS-V6");
   const bin = atob(_P);
   const out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ k[i % k.length];
@@ -1516,6 +1658,7 @@ const currentMode = "hs";
     let hiddenAtMs = null;      // Mốc thời điểm bắt đầu rời màn hình
     let wrongOnlyMode = false;
     let lastSubmissionRecord = null;
+    let lastShotDataUrl = "";
     let syncState = "idle";     // idle | sending | ok | error | unconfigured
     let toastTimeout = null;
 
@@ -1538,7 +1681,11 @@ const currentMode = "hs";
 
     function normalizeNum(s) {
       if (typeof s !== "string") return "";
-      let t = s.trim().replace(/\s+/g, "").replace(/\./g, ",");
+      let t = s.trim()
+        .replace(/[\u2212\u2013\u2014]/g, "-")
+        .replace(/\s+/g, "")
+        .replace(/;/g, "")
+        .replace(/\./g, ",");
       if (/^-?\d+,\d+$/.test(t)) {
         t = t.replace(/0+$/, "").replace(/,$/, "");
       }
@@ -1565,9 +1712,21 @@ const currentMode = "hs";
       return r > 0 ? `${m} phút ${r} giây` : `${m} phút`;
     }
 
+    function formatDurationCompact(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}p ${String(r).padStart(2, "0")}s`;
+    }
+
     function formatLeaveSummary(cnt, sec) {
       if (!cnt) return "0 lần";
       return sec > 0 ? `${cnt} lần (${formatDurationShort(sec)})` : `${cnt} lần`;
+    }
+
+    function formatLeaveCompact(cnt, sec) {
+      if (!cnt) return "0 lần";
+      return sec > 0 ? `${cnt} lần (${formatDurationCompact(sec)})` : `${cnt} lần`;
     }
 
     function formatDateTimeVN(d) {
@@ -1911,6 +2070,7 @@ const currentMode = "hs";
       return { total, p1Score, p1Right, p2Score, p2Full, p2SubRight, p2BreakdownText, p3Score, p3Right, statusMap };
     }
 
+    // V6: Phần III dùng dấu chấm phẩy ";" ngăn cách giữa các câu và chuẩn hóa số thập phân (dấu chấm/phẩy về dấu phẩy)
     function buildAnswersCompactString() {
       const letters = ["A", "B", "C", "D"];
       const s1 = EXAM.part1.map(q => {
@@ -1923,9 +2083,9 @@ const currentMode = "hs";
         return `${q.num}:${bits}`;
       }).join(",");
       const s3 = EXAM.part3.map(q => {
-        const v = (userAns.p3[q.id] || "").trim() || "-";
+        const v = normalizeNum(userAns.p3[q.id] || "") || "-";
         return `${q.num}:${v}`;
-      }).join(",");
+      }).join(";");
       return `I[${s1}] | II[${s2}] | III[${s3}]`;
     }
 
@@ -2006,20 +2166,323 @@ const currentMode = "hs";
       if (!bar) return;
       bar.className = "sync-status-bar";
       if (syncState === "unconfigured") {
-        bar.innerHTML = `<span>📸 Chụp màn hình phiếu điểm này để nộp kết quả cho giáo viên</span>`;
+        bar.innerHTML = `<span>📸 Chụp màn hình phiếu điểm này nộp cho giáo viên</span>`;
       } else if (syncState === "sending") {
-        bar.innerHTML = `<span>⏳ Đang tự động gửi điểm &amp; nhật ký làm bài về bảng tính giáo viên...</span>`;
+        bar.innerHTML = `<span>⏳ Đang tự động gửi điểm về bảng tính giáo viên...</span>`;
       } else if (syncState === "ok") {
         bar.classList.add("sync-ok");
-        bar.innerHTML = `<span>✓ Đã tự động ghi nhận điểm vào bảng tính Google Sheets của giáo viên</span>`;
+        bar.innerHTML = `<span>✓ Đã lưu điểm tự động lên Google Sheets</span>`;
       } else if (syncState === "error") {
         bar.classList.add("sync-err");
-        bar.innerHTML = `<span>⚠ Gửi điểm tự động chưa thành công (kiểm tra mạng)</span><button type="button" class="btn-retry-sync" onclick="retrySendScore()">Gửi lại</button>`;
+        bar.innerHTML = `<span>⚠ Gửi tự động chưa thành công (kiểm tra mạng)</span><button type="button" class="btn-retry-sync" onclick="retrySendScore()">Gửi lại</button>`;
+      }
+      // Cập nhật lại ảnh phiếu điểm nếu modal chụp ảnh đang mở
+      if (!document.getElementById("shotModal").classList.contains("hidden")) {
+        refreshShotModalImage();
       }
     }
 
     function retrySendScore() {
       if (lastSubmissionRecord) sendScoreToGoogleSheet(lastSubmissionRecord, 1);
+    }
+
+    // ===== V6: HIGH-DPI PNG SCORE CARD GENERATOR (100% OFFLINE CANVAS) =====
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function truncateText(ctx, text, maxW) {
+      const s = String(text || "");
+      if (ctx.measureText(s).width <= maxW) return s;
+      let cut = s;
+      while (cut.length > 1 && ctx.measureText(cut + "…").width > maxW) {
+        cut = cut.slice(0, -1);
+      }
+      return cut + "…";
+    }
+
+    function generateScoreCardDataUrl() {
+      if (!lastSubmissionRecord) return "";
+      const r = lastSubmissionRecord;
+      const gm = getGradeMeta(r.totalScoreNum);
+      const W = 900;
+      const H = 980;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+
+      // Outer gradient card background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.45, "#1e3a8a");
+      grad.addColorStop(1, "#0369a1");
+      drawRoundRect(ctx, 0, 0, W, H, 36);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle glow top-right
+      const rad = ctx.createRadialGradient(W - 90, 90, 10, W - 90, 90, 260);
+      rad.addColorStop(0, "rgba(56, 189, 248, 0.28)");
+      rad.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle inner border
+      drawRoundRect(ctx, 3, 3, W - 6, H - 6, 34);
+      ctx.strokeStyle = "rgba(255,255,255,0.24)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const padX = 48;
+      // Header bar
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.textAlign = "left";
+      ctx.fillText(`${EXAM.meta.org} • ${EXAM.meta.author}`, padX, 66);
+
+      // Exam pill
+      const pillText = `${EXAM.meta.paperName} • MÃ ${EXAM.meta.code}`;
+      ctx.font = `800 21px ${fontFamily}`;
+      const pillW = ctx.measureText(pillText).width + 36;
+      drawRoundRect(ctx, W - padX - pillW, 38, pillW, 42, 21);
+      ctx.fillStyle = "rgba(255,255,255,0.18)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.34)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(pillText, W - padX - pillW / 2, 66);
+
+      // Divider
+      ctx.beginPath();
+      ctx.moveTo(padX, 98);
+      ctx.lineTo(W - padX, 98);
+      ctx.strokeStyle = "rgba(255,255,255,0.20)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Title
+      ctx.fillStyle = "rgba(224,242,254,0.92)";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.textAlign = "left";
+      ctx.fillText("PHIẾU KẾT QUẢ BÀI THI TRỰC TUYẾN – MÔN TOÁN", padX, 140);
+
+      // Big Score
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 108px ${fontFamily}`;
+      ctx.fillText(r.totalScore, padX, 248);
+      const scoreW = ctx.measureText(r.totalScore).width;
+      ctx.fillStyle = "rgba(255,255,255,0.82)";
+      ctx.font = `600 36px ${fontFamily}`;
+      ctx.fillText("/ 10,00 điểm", padX + scoreW + 14, 242);
+
+      // Grade chip on right
+      let chipBg = "#fde68a", chipFg = "#78350f";
+      if (gm.cls === "good") { chipBg = "#bbf7d0"; chipFg = "#14532d"; }
+      else if (gm.cls === "low") { chipBg = "#fecaca"; chipFg = "#7f1d1d"; }
+      ctx.font = `800 28px ${fontFamily}`;
+      const chipW = ctx.measureText(gm.label).width + 52;
+      drawRoundRect(ctx, W - padX - chipW, 174, chipW, 54, 27);
+      ctx.fillStyle = chipBg;
+      ctx.fill();
+      ctx.fillStyle = chipFg;
+      ctx.textAlign = "center";
+      ctx.fillText(gm.label, W - padX - chipW / 2, 211);
+
+      ctx.fillStyle = "rgba(255,255,255,0.86)";
+      ctx.font = `600 23px ${fontFamily}`;
+      ctx.textAlign = "right";
+      ctx.fillText(`Lượt làm: Lần ${r.attemptNo}`, W - padX, 258);
+
+      // Student Info Card
+      const boxY = 286;
+      const boxH = 224;
+      drawRoundRect(ctx, padX, boxY, W - padX * 2, boxH, 20);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.34)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      // Row 1: Full Name
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Thí sinh:", padX + 26, boxY + 52);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 30px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, r.studentName, W - padX * 2 - 170), padX + 142, boxY + 52);
+
+      // Divider inside student box
+      ctx.beginPath();
+      ctx.moveTo(padX + 24, boxY + 76);
+      ctx.lineTo(W - padX - 24, boxY + 76);
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Row 2: Class & School
+      const col2X = padX + 340;
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Lớp:", padX + 26, boxY + 126);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, r.studentClass, 230), padX + 92, boxY + 126);
+
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Trường:", col2X, boxY + 126);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, r.studentSchool, W - padX - col2X - 125), col2X + 104, boxY + 126);
+
+      // Row 3: Duration & Leave count
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Thời gian:", padX + 26, boxY + 184);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(r.durationText, padX + 150, boxY + 184);
+
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Rời màn hình:", col2X, boxY + 184);
+      ctx.fillStyle = r.leaveCount > 0 ? "#fde68a" : "#bbf7d0";
+      ctx.font = `800 26px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, formatLeaveCompact(r.leaveCount, r.leaveTotalSec), W - padX - col2X - 185), col2X + 170, boxY + 184);
+
+      // 3-Part Breakdown Box
+      const bdY = 536;
+      const bdH = 224;
+      drawRoundRect(ctx, padX, bdY, W - padX * 2, bdH, 20);
+      ctx.fillStyle = "rgba(255,255,255,0.13)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const rows = [
+        ["Phần I (Trắc nghiệm)", `${r.p1Right} câu   •   ${r.p1Score} đ`],
+        ["Phần II (Đúng / Sai)", `${r.p2Summary}   •   ${r.p2Score} đ`],
+        ["Phần III (Trả lời ngắn)", `${r.p3Right} câu   •   ${r.p3Score} đ`]
+      ];
+      rows.forEach((row, idx) => {
+        const ry = bdY + 49 + idx * 74;
+        if (idx > 0) {
+          ctx.beginPath();
+          ctx.moveTo(padX + 24, bdY + idx * 74 + 2);
+          ctx.lineTo(W - padX - 24, bdY + idx * 74 + 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.16)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.textAlign = "left";
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = `600 25px ${fontFamily}`;
+        ctx.fillText(row[0], padX + 26, ry);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 27px ${fontFamily}`;
+        ctx.fillText(row[1], W - padX - 26, ry);
+      });
+
+      // Audit Footer
+      ctx.beginPath();
+      ctx.setLineDash([8, 6]);
+      ctx.moveTo(padX, 796);
+      ctx.lineTo(W - padX, 796);
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(255,255,255,0.90)";
+      ctx.font = `600 23px ${fontFamily}`;
+      ctx.fillText(`Nộp lúc: ${r.timestamp}`, padX, 842);
+
+      const codeTxt = `Mã xác nhận: ${r.verifyCode}`;
+      ctx.textAlign = "right";
+      ctx.font = `700 23px ui-monospace, Menlo, Consolas, monospace`;
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillText(codeTxt, W - padX, 842);
+
+      // Sync Status Pill at bottom
+      const stY = 876;
+      drawRoundRect(ctx, padX, stY, W - padX * 2, 58, 14);
+      if (syncState === "ok") {
+        ctx.fillStyle = "rgba(22, 163, 74, 0.36)";
+        ctx.strokeStyle = "rgba(134, 239, 172, 0.65)";
+      } else if (syncState === "error") {
+        ctx.fillStyle = "rgba(220, 38, 38, 0.36)";
+        ctx.strokeStyle = "rgba(252, 165, 165, 0.65)";
+      } else {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      }
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      let statusLabel = "Phiếu kết quả chính thức – Đề ôn số 9 (Mã 0109)";
+      if (syncState === "ok") statusLabel = "✓ Đã ghi nhận điểm tự động lên Google Sheets của giáo viên";
+      else if (syncState === "sending") statusLabel = "⏳ Đang đồng bộ điểm lên Google Sheets của giáo viên...";
+      else if (syncState === "error") statusLabel = "⚠ Chưa đồng bộ được mạng – Hãy gửi ảnh này cho giáo viên";
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.fillText(statusLabel, W / 2, stY + 37);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function refreshShotModalImage() {
+      lastShotDataUrl = generateScoreCardDataUrl();
+      const img = document.getElementById("shotPngPreview");
+      if (img && lastShotDataUrl) img.src = lastShotDataUrl;
+    }
+
+    function openShotModal() {
+      if (!lastSubmissionRecord) return;
+      refreshShotModalImage();
+      document.getElementById("shotModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeShotModal() {
+      document.getElementById("shotModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function downloadScorePng() {
+      if (!lastSubmissionRecord) return;
+      if (!lastShotDataUrl) refreshShotModalImage();
+      try {
+        const safeName = (lastSubmissionRecord.studentName || "ThiSinh")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "ThiSinh";
+        const a = document.createElement("a");
+        a.href = lastShotDataUrl;
+        a.download = `KetQua_DE${EXAM.meta.code}_${safeName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("✓ Đã tải ảnh phiếu điểm! Nếu trình duyệt Zalo chặn tải, hãy nhấn giữ vào ảnh để Lưu.", "ok");
+      } catch (e) {
+        showToast("Hãy nhấn giữ trực tiếp vào ảnh để Lưu vào máy hoặc chụp màn hình.", "warn");
+      }
     }
 
     function copyResultText() {
@@ -2028,7 +2491,7 @@ const currentMode = "hs";
       const txt = [
         `KẾT QUẢ ${r.paperName} (MÃ ${r.examCode}) – MÔN TOÁN`,
         `Thí sinh: ${r.studentName} | Lớp: ${r.studentClass} | Trường: ${r.studentSchool}`,
-        `Điểm tổng: ${r.totalScore}/10 (P.I: ${r.p1Score} đ | P.II: ${r.p2Score} đ | P.III: ${r.p3Score} đ)`,
+        `Điểm tổng: ${r.totalScore}/10 (P.I: ${r.p1Right} • ${r.p1Score} đ | P.II: ${r.p2Summary} • ${r.p2Score} đ | P.III: ${r.p3Right} • ${r.p3Score} đ)`,
         `Thời gian làm: ${r.durationText} | Lượt làm: Lần ${r.attemptNo} | Rời màn hình: ${r.leaveSummary}`,
         `Nộp lúc: ${r.timestamp} | Mã xác nhận: ${r.verifyCode}`
       ].join("\n");
@@ -2100,6 +2563,7 @@ const currentMode = "hs";
         studentClass: stuClass,
         studentSchool: stuSchool,
         durationText: `${usedMin} phút ${usedRem} giây`,
+        durationCompact: formatDurationCompact(usedSec),
         durationSec: usedSec,
         totalScore: formatScore(evalRes.total),
         totalScoreNum: evalRes.total,
@@ -2130,10 +2594,12 @@ const currentMode = "hs";
         ? "Bạn muốn làm lại đề từ đầu? Đồng hồ 90 phút sẽ tự động tính lại cho lượt mới."
         : "Bạn có chắc muốn xóa hết đáp án đang chọn để làm lại từ đầu?";
       if (!confirm(msg)) return;
+      closeShotModal();
       submitted = false;
       timerRunning = false;
       wrongOnlyMode = false;
       lastSubmissionRecord = null;
+      lastShotDataUrl = "";
       syncState = "idle";
       warned10 = false;
       warned5 = false;
@@ -2245,44 +2711,51 @@ const currentMode = "hs";
       const evalRes = preEval || (submitted ? evaluateExam() : null);
       const letters = ["A", "B", "C", "D"];
 
-      // Screenshot-Ready Result Card
+      // V6 Mobile-Optimized Screenshot Result Card
       const resSec = document.getElementById("resultSection");
       if (submitted && currentMode !== "gv" && lastSubmissionRecord) {
         const r = lastSubmissionRecord;
         const gm = getGradeMeta(evalRes.total);
-        const leaveInfo = EXAM_CONFIG.trackTabLeave
-          ? `<span>Rời màn hình: <strong class="${r.leaveCount > 0 ? "leave-warn-pill" : ""}">${r.leaveSummary}</strong></span>`
-          : "";
+        const leaveCompact = formatLeaveCompact(r.leaveCount, r.leaveTotalSec);
+        const leaveCell = EXAM_CONFIG.trackTabLeave
+          ? `<div class="shot-kv"><span>Rời MH:</span><strong class="${r.leaveCount > 0 ? "leave-warn-pill" : ""}">${leaveCompact}</strong></div>`
+          : `<div class="shot-kv"><span>Lượt làm:</span><strong>Lần ${r.attemptNo}</strong></div>`;
         resSec.innerHTML = `
-          <div class="score-shot-card">
+          <div id="scoreShotCard" class="score-shot-card">
             <div class="shot-top-bar">
               <span class="shot-org">${EXAM.meta.org} • ${EXAM.meta.author}</span>
               <span class="shot-code-pill">${EXAM.meta.paperName} • MÃ ${EXAM.meta.code}</span>
             </div>
             <div class="shot-hero">
-              <div class="score-big">${r.totalScore} <span>/ 10,00 điểm</span></div>
-              <span class="grade-chip ${gm.cls}">${gm.label}</span>
+              <div class="shot-score-block">
+                <span class="score-big">${r.totalScore}</span>
+                <span class="score-max">/ 10,00 đ</span>
+              </div>
+              <div class="shot-hero-right">
+                <span class="grade-chip ${gm.cls}">${gm.label}</span>
+                <span class="shot-attempt-sub">Lượt làm: Lần ${r.attemptNo}</span>
+              </div>
             </div>
             <div class="shot-student-box">
-              <div class="shot-kv"><span>Thí sinh:</span><strong>${escapeHtml(r.studentName)}</strong></div>
+              <div class="shot-kv shot-kv-full"><span>Thí sinh:</span><strong>${escapeHtml(r.studentName)}</strong></div>
               <div class="shot-kv"><span>Lớp:</span><strong>${escapeHtml(r.studentClass)}</strong></div>
               <div class="shot-kv"><span>Trường:</span><strong>${escapeHtml(r.studentSchool)}</strong></div>
-              <div class="shot-kv"><span>Thời gian làm:</span><strong>${r.durationText}</strong></div>
+              <div class="shot-kv"><span>Thời gian:</span><strong>${r.durationCompact}</strong></div>
+              ${leaveCell}
             </div>
             <div class="shot-breakdown">
-              <div class="rb-box">Phần I (Nhiều lựa chọn)<strong>${evalRes.p1Right}/12 câu • ${r.p1Score} đ</strong></div>
-              <div class="rb-box">Phần II (Đúng / Sai)<strong>${r.p2Summary} • ${r.p2Score} đ</strong></div>
-              <div class="rb-box">Phần III (Trả lời ngắn)<strong>${evalRes.p3Right}/6 câu • ${r.p3Score} đ</strong></div>
+              <div class="rb-box"><span class="rb-lbl">Phần I (TN)</span><span class="rb-val">${r.p1Right} câu • ${r.p1Score} đ</span></div>
+              <div class="rb-box"><span class="rb-lbl">Phần II (Đ/S)</span><span class="rb-val">${r.p2Summary} • ${r.p2Score} đ</span></div>
+              <div class="rb-box"><span class="rb-lbl">Phần III (TLN)</span><span class="rb-val">${r.p3Right} câu • ${r.p3Score} đ</span></div>
             </div>
             <div class="shot-audit-strip">
               <span>Nộp lúc: <strong>${r.timestamp}</strong></span>
-              <span>Lượt làm: <strong>Lần ${r.attemptNo}</strong></span>
-              ${leaveInfo}
-              <span>Mã xác nhận: <strong class="verify-code">${r.verifyCode}</strong></span>
+              <span>Mã: <strong class="verify-code">${r.verifyCode}</strong></span>
             </div>
             <div id="syncStatusBar" class="sync-status-bar"></div>
           </div>
           <div class="result-actions-bar">
+            <button type="button" class="btn btn-shot-primary" onclick="openShotModal()">📸 Phóng to chụp ảnh / Lưu ảnh phiếu điểm</button>
             <button type="button" id="btnExpandAllSol" class="btn btn-outline" onclick="expandAllSubmittedSolutions()">Mở toàn bộ lời giải</button>
             <button type="button" id="btnWrongOnly" class="btn btn-outline" onclick="toggleWrongOnlyFilter()">Chỉ xem câu sai</button>
             <button type="button" class="btn btn-outline" onclick="copyResultText()">Sao chép kết quả</button>
