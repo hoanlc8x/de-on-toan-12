@@ -1874,6 +1874,7 @@ const currentMode = "hs";
       const KEY = getAnswerKey();
       let p1Score = 0, p1Right = 0;
       let p2Score = 0, p2Full = 0, p2SubRight = 0;
+      const p2PerQ = [];
       let p3Score = 0, p3Right = 0;
       const statusMap = {};
 
@@ -1892,6 +1893,7 @@ const currentMode = "hs";
         }
         p2SubRight += sub;
         if (sub === 4) p2Full++;
+        p2PerQ.push(`${sub}/${ans.length}`);
         const sc = scorePart2ItemCount(sub);
         p2Score += sc;
         const st = sub === 4 ? "ok" : (sub === 0 ? "bad" : "partial");
@@ -1905,7 +1907,8 @@ const currentMode = "hs";
       });
 
       const total = +(p1Score + p2Score + p3Score).toFixed(2);
-      return { total, p1Score, p1Right, p2Score, p2Full, p2SubRight, p3Score, p3Right, statusMap };
+      const p2BreakdownText = p2PerQ.join("; ");
+      return { total, p1Score, p1Right, p2Score, p2Full, p2SubRight, p2BreakdownText, p3Score, p3Right, statusMap };
     }
 
     function buildAnswersCompactString() {
@@ -2102,7 +2105,7 @@ const currentMode = "hs";
         totalScoreNum: evalRes.total,
         p1Right: `${evalRes.p1Right}/12`,
         p1Score: formatScore(evalRes.p1Score),
-        p2Summary: `${evalRes.p2SubRight}/16 ý (${evalRes.p2Full}/4 câu)`,
+        p2Summary: evalRes.p2BreakdownText,
         p2Score: formatScore(evalRes.p2Score),
         p3Right: `${evalRes.p3Right}/6`,
         p3Score: formatScore(evalRes.p3Score),
@@ -2268,7 +2271,7 @@ const currentMode = "hs";
             </div>
             <div class="shot-breakdown">
               <div class="rb-box">Phần I (Nhiều lựa chọn)<strong>${evalRes.p1Right}/12 câu • ${r.p1Score} đ</strong></div>
-              <div class="rb-box">Phần II (Đúng / Sai)<strong>${evalRes.p2SubRight}/16 ý (${evalRes.p2Full}/4 trọn) • ${r.p2Score} đ</strong></div>
+              <div class="rb-box">Phần II (Đúng / Sai)<strong>${r.p2Summary} • ${r.p2Score} đ</strong></div>
               <div class="rb-box">Phần III (Trả lời ngắn)<strong>${evalRes.p3Right}/6 câu • ${r.p3Score} đ</strong></div>
             </div>
             <div class="shot-audit-strip">
