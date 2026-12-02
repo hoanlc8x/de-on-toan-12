@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hệ thống Đề ôn Toán 12 – THPT Lương Sơn</title>
-  <meta name="description" content="Cổng luyện đề thi trực tuyến môn Toán 12 – Trường THPT Lương Sơn – Sở GD-ĐT Phú Thọ." />
+  <meta name="description" content="Cổng luyện đề KSCL ôn thi TN THPT 2026–2027 môn Toán 12 – Trường THPT Lương Sơn – Sở GD-ĐT Phú Thọ." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,8 +25,6 @@
       --green: #1ea672;
       --green-bg: rgba(30, 166, 114, 0.18);
       --green-border: rgba(52, 211, 153, 0.4);
-      --amber-bg: rgba(246, 206, 86, 0.14);
-      --amber-border: rgba(246, 206, 86, 0.35);
       --radius-lg: 20px;
       --radius-md: 14px;
       --shadow: 0 14px 36px rgba(4, 10, 28, 0.36);
@@ -287,13 +285,14 @@
     }
 
     .exam-card.is-soon {
-      opacity: 0.72;
+      opacity: 0.68;
     }
 
     .exam-card.is-soon:hover {
       transform: none;
       border-color: var(--card-border);
       background: var(--card-bg);
+      box-shadow: 0 8px 24px rgba(4, 10, 28, 0.22);
     }
 
     .card-top {
@@ -413,14 +412,16 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       padding: 11px 14px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 0.88rem;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px dashed rgba(255, 255, 255, 0.22);
       color: var(--text-muted);
       cursor: not-allowed;
+      user-select: none;
     }
 
     .btn-check {
@@ -549,84 +550,212 @@
   <script>
     // =========================================================================
     // KHU VỰC CẬP NHẬT DANH SÁCH ĐỀ THI (THẦY CHỈ CẦN SỬA/THÊM TẠI ĐÂY)
-    // - trangThai: "open" (đang mở làm bài) hoặc "soon" (sắp mở, chưa bấm được)
-    // - moi: true (hiện nhãn MỚI màu vàng nổi bật) hoặc false
-    // - file: tên file HTML nằm cùng thư mục trên GitHub Pages (vd: "de10.html")
+    // - trangThai:
+    //     "auto" : Tự động kiểm tra file HTML trên GitHub Pages.
+    //              Đã tải lên -> tự động mở ("Sẵn sàng").
+    //              Chưa tải lên -> tự động khóa ("Sắp mở" - "Chưa mở đề").
+    //     "open" : Luôn mở thủ công.
+    //     "soon" : Luôn khóa thủ công (kể cả khi đã tải file lên).
+    // - macDinh: Trạng thái dự phòng nếu mở trực tiếp file trên máy (file://).
+    // - moi: "auto" (tự gắn nhãn MỚI cho đề đang mở có số lớn nhất), true, hoặc false.
     // =========================================================================
+    const MO_TA_CHUNG = "Đề KSCL ôn thi TN THPT 2026–2027";
+
     const DANH_SACH_DE = [
+      {
+        id: "de01",
+        ten: "Đề ôn số 1",
+        ma: "0101",
+        moTa: MO_TA_CHUNG,
+        file: "de01.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "auto",
+        macDinh: "soon",
+        moi: "auto"
+      },
+      {
+        id: "de02",
+        ten: "Đề ôn số 2",
+        ma: "0102",
+        moTa: MO_TA_CHUNG,
+        file: "de02.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "auto",
+        macDinh: "soon",
+        moi: "auto"
+      },
+      {
+        id: "de03",
+        ten: "Đề ôn số 3",
+        ma: "0103",
+        moTa: MO_TA_CHUNG,
+        file: "de03.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "auto",
+        macDinh: "soon",
+        moi: "auto"
+      },
+      {
+        id: "de04",
+        ten: "Đề ôn số 4",
+        ma: "0104",
+        moTa: MO_TA_CHUNG,
+        file: "de04.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "auto",
+        macDinh: "soon",
+        moi: "auto"
+      },
       {
         id: "de05",
         ten: "Đề ôn số 5",
         ma: "0105",
-        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        moTa: MO_TA_CHUNG,
         file: "de05.html",
         thoiGian: "90 phút",
         cauTruc: "12 TN • 4 Đ/S • 6 TLN",
-        trangThai: "open",
-        moi: false
+        trangThai: "auto",
+        macDinh: "open",
+        moi: "auto"
       },
       {
         id: "de06",
         ten: "Đề ôn số 6",
         ma: "0106",
-        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        moTa: MO_TA_CHUNG,
         file: "de06.html",
         thoiGian: "90 phút",
         cauTruc: "12 TN • 4 Đ/S • 6 TLN",
-        trangThai: "open",
-        moi: false
+        trangThai: "auto",
+        macDinh: "open",
+        moi: "auto"
       },
       {
         id: "de07",
         ten: "Đề ôn số 7",
         ma: "0107",
-        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        moTa: MO_TA_CHUNG,
         file: "de07.html",
         thoiGian: "90 phút",
         cauTruc: "12 TN • 4 Đ/S • 6 TLN",
-        trangThai: "open",
-        moi: false
+        trangThai: "auto",
+        macDinh: "open",
+        moi: "auto"
       },
       {
         id: "de08",
         ten: "Đề ôn số 8",
         ma: "0108",
-        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        moTa: MO_TA_CHUNG,
         file: "de08.html",
         thoiGian: "90 phút",
         cauTruc: "12 TN • 4 Đ/S • 6 TLN",
-        trangThai: "open",
-        moi: false
+        trangThai: "auto",
+        macDinh: "open",
+        moi: "auto"
       },
       {
         id: "de09",
         ten: "Đề ôn số 9",
         ma: "0109",
-        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        moTa: MO_TA_CHUNG,
         file: "de09.html",
         thoiGian: "90 phút",
         cauTruc: "12 TN • 4 Đ/S • 6 TLN",
-        trangThai: "open",
-        moi: true
+        trangThai: "auto",
+        macDinh: "open",
+        moi: "auto"
+      },
+      {
+        id: "de10",
+        ten: "Đề ôn số 10",
+        ma: "0110",
+        moTa: MO_TA_CHUNG,
+        file: "de10.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "auto",
+        macDinh: "soon",
+        moi: "auto"
       }
 
       // === MẪU THÊM ĐỀ MỚI SAU NÀY (Bỏ dấu // và thêm dấu phẩy ở ngoặc } phía trên) ===
       // ,{
-      //   id: "de10",
-      //   ten: "Đề ôn số 10",
-      //   ma: "0110",
-      //   moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
-      //   file: "de10.html",
+      //   id: "de11",
+      //   ten: "Đề ôn số 11",
+      //   ma: "0111",
+      //   moTa: MO_TA_CHUNG,
+      //   file: "de11.html",
       //   thoiGian: "90 phút",
       //   cauTruc: "12 TN • 4 Đ/S • 6 TLN",
-      //   trangThai: "open",
-      //   moi: true
+      //   trangThai: "auto",
+      //   macDinh: "soon",
+      //   moi: "auto"
       // }
     ];
 
     const STORAGE_KEY = "hoanlc8x_toan12_done_v1";
+    const isHttpProtocol = window.location.protocol === "http:" || window.location.protocol === "https:";
+    const resolvedStatus = {};
     let currentFilter = "all";
     let searchTerm = "";
+
+    DANH_SACH_DE.forEach(item => {
+      if (item.trangThai === "auto") {
+        resolvedStatus[item.id] = isHttpProtocol ? "checking" : (item.macDinh || "soon");
+      } else {
+        resolvedStatus[item.id] = item.trangThai;
+      }
+    });
+
+    function getStatus(item) {
+      return resolvedStatus[item.id] || item.macDinh || "soon";
+    }
+
+    async function checkExamFile(item) {
+      if (item.trangThai !== "auto") {
+        resolvedStatus[item.id] = item.trangThai;
+        return;
+      }
+      if (!isHttpProtocol) {
+        resolvedStatus[item.id] = item.macDinh || "soon";
+        return;
+      }
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      const url = `./${item.file}?v=${Date.now()}`;
+
+      try {
+        let res = await fetch(url, {
+          method: "HEAD",
+          cache: "no-store",
+          signal: controller.signal
+        });
+        if (res.status === 405) {
+          res = await fetch(url, {
+            method: "GET",
+            cache: "no-store",
+            signal: controller.signal
+          });
+        }
+        resolvedStatus[item.id] = res.ok ? "open" : "soon";
+      } catch {
+        resolvedStatus[item.id] = item.macDinh || "soon";
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function detectAvailableExams() {
+      if (!isHttpProtocol) return;
+      await Promise.all(DANH_SACH_DE.map(item => checkExamFile(item)));
+      render();
+    }
 
     function getDoneSet() {
       try {
@@ -667,9 +796,12 @@
       const grid = document.getElementById("examGrid");
       const doneSet = getDoneSet();
 
+      const openItems = DANH_SACH_DE.filter(d => getStatus(d) === "open");
+      const latestOpenId = openItems.length > 0 ? openItems[openItems.length - 1].id : null;
+
       const totalCount = DANH_SACH_DE.length;
-      const openCount = DANH_SACH_DE.filter(d => d.trangThai === "open").length;
-      const doneCount = DANH_SACH_DE.filter(d => doneSet.has(d.id)).length;
+      const openCount = openItems.length;
+      const doneCount = openItems.filter(d => doneSet.has(d.id)).length;
 
       document.getElementById("statTotal").textContent = totalCount;
       document.getElementById("statOpen").textContent = openCount;
@@ -678,10 +810,13 @@
       const keyword = normalizeText(searchTerm.trim());
 
       const filtered = DANH_SACH_DE.filter(item => {
+        const st = getStatus(item);
+        const isOpen = st === "open";
         const isDone = doneSet.has(item.id);
-        if (currentFilter === "open" && item.trangThai !== "open") return false;
-        if (currentFilter === "done" && !isDone) return false;
-        if (currentFilter === "todo" && (isDone || item.trangThai !== "open")) return false;
+
+        if (currentFilter === "open" && !isOpen) return false;
+        if (currentFilter === "done" && (!isOpen || !isDone)) return false;
+        if (currentFilter === "todo" && (!isOpen || isDone)) return false;
 
         if (keyword) {
           const hay = normalizeText(`${item.ten} ${item.ma} ${item.moTa} ${item.id}`);
@@ -696,22 +831,27 @@
       }
 
       grid.innerHTML = filtered.map(item => {
-        const isOpen = item.trangThai === "open";
+        const st = getStatus(item);
+        const isOpen = st === "open";
+        const isChecking = st === "checking";
         const isDone = doneSet.has(item.id);
+        const isNew = isOpen && (item.moi === true || (item.moi === "auto" && item.id === latestOpenId));
 
         const badges = [];
-        if (item.moi && isOpen) {
+        if (isNew) {
           badges.push(`<span class="status-badge status-new">MỚI</span>`);
         }
         if (isOpen) {
           badges.push(`<span class="status-badge status-open">Sẵn sàng</span>`);
+        } else if (isChecking) {
+          badges.push(`<span class="status-badge status-soon">Đang kiểm tra...</span>`);
         } else {
           badges.push(`<span class="status-badge status-soon">Sắp mở</span>`);
         }
 
         const actionBtn = isOpen
           ? `<a class="btn-start" href="./${item.file}">Vào làm bài →</a>`
-          : `<span class="btn-disabled">Chưa mở đề</span>`;
+          : `<span class="btn-disabled" aria-disabled="true">${isChecking ? "Đang tải trạng thái..." : "🔒 Chưa mở đề"}</span>`;
 
         const checkTitle = isDone ? "Bỏ đánh dấu đã làm" : "Đánh dấu đã làm";
 
@@ -767,6 +907,7 @@
     });
 
     render();
+    detectAvailableExams();
   </script>
 </body>
 </html>
