@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ thống Đề ôn Toán 12 – THPT Lương Sơn</title>
+  <meta name="description" content="Cổng luyện đề thi trực tuyến môn Toán 12 – Trường THPT Lương Sơn – Sở GD-ĐT Phú Thọ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #091536;
+      --bg-mid: #122b66;
+      --bg-bot: #1a4194;
+      --card-bg: rgba(255, 255, 255, 0.085);
+      --card-bg-hover: rgba(255, 255, 255, 0.135);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --card-border-hover: rgba(246, 206, 86, 0.55);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --gold: #f6ce56;
+      --gold-dark: #0f214d;
+      --green: #1ea672;
+      --green-bg: rgba(30, 166, 114, 0.18);
+      --green-border: rgba(52, 211, 153, 0.4);
+      --amber-bg: rgba(246, 206, 86, 0.14);
+      --amber-border: rgba(246, 206, 86, 0.35);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 14px 36px rgba(4, 10, 28, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(246, 206, 86, 0.12), transparent 34%),
+        linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .org-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #dbeafe;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .org-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(246, 206, 86, 0.8);
+    }
+
+    .year-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.6vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      color: var(--text-sub);
+      font-size: 0.94rem;
+      max-width: 720px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: rgba(9, 21, 54, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.83rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .stat-chip strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Notice / Rules bar */
+    .rules-box {
+      margin-top: 18px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      color: #ecfdf5;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .rules-icon {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 18px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 380px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 39px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(9, 21, 54, 0.45);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      background: rgba(9, 21, 54, 0.68);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    /* Exam Grid */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .exam-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(4, 10, 28, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .exam-card:hover {
+      transform: translateY(-4px);
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      box-shadow: 0 16px 34px rgba(4, 10, 28, 0.36);
+    }
+
+    .exam-card.is-soon {
+      opacity: 0.72;
+    }
+
+    .exam-card.is-soon:hover {
+      transform: none;
+      border-color: var(--card-border);
+      background: var(--card-bg);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .code-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .status-new {
+      background: var(--gold);
+      color: var(--gold-dark);
+    }
+
+    .status-open {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: #6ee7b7;
+    }
+
+    .status-soon {
+      background: rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #cbd5e1;
+    }
+
+    .exam-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .exam-sub {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+    }
+
+    .meta-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(9, 21, 54, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #dbeafe;
+    }
+
+    .meta-item span {
+      display: block;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .meta-item strong {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-start {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: linear-gradient(135deg, #f8d86b, #eab308);
+      color: var(--gold-dark);
+      box-shadow: 0 6px 16px rgba(234, 179, 8, 0.25);
+      transition: filter 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-start:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .btn-check {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-sub);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-check:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .btn-check.done {
+      background: var(--green);
+      border-color: #34d399;
+      color: #fff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card-bg);
+      border: 1px dashed var(--card-border);
+      border-radius: var(--radius-lg);
+      color: var(--text-sub);
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer strong {
+      color: #e2e8f0;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 16px 12px 36px;
+      }
+      .hero {
+        padding: 20px 16px;
+      }
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top">
+        <div class="org-label">
+          <span class="org-dot"></span>
+          SỞ GD-ĐT PHÚ THỌ • THPT LƯƠNG SƠN • THẦY HOÀN DZ
+        </div>
+        <div class="year-pill">NĂM HỌC 2026 – 2027</div>
+      </div>
+
+      <h1>Hệ thống <span>Đề ôn Toán 12</span> trực tuyến</h1>
+      <p class="hero-desc">
+        Chọn đề bên dưới để làm bài trực tiếp trên điện thoại hoặc máy tính. Hệ thống tự động chấm điểm theo cấu trúc thi Tốt nghiệp THPT mới và ghi nhận kết quả lên bảng điểm của giáo viên.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-chip">Tổng số đề: <strong id="statTotal">0</strong></div>
+        <div class="stat-chip">Đang mở: <strong id="statOpen">0</strong></div>
+        <div class="stat-chip">Bạn đã đánh dấu làm: <strong id="statDone">0</strong></div>
+      </div>
+
+      <div class="rules-box">
+        <div class="rules-icon">i</div>
+        <div>
+          <strong>Lưu ý khi làm bài:</strong> Nhập chính xác <strong>Họ và tên</strong>, <strong>Lớp</strong> trước khi bắt đầu; hạn chế rời màn hình trong lúc làm bài; sau khi nộp bài hãy tải <strong>Phiếu kết quả (PNG)</strong> để lưu đối chiếu.
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Tìm kiếm và lọc đề">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm theo số đề, mã đề (vd: Đề 9, 0109)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-btn active" data-filter="all">Tất cả</button>
+        <button class="filter-btn" data-filter="open">Đang mở</button>
+        <button class="filter-btn" data-filter="done">Đã làm</button>
+        <button class="filter-btn" data-filter="todo">Chưa làm</button>
+      </div>
+    </section>
+
+    <section id="examGrid" class="exam-grid" aria-live="polite"></section>
+
+    <footer>
+      <strong>THPT Lương Sơn • Môn Toán 12</strong> — Thầy Hoàn DZ<br />
+      Nút <strong>✓</strong> trên mỗi thẻ giúp học sinh tự đánh dấu đề đã hoàn thành trên thiết bị của mình.
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KHU VỰC CẬP NHẬT DANH SÁCH ĐỀ THI (THẦY CHỈ CẦN SỬA/THÊM TẠI ĐÂY)
+    // - trangThai: "open" (đang mở làm bài) hoặc "soon" (sắp mở, chưa bấm được)
+    // - moi: true (hiện nhãn MỚI màu vàng nổi bật) hoặc false
+    // - file: tên file HTML nằm cùng thư mục trên GitHub Pages (vd: "de10.html")
+    // =========================================================================
+    const DANH_SACH_DE = [
+      {
+        id: "de05",
+        ten: "Đề ôn số 5",
+        ma: "0105",
+        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        file: "de05.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "open",
+        moi: false
+      },
+      {
+        id: "de06",
+        ten: "Đề ôn số 6",
+        ma: "0106",
+        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        file: "de06.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "open",
+        moi: false
+      },
+      {
+        id: "de07",
+        ten: "Đề ôn số 7",
+        ma: "0107",
+        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        file: "de07.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "open",
+        moi: false
+      },
+      {
+        id: "de08",
+        ten: "Đề ôn số 8",
+        ma: "0108",
+        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        file: "de08.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "open",
+        moi: false
+      },
+      {
+        id: "de09",
+        ten: "Đề ôn số 9",
+        ma: "0109",
+        moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+        file: "de09.html",
+        thoiGian: "90 phút",
+        cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+        trangThai: "open",
+        moi: true
+      }
+
+      // === MẪU THÊM ĐỀ MỚI SAU NÀY (Bỏ dấu // và thêm dấu phẩy ở ngoặc } phía trên) ===
+      // ,{
+      //   id: "de10",
+      //   ten: "Đề ôn số 10",
+      //   ma: "0110",
+      //   moTa: "Đề ôn tập tổng hợp chuẩn cấu trúc 2025 – 2026",
+      //   file: "de10.html",
+      //   thoiGian: "90 phút",
+      //   cauTruc: "12 TN • 4 Đ/S • 6 TLN",
+      //   trangThai: "open",
+      //   moi: true
+      // }
+    ];
+
+    const STORAGE_KEY = "hoanlc8x_toan12_done_v1";
+    let currentFilter = "all";
+    let searchTerm = "";
+
+    function getDoneSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return new Set(raw ? JSON.parse(raw) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveDoneSet(doneSet) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+      } catch {
+        // Bỏ qua nếu trình duyệt chặn localStorage
+      }
+    }
+
+    function toggleDone(id) {
+      const doneSet = getDoneSet();
+      if (doneSet.has(id)) {
+        doneSet.delete(id);
+      } else {
+        doneSet.add(id);
+      }
+      saveDoneSet(doneSet);
+      render();
+    }
+
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function render() {
+      const grid = document.getElementById("examGrid");
+      const doneSet = getDoneSet();
+
+      const totalCount = DANH_SACH_DE.length;
+      const openCount = DANH_SACH_DE.filter(d => d.trangThai === "open").length;
+      const doneCount = DANH_SACH_DE.filter(d => doneSet.has(d.id)).length;
+
+      document.getElementById("statTotal").textContent = totalCount;
+      document.getElementById("statOpen").textContent = openCount;
+      document.getElementById("statDone").textContent = `${doneCount}/${openCount}`;
+
+      const keyword = normalizeText(searchTerm.trim());
+
+      const filtered = DANH_SACH_DE.filter(item => {
+        const isDone = doneSet.has(item.id);
+        if (currentFilter === "open" && item.trangThai !== "open") return false;
+        if (currentFilter === "done" && !isDone) return false;
+        if (currentFilter === "todo" && (isDone || item.trangThai !== "open")) return false;
+
+        if (keyword) {
+          const hay = normalizeText(`${item.ten} ${item.ma} ${item.moTa} ${item.id}`);
+          if (!hay.includes(keyword)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Không tìm thấy đề phù hợp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isOpen = item.trangThai === "open";
+        const isDone = doneSet.has(item.id);
+
+        const badges = [];
+        if (item.moi && isOpen) {
+          badges.push(`<span class="status-badge status-new">MỚI</span>`);
+        }
+        if (isOpen) {
+          badges.push(`<span class="status-badge status-open">Sẵn sàng</span>`);
+        } else {
+          badges.push(`<span class="status-badge status-soon">Sắp mở</span>`);
+        }
+
+        const actionBtn = isOpen
+          ? `<a class="btn-start" href="./${item.file}">Vào làm bài →</a>`
+          : `<span class="btn-disabled">Chưa mở đề</span>`;
+
+        const checkTitle = isDone ? "Bỏ đánh dấu đã làm" : "Đánh dấu đã làm";
+
+        return `
+          <article class="exam-card ${isOpen ? "" : "is-soon"}">
+            <div>
+              <div class="card-top">
+                <span class="code-badge">MÃ ${item.ma}</span>
+                <div class="tag-row">${badges.join("")}</div>
+              </div>
+              <div style="margin-top: 12px;">
+                <h2 class="exam-title">${item.ten}</h2>
+                <p class="exam-sub">${item.moTa}</p>
+              </div>
+            </div>
+
+            <div class="meta-list">
+              <div class="meta-item">
+                <span>Thời gian</span>
+                <strong>${item.thoiGian}</strong>
+              </div>
+              <div class="meta-item">
+                <span>Cấu trúc</span>
+                <strong>${item.cauTruc}</strong>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              ${actionBtn}
+              ${
+                isOpen
+                  ? `<button class="btn-check ${isDone ? "done" : ""}" type="button" title="${checkTitle}" aria-label="${checkTitle}" onclick="toggleDone('${item.id}')">✓</button>`
+                  : ""
+              }
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      render();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
