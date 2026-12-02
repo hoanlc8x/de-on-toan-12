@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề ôn số 9 – Mã đề 0109 – Toán THPT (Dành cho Học sinh)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --bad-border: #fca5a5;
+      --warn-bg: #fef3c7;
+      --warn: #b45309;
+      --radius: 12px;
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: calc(15.5px * var(--font-scale));
+    }
+    .hidden { display: none !important; }
+
+    /* Top sticky header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .font-controls {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .font-controls button {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .font-controls button:hover { background: #f8fafc; color: var(--text); }
+    .font-controls button.active { background: var(--primary-soft); color: var(--primary); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .badge-hs-locked {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 275px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; position: static !important; }
+    }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .exam-header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 640px) {
+      .exam-header-grid { grid-template-columns: 1fr; }
+    }
+    .hdr-org { font-weight: 700; font-size: 14.5px; color: var(--text); }
+    .hdr-author { font-weight: 700; font-size: 13.5px; color: #334155; margin-top: 2px; }
+    .hdr-paper { font-weight: 800; font-size: 16px; color: var(--primary-dark); margin-top: 4px; }
+    .hdr-title { font-weight: 800; font-size: 15.5px; color: var(--text); }
+    .hdr-sub { font-weight: 700; font-size: 14px; color: #334155; margin-top: 2px; }
+    .hdr-meta { font-style: italic; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .exam-meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .meta-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    /* Student info card */
+    .student-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .student-field {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 200px;
+    }
+    .student-field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .student-field input {
+      width: 100%;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    .student-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* GV Toolbar */
+    .gv-toolbar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gv-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gv-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .gv-note { font-size: 13.5px; color: #1e3a8a; }
+    .gv-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Quick Key Panel */
+    .quick-key-panel {
+      background: #fff;
+      border: 1px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.08);
+    }
+    .qk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .qk-head h3 { margin: 0; font-size: 15.5px; color: var(--primary-dark); }
+    .btn-close-qk {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .qk-section { margin-top: 10px; }
+    .qk-section h4 { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); }
+    .qk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 6px;
+    }
+    .qk-cell {
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 7px;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .qk-cell strong { color: var(--primary-dark); }
+    .qk-tf-list { display: grid; gap: 6px; }
+    .qk-row {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .qk-row strong { color: var(--primary-dark); }
+
+    /* Result Banner */
+    .result-banner {
+      background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.22);
+    }
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .score-big {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .score-big span { font-size: 17px; font-weight: 500; opacity: 0.85; }
+    .result-meta { font-size: 13.5px; opacity: 0.92; margin-top: 4px; }
+    .result-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 600px) {
+      .result-breakdown { grid-template-columns: 1fr; }
+    }
+    .rb-box {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .rb-box strong { display: block; font-size: 15.5px; margin-top: 2px; }
+
+    /* Section Header */
+    .part-header {
+      background: #1e293b;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 16px;
+      margin: 22px 0 12px;
+    }
+    .part-header h2 {
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+    .part-header p {
+      margin: 3px 0 0;
+      font-size: 12.8px;
+      color: #cbd5e1;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 76px;
+      transition: border-color 0.2s;
+    }
+    .q-card.is-correct { border-left: 4px solid var(--ok); }
+    .q-card.is-wrong { border-left: 4px solid var(--bad); }
+    .q-card.is-partial { border-left: 4px solid #d97706; }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 15px;
+    }
+    .q-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .q-status.ok { background: var(--ok-bg); color: var(--ok); }
+    .q-status.bad { background: var(--bad-bg); color: var(--bad); }
+    .q-status.partial { background: var(--warn-bg); color: var(--warn); }
+
+    .q-body-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .q-body-side { grid-template-columns: 1fr; }
+    }
+    .q-prompt p { margin: 0 0 8px; }
+    .q-media {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .center-media {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+      overflow-x: auto;
+    }
+    .exam-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: center;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td:first-child { text-align: left; font-weight: 600; }
+
+    /* Part 1 Options */
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 600px) {
+      .mcq-grid { grid-template-columns: 1fr; }
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      width: 100%;
+      font-size: inherit;
+      color: var(--text);
+    }
+    .mcq-opt:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+    .mcq-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mcq-opt.correct-opt {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .mcq-opt.wrong-opt {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+    .mcq-opt:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: #fff;
+      color: #334155;
+    }
+    .mcq-opt.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .mcq-opt.correct-opt .opt-letter {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .mcq-opt.wrong-opt .opt-letter {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+
+    /* Part 2 True/False */
+    .tf-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+    .tf-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 13px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #fafcff;
+    }
+    @media (max-width: 600px) {
+      .tf-row { grid-template-columns: 1fr; }
+    }
+    .tf-row.tf-ok { border-color: var(--ok-border); background: #f0fdf4; }
+    .tf-row.tf-bad { border-color: var(--bad-border); background: #fef2f2; }
+    .tf-text { font-size: inherit; }
+    .tf-label { font-weight: 700; color: var(--primary-dark); margin-right: 4px; }
+    .tf-btns {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      padding: 6px 13px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .tf-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .tf-btn.sel-t, .tf-btn.sel-f {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tf-btn.ans-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .tf-btn.ans-bad {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+    .tf-btn:disabled { cursor: default; }
+    .tf-key-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok);
+      margin-left: 4px;
+    }
+
+    /* Part 3 Short Answer */
+    .sa-wrap {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sa-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #334155;
+    }
+    .sa-input {
+      width: 170px;
+      padding: 9px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      outline: none;
+    }
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .sa-input.sa-ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .sa-input.sa-bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+    .sa-unit { font-size: 13.5px; color: var(--muted); }
+    .sa-key-badge {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Solution Box */
+    .q-footer {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-sol-toggle {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sol-toggle:hover { background: #dbeafe; }
+    .solution-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      font-size: 0.96em;
+    }
+    .solution-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .solution-box p { margin: 6px 0; }
+    .sol-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .sol-list li { margin-bottom: 6px; }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 74px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .timer-display {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+      margin: 4px 0 10px;
+    }
+    .timer-display.urgent { color: var(--bad); }
+    .timer-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.8px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--bad);
+      border: 1px solid #fecaca;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-danger-outline:hover { background: #fef2f2; }
+
+    .nav-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .nav-group-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 10px 0 6px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .nav-dot {
+      height: 31px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-dot:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-dot.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .nav-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .nav-dot.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .nav-dot.partial { background: #f59e0b; border-color: #d97706; color: #fff; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .lg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .lg-swatch {
+      width: 10px; height: 10px; border-radius: 3px; display: inline-block;
+      border: 1px solid var(--border);
+    }
+    .exam-end {
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin: 24px 0 8px;
+    }
+
+    @media print {
+      .topbar, .sidebar, .gv-toolbar, .student-card, .btn-sol-toggle, .result-banner { display: none !important; }
+      body { background: #fff; }
+      .layout { display: block; margin: 0; padding: 0; }
+      .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">MÃ ĐỀ 0109</span>
+        <div>
+          <div class="brand-title">Đề ôn số 9 – Môn Toán</div>
+          <div class="brand-sub">Khảo sát chất lượng ôn TN THPT • Lần 1 (2026-2027)</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="font-controls" aria-label="Cỡ chữ">
+          <button type="button" onclick="setFontScale(0.92, this)">A-</button>
+          <button type="button" class="active" onclick="setFontScale(1, this)">A</button>
+          <button type="button" onclick="setFontScale(1.14, this)">A+</button>
+        </div>
+        
+      <span class="badge-hs-locked">Chế độ Học sinh</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="main-col">
+      <div class="exam-header">
+        <div class="exam-header-grid">
+          <div>
+            <div class="hdr-org">SỞ GD-ĐT PHÚ THỌ</div>
+            <div class="hdr-author">THẦY HOÀN DZ</div>
+            <div class="hdr-paper">ĐỀ ÔN SỐ 9</div>
+            <div class="hdr-meta">Mã đề thi: 0109</div>
+          </div>
+          <div>
+            <div class="hdr-title">KHẢO SÁT CHẤT LƯỢNG ÔN TN THPT</div>
+            <div class="hdr-sub">LẦN THỨ 1 – NĂM HỌC 2026-2027</div>
+            <div class="hdr-meta">Môn: TOÁN &nbsp;•&nbsp; Thời gian: 90 phút</div>
+          </div>
+        </div>
+        <div class="exam-meta-pills">
+          <span class="meta-pill">Phần I: 12 câu TN (3,0 đ)</span>
+          <span class="meta-pill">Phần II: 4 câu Đúng/Sai (4,0 đ)</span>
+          <span class="meta-pill">Phần III: 6 câu Trả lời ngắn (3,0 đ)</span>
+          <span class="meta-pill">Tổng: 22 câu • Thang 10 điểm</span>
+        </div>
+      </div>
+
+      
+
+      <div id="studentInfoCard" class="student-card">
+        <div class="student-field">
+          <label for="stuName">Họ và tên:</label>
+          <input id="stuName" type="text" placeholder="Nhập họ và tên học sinh..." oninput="saveState()" />
+        </div>
+        <div class="student-field" style="flex: 0 1 180px;">
+          <label for="stuClass">Lớp:</label>
+          <input id="stuClass" type="text" placeholder="VD: 12A1" oninput="saveState()" />
+        </div>
+      </div>
+
+      <div id="resultBanner" class="result-banner hidden"></div>
+      <div id="examContainer"></div>
+      <div class="exam-end">————— HẾT —————</div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="hsBar" class="side-card">
+        <div style="font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;">Thời gian làm bài</div>
+        <div id="timerDisplay" class="timer-display">90:00</div>
+        <div class="timer-btns">
+          <button type="button" id="btnTimerToggle" class="btn btn-outline btn-sm" onclick="toggleTimer()">Bắt đầu tính giờ</button>
+        </div>
+        <div class="progress-info">
+          <span>Tiến độ làm bài</span>
+          <span id="progressText">0/22 câu</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <button type="button" id="btnSubmit" class="btn btn-primary" onclick="submitExam()">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" id="btnReset" class="btn btn-danger-outline" onclick="resetExam()">Làm lại từ đầu</button>
+      </div>
+
+      <div class="side-card">
+        <div class="nav-title">Bảng điều hướng nhanh</div>
+        <div id="navContainer"></div>
+        <div class="legend">
+          <span class="lg-item"><i class="lg-swatch" style="background:#fff"></i>Chưa làm</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--primary-soft);border-color:var(--primary)"></i>Đã làm</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--ok);border-color:var(--ok)"></i>Đúng</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--bad);border-color:var(--bad)"></i>Sai</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "DE0109_state_hs_v1";
+    const EXAM = {"meta": {"org": "SỞ GD-ĐT PHÚ THỌ", "author": "THẦY HOÀN DZ", "examTitle": "KHẢO SÁT CHẤT LƯỢNG ÔN TN THPT", "subtitle": "LẦN THỨ 1 – NĂM HỌC 2026-2027", "code": "0109", "paperName": "ĐỀ ÔN SỐ 9", "subject": "Môn: TOÁN", "durationMinutes": 90}, "part1": [{"id": "p1_1", "num": 1, "prompt": "Cặp số $(x; y)$ nào sau đây <strong>không</strong> phải là nghiệm của hệ bất phương trình $\\begin{cases} x + y - 2 \\le 0 \\\\ 2x - y + 1 \\ge 0 \\\\ x - 3y < 4 \\end{cases}$?", "media": "", "mediaPos": "none", "options": ["$(0; 1)$", "$(1; 0)$", "$(2; 1)$", "$(0; 0)$"]}, {"id": "p1_2", "num": 2, "prompt": "Biểu đồ cột dưới đây thống kê số lượng học sinh lớp $12$A đăng ký môn thi tự chọn thứ nhất trong kỳ khảo sát chất lượng (mỗi học sinh chỉ đăng ký đúng một môn ở bảng này):<div class=\"center-media\"><svg viewBox=\"0 0 470 225\" class=\"exam-svg\" style=\"max-width:470px\" role=\"img\" aria-label=\"Biểu đồ cột thống kê môn thi tự chọn của học sinh lớp 12A\">\n  <defs>\n    <marker id=\"arr-q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <line x1=\"42.0\" y1=\"169.6\" x2=\"439.7\" y2=\"169.6\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"169.6\" x2=\"42.0\" y2=\"169.6\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"173.6\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">2</text><line x1=\"42.0\" y1=\"146.2\" x2=\"439.7\" y2=\"146.2\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"146.2\" x2=\"42.0\" y2=\"146.2\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"150.2\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">4</text><line x1=\"42.0\" y1=\"122.7\" x2=\"439.7\" y2=\"122.7\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"122.7\" x2=\"42.0\" y2=\"122.7\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"126.7\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">6</text><line x1=\"42.0\" y1=\"99.3\" x2=\"439.7\" y2=\"99.3\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"99.3\" x2=\"42.0\" y2=\"99.3\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"103.3\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">8</text><line x1=\"42.0\" y1=\"75.9\" x2=\"439.7\" y2=\"75.9\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"75.9\" x2=\"42.0\" y2=\"75.9\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"79.9\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">10</text><line x1=\"42.0\" y1=\"52.5\" x2=\"439.7\" y2=\"52.5\" stroke=\"#cbd5e1\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><line x1=\"37.0\" y1=\"52.5\" x2=\"42.0\" y2=\"52.5\" stroke=\"#1e293b\" stroke-width=\"1.2\"/><text x=\"33.0\" y=\"56.5\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">12</text>\n  <rect x=\"92.2\" y=\"75.9\" width=\"43.0\" height=\"117.1\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"113.7\" y=\"69.9\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">10</text><text x=\"113.7\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Vật lí</text><rect x=\"163.8\" y=\"99.3\" width=\"43.0\" height=\"93.7\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"185.3\" y=\"93.3\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">8</text><text x=\"185.3\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Hóa học</text><rect x=\"235.5\" y=\"146.2\" width=\"43.0\" height=\"46.8\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"257.0\" y=\"140.2\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">4</text><text x=\"257.0\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Sinh học</text><rect x=\"307.1\" y=\"52.5\" width=\"43.0\" height=\"140.5\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"328.6\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">12</text><text x=\"328.6\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Lịch sử</text><rect x=\"378.8\" y=\"122.7\" width=\"43.0\" height=\"70.3\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.35\" rx=\"2\"/><text x=\"400.3\" y=\"116.7\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e3a8a\">6</text><text x=\"400.3\" y=\"211.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">Địa lí</text>\n  <line x1=\"42.0\" y1=\"193.0\" x2=\"450.4\" y2=\"193.0\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr-q2)\"/>\n  <line x1=\"42.0\" y1=\"193.0\" x2=\"42.0\" y2=\"26.7\" stroke=\"#1e293b\" stroke-width=\"1.4\" marker-end=\"url(#arr-q2)\"/>\n  <text x=\"42.0\" y=\"19.7\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"600\" fill=\"#1e293b\">Số học sinh</text>\n  <text x=\"33.0\" y=\"207.0\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">0</text>\n</svg></div>Chọn ngẫu nhiên một học sinh của lớp $12$A. Xác suất để học sinh được chọn đăng ký môn Vật lí hoặc môn Địa lí bằng", "media": "", "mediaPos": "none", "options": ["$0{,}40$", "$0{,}25$", "$0{,}15$", "$0{,}55$"]}, {"id": "p1_3", "num": 3, "prompt": "Tập nghiệm của phương trình $\\sin x = -1$ là", "media": "", "mediaPos": "none", "options": ["$S = \\left\\{-\\dfrac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\pi + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{-\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$"]}, {"id": "p1_4", "num": 4, "prompt": "Thống kê chiều cao (đơn vị: $\\text{cm}$) của $40$ học sinh lớp $12$B tại một trường THPT, ta thu được bảng tần số ghép nhóm sau:<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Chiều cao ($\\text{cm}$)</th>\n      <th>$[150; 155)$</th>\n      <th>$[155; 160)$</th>\n      <th>$[160; 165)$</th>\n      <th>$[165; 170)$</th>\n      <th>$[170; 175)$</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td><strong>Số học sinh</strong></td><td>$4$</td><td>$10$</td><td>$16$</td><td>$6$</td><td>$4$</td></tr>\n  </tbody>\n</table></div>Số trung bình cộng của mẫu số liệu ghép nhóm trên bằng", "media": "", "mediaPos": "none", "options": ["$162{,}5$", "$162$", "$161{,}5$", "$163$"]}, {"id": "p1_5", "num": 5, "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình vẽ bên. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?", "media": "<svg viewBox=\"0 0 245 215\" class=\"exam-svg\" style=\"max-width:240px\" role=\"img\" aria-label=\"Đồ thị hàm số bậc ba\">\n  <defs>\n    <clipPath id=\"clip-q5\"><rect x=\"20.1\" y=\"22.3\" width=\"198.7\" height=\"176.3\"/></clipPath>\n    <marker id=\"arr-q5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q5)\">\n    <path d=\"M29.01,218.29 L30.49,206.41 L31.98,195.05 L33.47,184.19 L34.96,173.81 L36.44,163.92 L37.93,154.50 L39.42,145.55 L40.91,137.05 L42.39,129.00 L43.88,121.39 L45.37,114.20 L46.85,107.44 L48.34,101.09 L49.83,95.15 L51.32,89.60 L52.80,84.43 L54.29,79.65 L55.78,75.23 L57.26,71.17 L58.75,67.47 L60.24,64.11 L61.73,61.08 L63.21,58.37 L64.70,55.99 L66.19,53.91 L67.68,52.13 L69.16,50.65 L70.65,49.44 L72.14,48.51 L73.62,47.84 L75.11,47.43 L76.60,47.27 L78.09,47.34 L79.57,47.64 L81.06,48.17 L82.55,48.91 L84.03,49.85 L85.52,50.99 L87.01,52.31 L88.50,53.81 L89.98,55.48 L91.47,57.32 L92.96,59.30 L94.45,61.42 L95.93,63.68 L97.42,66.07 L98.91,68.57 L100.39,71.18 L101.88,73.89 L103.37,76.69 L104.86,79.58 L106.34,82.54 L107.83,85.56 L109.32,88.64 L110.80,91.76 L112.29,94.92 L113.78,98.12 L115.27,101.33 L116.75,104.56 L118.24,107.79 L119.73,111.02 L121.22,114.23 L122.70,117.43 L124.19,120.59 L125.68,123.71 L127.16,126.78 L128.65,129.80 L130.14,132.75 L131.63,135.62 L133.11,138.42 L134.60,141.12 L136.09,143.72 L137.58,146.21 L139.06,148.59 L140.55,150.84 L142.04,152.95 L143.52,154.92 L145.01,156.74 L146.50,158.39 L147.99,159.88 L149.47,161.18 L150.96,162.30 L152.45,163.23 L153.93,163.95 L155.42,164.45 L156.91,164.74 L158.40,164.79 L159.88,164.61 L161.37,164.17 L162.86,163.48 L164.35,162.52 L165.83,161.29 L167.32,159.78 L168.81,157.97 L170.29,155.87 L171.78,153.45 L173.27,150.72 L174.76,147.66 L176.24,144.27 L177.73,140.53 L179.22,136.44 L180.70,131.99 L182.19,127.17 L183.68,121.98 L185.17,116.39 L186.65,110.41 L188.14,104.02 L189.63,97.22 L191.12,90.00 L192.60,82.35 L194.09,74.26 L195.58,65.72 L197.06,56.72 L198.55,47.26 L200.04,37.33 L201.53,26.91 L203.01,16.00 L204.50,4.59 L205.99,-7.33 L207.47,-19.77\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  </g>\n  <line x1=\"18.1\" y1=\"135.4\" x2=\"224.9\" y2=\"135.4\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q5)\"/>\n  <line x1=\"158.0\" y1=\"200.1\" x2=\"158.0\" y2=\"16.4\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q5)\"/>\n  <polyline points=\"76.9,135.4 76.9,47.3 158.0,47.3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.15\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"158.0\" cy=\"135.4\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"158.0\" cy=\"164.8\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"76.9\" cy=\"135.4\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"76.9\" cy=\"47.3\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"158.0\" cy=\"47.3\" r=\"2.4\" fill=\"#1e293b\"/>\n  <text x=\"220.9\" y=\"149.4\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"145.0\" y=\"26.4\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"164.0\" y=\"130.4\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"76.9\" y=\"150.4\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">−2</text>\n  <text x=\"166.0\" y=\"51.3\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">3</text>\n  <text x=\"165.0\" y=\"176.8\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n</svg>", "mediaPos": "side", "options": ["$(-2; 0)$", "$(-\\infty; -2)$", "$(0; +\\infty)$", "$(-1; 3)$"]}, {"id": "p1_6", "num": 6, "prompt": "Cho hàm số $y = \\dfrac{ax^2 + bx + c}{mx + n}$ ($a \\neq 0$, $m \\neq 0$) có bảng biến thiên như sau:<div class=\\\"center-media\\\"><svg viewBox=\"0 0 520 154\" class=\"exam-svg bbt-svg\" style=\"max-width:520px\" role=\"img\" aria-label=\"Bảng biến thiên hàm phân thức bậc hai trên bậc nhất\">\n  <defs>\n    <marker id=\"arr-bbt6\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <rect x=\"1\" y=\"1\" width=\"518\" height=\"152\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\" rx=\"3\"/>\n  <line x1=\"64\" y1=\"1\" x2=\"64\" y2=\"153\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"34\" x2=\"519\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"68\" x2=\"519\" y2=\"68\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"287.5\" y1=\"34\" x2=\"287.5\" y2=\"153\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"292.5\" y1=\"34\" x2=\"292.5\" y2=\"153\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"32\" y=\"22\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"32\" y=\"56\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">y'</text>\n  <text x=\"32\" y=\"114\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">y</text>\n  <text x=\"98\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−∞</text>\n  <text x=\"192\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−2</text>\n  <text x=\"290\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text>\n  <text x=\"388\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"482\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">+∞</text>\n  <text x=\"145.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"192\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"241.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"339.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"388\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"435.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"98\" y=\"142\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−∞</text>\n  <text x=\"192\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−3</text>\n  <text x=\"272\" y=\"142\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#0f172a\">−∞</text>\n  <text x=\"308\" y=\"86\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#0f172a\">+∞</text>\n  <text x=\"388\" y=\"142\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">1</text>\n  <text x=\"482\" y=\"86\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">+∞</text>\n  <line x1=\"112\" y1=\"133\" x2=\"178\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n  <line x1=\"206\" y1=\"87\" x2=\"260\" y2=\"132\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n  <line x1=\"320\" y1=\"88\" x2=\"376\" y2=\"133\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n  <line x1=\"400\" y1=\"133\" x2=\"468\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt6)\"/>\n</svg></div>Điểm cực đại của hàm số đã cho là", "media": "", "mediaPos": "none", "options": ["$x = 0$", "$x = -3$", "$x = -2$", "$x = 1$"]}, {"id": "p1_7", "num": 7, "prompt": "Cho hàm số $y = f(x)$ liên tục trên đoạn $[-1; 4]$ và có bảng biến thiên như sau:<div class=\\\"center-media\\\"><svg viewBox=\"0 0 460 156\" class=\"exam-svg bbt-svg\" style=\"max-width:460px\" role=\"img\" aria-label=\"Bảng biến thiên hàm số f(x) trên đoạn [-1; 4]\">\n  <defs>\n    <marker id=\"arr-bbt7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <rect x=\"1\" y=\"1\" width=\"458\" height=\"154\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\" rx=\"3\"/>\n  <line x1=\"66\" y1=\"1\" x2=\"66\" y2=\"155\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"34\" x2=\"459\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"68\" x2=\"459\" y2=\"68\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"33\" y=\"22\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"33\" y=\"56\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f'(x)</text>\n  <text x=\"33\" y=\"116\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f(x)</text>\n  <text x=\"98\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text>\n  <text x=\"202\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">1</text>\n  <text x=\"314\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">3</text>\n  <text x=\"424\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">4</text>\n  <text x=\"150.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"202\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"258.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"314\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"369.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"98\" y=\"98\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">2</text>\n  <text x=\"202\" y=\"143\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−4</text>\n  <text x=\"314\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">3</text>\n  <text x=\"424\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−2</text>\n  <line x1=\"110\" y1=\"100\" x2=\"188\" y2=\"135\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n  <line x1=\"216\" y1=\"135\" x2=\"302\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n  <line x1=\"326\" y1=\"87\" x2=\"410\" y2=\"118\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n</svg></div>Giá trị nhỏ nhất của hàm số $y = f(x)$ trên đoạn $[-1; 4]$ bằng", "media": "", "mediaPos": "none", "options": ["$1$", "$-2$", "$3$", "$-4$"]}, {"id": "p1_8", "num": 8, "prompt": "Đường tiệm cận xiên của đồ thị hàm số $y = 3x + 2 - \\dfrac{5}{x - 1}$ có phương trình là", "media": "", "mediaPos": "none", "options": ["$y = 3x - 2$", "$y = 3x + 2$", "$x = 1$", "$y = 3$"]}, {"id": "p1_9", "num": 9, "prompt": "Đồ thị ở hình vẽ bên là đồ thị của hàm số nào trong bốn hàm số dưới đây?", "media": "<svg viewBox=\"0 0 250 225\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Đồ thị hàm số phân thức bậc nhất trên bậc nhất\">\n  <defs>\n    <clipPath id=\"clip-q9\"><rect x=\"15.5\" y=\"20.1\" width=\"211.8\" height=\"190.1\"/></clipPath>\n    <marker id=\"arr-q9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q9)\">\n    <line x1=\"100.2\" y1=\"210.3\" x2=\"100.2\" y2=\"20.1\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <line x1=\"15.5\" y1=\"97.6\" x2=\"227.2\" y2=\"97.6\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <path d=\"M15.46,69.46 L16.04,69.27 L16.62,69.07 L17.20,68.87 L17.77,68.67 L18.35,68.47 L18.93,68.26 L19.51,68.05 L20.09,67.84 L20.67,67.62 L21.24,67.40 L21.82,67.18 L22.40,66.95 L22.98,66.73 L23.56,66.49 L24.14,66.26 L24.71,66.02 L25.29,65.77 L25.87,65.52 L26.45,65.27 L27.03,65.02 L27.61,64.76 L28.18,64.50 L28.76,64.23 L29.34,63.96 L29.92,63.68 L30.50,63.40 L31.08,63.11 L31.65,62.82 L32.23,62.52 L32.81,62.22 L33.39,61.92 L33.97,61.61 L34.55,61.29 L35.13,60.97 L35.70,60.64 L36.28,60.30 L36.86,59.96 L37.44,59.62 L38.02,59.26 L38.60,58.90 L39.17,58.54 L39.75,58.16 L40.33,57.78 L40.91,57.40 L41.49,57.00 L42.07,56.60 L42.64,56.18 L43.22,55.76 L43.80,55.34 L44.38,54.90 L44.96,54.45 L45.54,53.99 L46.11,53.53 L46.69,53.05 L47.27,52.57 L47.85,52.07 L48.43,51.56 L49.01,51.04 L49.58,50.51 L50.16,49.96 L50.74,49.41 L51.32,48.84 L51.90,48.25 L52.48,47.65 L53.05,47.04 L53.63,46.41 L54.21,45.77 L54.79,45.11 L55.37,44.43 L55.95,43.74 L56.52,43.03 L57.10,42.29 L57.68,41.54 L58.26,40.77 L58.84,39.97 L59.42,39.16 L59.99,38.32 L60.57,37.45 L61.15,36.56 L61.73,35.64 L62.31,34.70 L62.89,33.72 L63.47,32.71 L64.04,31.68 L64.62,30.60 L65.20,29.50 L65.78,28.35 L66.36,27.17 L66.94,25.94 L67.51,24.67 L68.09,23.36 L68.67,22.00 L69.25,20.59 L69.83,19.12 L70.41,17.59 L70.98,16.01 L71.56,14.36 L72.14,12.64 L72.72,10.85 L73.30,8.99\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n    <path d=\"M119.45,221.03 L120.53,214.49 L121.61,208.61 L122.68,203.29 L123.76,198.46 L124.84,194.05 L125.92,190.01 L127.00,186.30 L128.07,182.87 L129.15,179.70 L130.23,176.75 L131.31,174.01 L132.38,171.45 L133.46,169.06 L134.54,166.82 L135.62,164.71 L136.70,162.73 L137.77,160.86 L138.85,159.10 L139.93,157.43 L141.01,155.85 L142.09,154.35 L143.16,152.93 L144.24,151.57 L145.32,150.28 L146.40,149.05 L147.47,147.88 L148.55,146.76 L149.63,145.69 L150.71,144.66 L151.79,143.68 L152.86,142.73 L153.94,141.83 L155.02,140.96 L156.10,140.12 L157.18,139.32 L158.25,138.54 L159.33,137.80 L160.41,137.08 L161.49,136.38 L162.56,135.71 L163.64,135.06 L164.72,134.44 L165.80,133.83 L166.88,133.24 L167.95,132.68 L169.03,132.13 L170.11,131.59 L171.19,131.08 L172.27,130.58 L173.34,130.09 L174.42,129.62 L175.50,129.16 L176.58,128.71 L177.65,128.28 L178.73,127.86 L179.81,127.45 L180.89,127.05 L181.97,126.66 L183.04,126.28 L184.12,125.91 L185.20,125.55 L186.28,125.20 L187.36,124.86 L188.43,124.53 L189.51,124.20 L190.59,123.89 L191.67,123.58 L192.75,123.27 L193.82,122.98 L194.90,122.69 L195.98,122.41 L197.06,122.13 L198.13,121.86 L199.21,121.59 L200.29,121.34 L201.37,121.08 L202.45,120.83 L203.52,120.59 L204.60,120.35 L205.68,120.12 L206.76,119.89 L207.84,119.67 L208.91,119.45 L209.99,119.24 L211.07,119.02 L212.15,118.82 L213.22,118.62 L214.30,118.42 L215.38,118.22 L216.46,118.03 L217.54,117.84 L218.61,117.66 L219.69,117.48 L220.77,117.30 L221.85,117.12 L222.93,116.95 L224.00,116.78 L225.08,116.62 L226.16,116.45 L227.24,116.29\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  </g>\n  <line x1=\"15.5\" y1=\"124.7\" x2=\"233.1\" y2=\"124.7\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q9)\"/>\n  <line x1=\"129.4\" y1=\"210.3\" x2=\"129.4\" y2=\"14.7\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q9)\"/>\n  <circle cx=\"129.4\" cy=\"124.7\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"100.2\" cy=\"124.7\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"187.8\" cy=\"124.7\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"129.4\" cy=\"97.6\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"129.4\" cy=\"179.0\" r=\"2.3\" fill=\"#1e293b\"/>\n  <text x=\"229.1\" y=\"138.7\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"116.4\" y=\"23.7\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"135.4\" y=\"137.7\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"94.2\" y=\"138.7\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n  <text x=\"192.8\" y=\"138.7\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">2</text>\n  <text x=\"136.4\" y=\"92.6\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"137.4\" y=\"183.0\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−2</text>\n</svg>", "mediaPos": "side", "options": ["$y = \\dfrac{x + 2}{x + 1}$", "$y = \\dfrac{x - 2}{x - 1}$", "$y = \\dfrac{x - 2}{x + 1}$", "$y = \\dfrac{-x - 2}{x + 1}$"]}, {"id": "p1_10", "num": 10, "prompt": "Giá trị nhỏ nhất của hàm số $y = x + \\dfrac{16}{x}$ trên đoạn $[2; 6]$ bằng", "media": "", "mediaPos": "none", "options": ["$8$", "$10$", "$\\dfrac{26}{3}$", "$4$"]}, {"id": "p1_11", "num": 11, "prompt": "Cho hình lăng trụ tam giác $ABC.A'B'C'$ (xem hình minh họa bên). Đẳng thức vectơ nào sau đây là đúng?", "media": "<svg viewBox=\"0 0 215 200\" class=\"exam-svg\" style=\"max-width:210px\" role=\"img\" aria-label=\"Hình lăng trụ tam giác ABC.A'B'C'\">\n  <line x1=\"79.3\" y1=\"131.5\" x2=\"28.0\" y2=\"169.8\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"79.3\" y1=\"131.5\" x2=\"161.4\" y2=\"169.8\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"79.3\" y1=\"131.5\" x2=\"102.4\" y2=\"30.2\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"28.0\" y1=\"169.8\" x2=\"161.4\" y2=\"169.8\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"161.4\" y1=\"169.8\" x2=\"184.5\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"184.5\" y1=\"68.5\" x2=\"51.1\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"51.1\" y1=\"68.5\" x2=\"28.0\" y2=\"169.8\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"102.4\" y1=\"30.2\" x2=\"51.1\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"102.4\" y1=\"30.2\" x2=\"184.5\" y2=\"68.5\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"79.3\" cy=\"131.5\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"69.3\" y=\"124.5\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"28.0\" cy=\"169.8\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"17.0\" y=\"182.8\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"161.4\" cy=\"169.8\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"170.4\" y=\"182.8\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"102.4\" cy=\"30.2\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"102.4\" y=\"21.2\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">A'</text><circle cx=\"51.1\" cy=\"68.5\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"37.1\" y=\"71.5\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">B'</text><circle cx=\"184.5\" cy=\"68.5\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"196.5\" y=\"71.5\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">C'</text>\n</svg>", "mediaPos": "side", "options": ["$\\overrightarrow{AB} + \\overrightarrow{B'C'} = \\overrightarrow{AC'}$", "$\\overrightarrow{AB} + \\overrightarrow{B'C'} = \\overrightarrow{AC}$", "$\\overrightarrow{AB} + \\overrightarrow{BB'} = \\overrightarrow{A'B}$", "$\\overrightarrow{BC} + \\overrightarrow{AA'} = \\overrightarrow{CB'}$"]}, {"id": "p1_12", "num": 12, "prompt": "Cho tứ diện đều $ABCD$ có cạnh bằng $4$ (xem hình minh họa bên). Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{AC}$ bằng", "media": "<svg viewBox=\"0 0 215 200\" class=\"exam-svg\" style=\"max-width:205px\" role=\"img\" aria-label=\"Tứ diện đều ABCD\">\n  <line x1=\"30.5\" y1=\"134.4\" x2=\"184.5\" y2=\"134.4\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <line x1=\"104.9\" y1=\"30.0\" x2=\"30.5\" y2=\"134.4\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"30.5\" y1=\"134.4\" x2=\"104.9\" y2=\"169.1\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"104.9\" y1=\"169.1\" x2=\"184.5\" y2=\"134.4\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"184.5\" y1=\"134.4\" x2=\"104.9\" y2=\"30.0\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"104.9\" y1=\"30.0\" x2=\"104.9\" y2=\"169.1\" stroke=\"#0f172a\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"104.9\" cy=\"30.0\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"104.9\" y=\"21.0\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"30.5\" cy=\"134.4\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"18.5\" y=\"138.4\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"104.9\" cy=\"169.1\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"104.9\" y=\"184.1\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"184.5\" cy=\"134.4\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"196.5\" y=\"138.4\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">D</text>\n</svg>", "mediaPos": "side", "options": ["$-8$", "$8\\sqrt{3}$", "$16$", "$8$"]}], "part2": [{"id": "p2_1", "num": 1, "prompt": "Một trung tâm y tế thử nghiệm ứng dụng trí tuệ nhân tạo (AI) hỗ trợ phân tích hồ sơ sức khỏe và gửi cảnh báo cho những người có nguy cơ cao mắc bệnh tiểu đường. Trong đợt thử nghiệm trên $80$ người, có $25$ người nhận cảnh báo từ AI, trong đó $20$ người thực sự có nguy cơ cao; trong $55$ người không nhận cảnh báo, có $4$ người thực sự có nguy cơ cao. Người ta chọn ngẫu nhiên một số người từ nhóm trên (mọi nhóm người cùng số lượng đều có khả năng được chọn như nhau).", "media": "", "mediaPos": "none", "items": ["Bảng phân loại $80$ người trên theo kết quả cảnh báo và tình trạng thực tế là:<div class=\"table-wrap\" style=\"margin:8px 0 2px;\"><table class=\"data-table\" style=\"font-size:13.5px;\">\n  <thead>\n    <tr>\n      <th>Kết quả cảnh báo</th>\n      <th>Nguy cơ cao</th>\n      <th>Không nguy cơ cao</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Nhận cảnh báo</td><td>$20$</td><td>$5$</td></tr>\n    <tr><td>Không nhận cảnh báo</td><td>$4$</td><td>$51$</td></tr>\n  </tbody>\n</table></div>", "Chọn ngẫu nhiên một người. Xác suất để người được chọn thực sự có nguy cơ cao bằng $0{,}25$.", "Chọn ngẫu nhiên đồng thời hai người. Xác suất để cả hai người đều nhận cảnh báo từ AI bằng $\\dfrac{25}{256}$.", "Chọn ngẫu nhiên đồng thời ba người. Xác suất để có đúng hai người thực sự có nguy cơ cao, trong đó có ít nhất một người nhận cảnh báo từ AI bằng $\\dfrac{189}{1027}$."]}, {"id": "p2_2", "num": 2, "prompt": "Cho hàm số $f(x) = \\dfrac{x^2 + 3}{x - 1}$ có đồ thị $(C)$ như hình vẽ bên.", "media": "<svg viewBox=\"0 0 265 240\" class=\"exam-svg\" style=\"max-width:260px\" role=\"img\" aria-label=\"Đồ thị hàm số f(x) = (x^2 + 3)/(x - 1)\">\n  <defs>\n    <clipPath id=\"clip-p2q2\"><rect x=\"17.2\" y=\"22.8\" width=\"224.2\" height=\"202.7\"/></clipPath>\n    <marker id=\"arr-p2q2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-p2q2)\">\n    <line x1=\"130.9\" y1=\"225.5\" x2=\"130.9\" y2=\"22.8\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <line x1=\"17.2\" y1=\"179.8\" x2=\"241.4\" y2=\"63.5\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <path d=\"M17.20,198.54 L18.16,198.20 L19.12,197.86 L20.09,197.53 L21.05,197.20 L22.01,196.87 L22.97,196.55 L23.93,196.22 L24.89,195.91 L25.85,195.59 L26.81,195.28 L27.77,194.97 L28.73,194.67 L29.69,194.37 L30.65,194.07 L31.61,193.78 L32.58,193.49 L33.54,193.20 L34.50,192.92 L35.46,192.65 L36.42,192.38 L37.38,192.11 L38.34,191.85 L39.30,191.59 L40.26,191.34 L41.22,191.09 L42.18,190.85 L43.14,190.61 L44.11,190.38 L45.07,190.16 L46.03,189.94 L46.99,189.73 L47.95,189.53 L48.91,189.33 L49.87,189.14 L50.83,188.95 L51.79,188.78 L52.75,188.61 L53.71,188.45 L54.67,188.30 L55.64,188.16 L56.60,188.03 L57.56,187.90 L58.52,187.79 L59.48,187.69 L60.44,187.59 L61.40,187.51 L62.36,187.44 L63.32,187.39 L64.28,187.34 L65.24,187.31 L66.20,187.30 L67.16,187.29 L68.13,187.31 L69.09,187.33 L70.05,187.38 L71.01,187.44 L71.97,187.52 L72.93,187.62 L73.89,187.74 L74.85,187.89 L75.81,188.05 L76.77,188.24 L77.73,188.45 L78.69,188.69 L79.66,188.95 L80.62,189.25 L81.58,189.58 L82.54,189.93 L83.50,190.33 L84.46,190.76 L85.42,191.23 L86.38,191.74 L87.34,192.30 L88.30,192.90 L89.26,193.56 L90.22,194.26 L91.19,195.03 L92.15,195.86 L93.11,196.76 L94.07,197.73 L95.03,198.78 L95.99,199.92 L96.95,201.14 L97.91,202.47 L98.87,203.91 L99.83,205.46 L100.79,207.15 L101.75,208.99 L102.71,210.98 L103.68,213.14 L104.64,215.51 L105.60,218.09 L106.56,220.91 L107.52,224.00 L108.48,227.41 L109.44,231.16 L110.40,235.31 L111.36,239.92 L112.32,245.06 L113.28,250.81\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n    <path d=\"M148.51,-9.15 L149.44,-3.58 L150.37,1.42 L151.30,5.91 L152.23,9.97 L153.16,13.65 L154.09,17.00 L155.02,20.06 L155.94,22.85 L156.87,25.41 L157.80,27.75 L158.73,29.91 L159.66,31.90 L160.59,33.73 L161.52,35.43 L162.45,36.99 L163.37,38.44 L164.30,39.78 L165.23,41.02 L166.16,42.17 L167.09,43.24 L168.02,44.23 L168.95,45.15 L169.88,46.00 L170.80,46.79 L171.73,47.52 L172.66,48.20 L173.59,48.82 L174.52,49.40 L175.45,49.94 L176.38,50.43 L177.31,50.89 L178.23,51.31 L179.16,51.69 L180.09,52.04 L181.02,52.36 L181.95,52.65 L182.88,52.91 L183.81,53.15 L184.74,53.36 L185.66,53.55 L186.59,53.72 L187.52,53.86 L188.45,53.99 L189.38,54.09 L190.31,54.18 L191.24,54.25 L192.17,54.30 L193.10,54.34 L194.02,54.36 L194.95,54.37 L195.88,54.36 L196.81,54.34 L197.74,54.31 L198.67,54.26 L199.60,54.21 L200.53,54.14 L201.45,54.06 L202.38,53.97 L203.31,53.87 L204.24,53.76 L205.17,53.64 L206.10,53.51 L207.03,53.38 L207.96,53.23 L208.88,53.08 L209.81,52.92 L210.74,52.75 L211.67,52.57 L212.60,52.39 L213.53,52.20 L214.46,52.01 L215.39,51.81 L216.31,51.60 L217.24,51.38 L218.17,51.16 L219.10,50.94 L220.03,50.71 L220.96,50.47 L221.89,50.23 L222.82,49.99 L223.74,49.74 L224.67,49.48 L225.60,49.22 L226.53,48.96 L227.46,48.69 L228.39,48.42 L229.32,48.14 L230.25,47.86 L231.18,47.58 L232.10,47.29 L233.03,47.00 L233.96,46.71 L234.89,46.41 L235.82,46.11 L236.75,45.81 L237.68,45.50 L238.61,45.19 L239.53,44.88 L240.46,44.56 L241.39,44.24\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  </g>\n  <line x1=\"17.2\" y1=\"154.1\" x2=\"247.8\" y2=\"154.1\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-p2q2)\"/>\n  <line x1=\"98.9\" y1=\"225.5\" x2=\"98.9\" y2=\"15.3\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-p2q2)\"/>\n  <polyline points=\"66.8,154.1 66.8,187.3 98.9,187.3\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/>\n  <polyline points=\"195.0,154.1 195.0,54.4 98.9,54.4\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"98.9\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"66.8\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"130.9\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"195.0\" cy=\"154.1\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.9\" cy=\"137.4\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.9\" cy=\"187.3\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.9\" cy=\"54.4\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"66.8\" cy=\"187.3\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"195.0\" cy=\"54.4\" r=\"2.3\" fill=\"#1e293b\"/>\n  <text x=\"243.8\" y=\"168.1\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"85.9\" y=\"25.3\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"90.9\" y=\"166.1\" text-anchor=\"end\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"62.8\" y=\"148.1\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n  <text x=\"135.9\" y=\"167.1\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"195.0\" y=\"168.1\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">3</text>\n  <text x=\"92.9\" y=\"134.4\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"104.9\" y=\"191.3\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−2</text>\n  <text x=\"91.9\" y=\"58.4\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">6</text>\n</svg>", "mediaPos": "side", "items": ["Đồ thị $(C)$ có đường tiệm cận đứng là $x = 1$ và đường tiệm cận xiên là $y = x + 1$.", "Đạo hàm của hàm số là $f'(x) = \\dfrac{x^2 - 2x - 3}{(x - 1)^2}$ và phương trình $f'(x) = 0$ có hai nghiệm là $x = 1$ và $x = -3$.", "Hàm số đã cho nghịch biến trên khoảng $(1; 3)$.", "Tam giác tạo bởi hai đường tiệm cận của đồ thị $(C)$ và trục hoành có diện tích bằng $4$."]}, {"id": "p2_3", "num": 3, "prompt": "Một xe tải vận chuyển hàng hóa trên một đoạn quốc lộ dài $100\\text{ km}$ có cắm biển báo giới hạn tốc độ tối đa $50\\text{ km/h}$. Trong suốt đoạn đường, xe duy trì vận tốc không đổi $v$ ($\\text{km/h}$) với $0 < v \\le 50$. Biết rằng tổng chi phí cho cả chuyến đi (gồm nhiên liệu và công lái xe) được mô hình hóa bởi hàm số $C(v) = \\dfrac{16000}{v} + 2{,}5v$ (nghìn đồng).", "media": "", "mediaPos": "none", "items": ["Khi xe tải chạy với vận tốc $40\\text{ km/h}$ thì tổng chi phí cho cả chuyến đi là $480$ nghìn đồng.", "Đạo hàm của hàm chi phí là $C'(v) = \\dfrac{16000}{v^2} + 2{,}5$.", "Trong phạm vi vận tốc tuân thủ biển báo ($0 < v \\le 50$), khi xe chạy càng nhanh thì tổng chi phí chuyến đi càng giảm.", "Để tổng chi phí chuyến đi nhỏ nhất mà vẫn tuân thủ giới hạn tốc độ của biển báo, tài xế nên điều khiển xe chạy với vận tốc $50\\text{ km/h}$, khi đó tổng chi phí bằng $445$ nghìn đồng."]}, {"id": "p2_4", "num": 4, "prompt": "Một nhà kho thông minh có dạng hình hộp chữ nhật $ABCD.A'B'C'D'$ với chiều rộng $AB = 9\\text{ m}$, chiều dài $AD = 12\\text{ m}$ và chiều cao $AA' = 8\\text{ m}$, trong đó mặt sàn là hình chữ nhật $ABCD$ và trần kho là $A'B'C'D'$. Người ta lắp đặt bộ điều khiển trung tâm tại góc sàn $A$ và một cảm biến báo khói tại góc trần $C'$ (xem hình minh họa bên).", "media": "<svg viewBox=\"0 0 280 200\" class=\"exam-svg\" style=\"max-width:275px\" role=\"img\" aria-label=\"Nhà kho hình hộp chữ nhật ABCD.A'B'C'D' kích thước 12m x 9m x 8m\">\n  <defs>\n    <marker id=\"arr-wh9\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <line x1=\"93.7\" y1=\"124.1\" x2=\"41.7\" y2=\"165.9\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"124.1\" x2=\"247.4\" y2=\"124.1\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"124.1\" x2=\"93.7\" y2=\"29.8\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"124.1\" x2=\"195.4\" y2=\"165.9\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"93.7\" y1=\"124.1\" x2=\"192.3\" y2=\"73.0\" stroke=\"#dc2626\" stroke-width=\"1.9\" stroke-dasharray=\"5,3\" marker-end=\"url(#arr-wh9)\"/>\n  <line x1=\"41.7\" y1=\"165.9\" x2=\"195.4\" y2=\"165.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"165.9\" x2=\"247.4\" y2=\"124.1\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"247.4\" y1=\"124.1\" x2=\"247.4\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"247.4\" y1=\"29.8\" x2=\"93.7\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"93.7\" y1=\"29.8\" x2=\"41.7\" y2=\"71.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"41.7\" y1=\"71.5\" x2=\"41.7\" y2=\"165.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"41.7\" y1=\"71.5\" x2=\"195.4\" y2=\"71.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"71.5\" x2=\"247.4\" y2=\"29.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"195.4\" y1=\"165.9\" x2=\"195.4\" y2=\"71.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <text x=\"118.5\" y=\"181.9\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">12 m</text>\n  <text x=\"232.5\" y=\"155.2\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">9 m</text>\n  <text x=\"33.7\" y=\"122.9\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">8 m</text>\n  <circle cx=\"93.7\" cy=\"124.1\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"81.7\" y=\"120.1\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"41.7\" cy=\"165.9\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"31.7\" y=\"178.9\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"195.4\" cy=\"165.9\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"203.4\" y=\"178.9\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"247.4\" cy=\"124.1\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"258.4\" y=\"128.1\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D</text><circle cx=\"93.7\" cy=\"29.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"89.7\" y=\"20.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A'</text><circle cx=\"41.7\" cy=\"71.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"28.7\" y=\"74.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B'</text><circle cx=\"195.4\" cy=\"71.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"189.4\" y=\"61.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C'</text><circle cx=\"247.4\" cy=\"29.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"258.4\" y=\"23.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D'</text>\n</svg>", "mediaPos": "side", "items": ["Vectơ $\\overrightarrow{AC'}$ nối từ bộ điều khiển trung tâm đến cảm biến thỏa mãn $\\overrightarrow{AC'} = \\overrightarrow{AB} + \\overrightarrow{AD} + \\overrightarrow{AA'}$.", "Hai vectơ $\\overrightarrow{AD}$ và $\\overrightarrow{C'B'}$ là hai vectơ bằng nhau.", "Độ dài đường chéo mặt sàn $AC = 15\\text{ m}$ và khoảng cách từ bộ điều khiển tại $A$ đến cảm biến tại $C'$ bằng $17\\text{ m}$.", "Côsin của góc giữa hai vectơ $\\overrightarrow{AC'}$ và $\\overrightarrow{AC}$ bằng $\\dfrac{8}{17}$."]}], "part3": [{"id": "p3_1", "num": 1, "prompt": "Trong kế hoạch bổ sung tài liệu ôn thi tốt nghiệp THPT cho thư viện của Cụm $08$ trường THPT tỉnh Phú Thọ, bốn trường THPT Chân Mộng, Quế Lâm, Nguyễn Duy Thì và Cù Chính Lan cùng đặt mua ba loại kiện sách chuyên đề: Toán, Ngữ văn và Tiếng Anh. Biết rằng đơn giá mỗi kiện sách của từng môn là cố định và không thay đổi giữa các trường. Số lượng kiện sách mỗi trường đặt mua và tổng số tiền phải thanh toán được thống kê trong bảng sau (số liệu giả định):<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Trường THPT</th>\n      <th>Toán (kiện)</th>\n      <th>Ngữ văn (kiện)</th>\n      <th>Tiếng Anh (kiện)</th>\n      <th>Tổng tiền (triệu đồng)</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Chân Mộng</td><td>$10$</td><td>$5$</td><td>$8$</td><td>$20$</td></tr>\n    <tr><td>Quế Lâm</td><td>$5$</td><td>$10$</td><td>$6$</td><td>$17$</td></tr>\n    <tr><td>Nguyễn Duy Thì</td><td>$8$</td><td>$15$</td><td>$4$</td><td>$23{,}6$</td></tr>\n    <tr><td>Cù Chính Lan</td><td>$15$</td><td>$10$</td><td>$12$</td><td><strong>?</strong></td></tr>\n  </tbody>\n</table></div>Tính tổng số tiền mà Trường THPT Cù Chính Lan phải thanh toán để mua số kiện sách trên (đơn vị: triệu đồng).", "media": "", "mediaPos": "none", "unit": "triệu đồng"}, {"id": "p3_2", "num": 2, "prompt": "Trong một đợt quan trắc thủy văn vào mùa hè trên đoạn sông Lô chảy qua địa bàn tỉnh Phú Thọ, độ cao mực nước $h(t)$ (đơn vị: mét) so với mốc quan trắc tại thời điểm $t$ giờ tính từ lúc bắt đầu quan trắc (với $0 \\le t \\le 96$) được mô hình hóa bởi hàm số $h(t) = 6 + 0{,}8\\cos\\left(\\dfrac{\\pi t}{8}\\right)$. Hỏi trong $4$ ngày quan trắc đó, khoảng thời gian từ lần đầu tiên đến lần cuối cùng mực nước đạt độ cao $6$ mét là bao nhiêu giờ?", "media": "", "mediaPos": "none", "unit": "giờ"}, {"id": "p3_3", "num": 3, "prompt": "Một cơ sở chế biến đặc sản địa phương mỗi tháng phải chi $60$ triệu đồng cho các khoản chi phí cố định (thuê xưởng, nhân công quản lý, khấu hao máy móc) và chi thêm $55$ nghìn đồng cho mỗi sản phẩm làm ra. Cơ sở niêm yết giá bán <em>“đã bao gồm thuế giá trị gia tăng (VAT) $10\\%$”</em> là $110$ nghìn đồng/sản phẩm (khoản thuế VAT này cơ sở thu hộ rồi nộp ngân sách nhà nước, không tính vào doanh thu). Giả sử mỗi tháng cơ sở sản xuất bao nhiêu thì bán hết bấy nhiêu. Hỏi mỗi tháng cơ sở phải bán ít nhất bao nhiêu sản phẩm để có lợi nhuận tối thiểu $30$ triệu đồng?", "media": "", "mediaPos": "none", "unit": "sản phẩm"}, {"id": "p3_4", "num": 4, "prompt": "Một hãng ô tô đưa mẫu xe thể thao mới ra chạy thử trên đường đua thẳng. Tại thời điểm ban đầu $t = 0$, chiếc xe đứng yên ($v(0) = 0$). Trong $5$ giây đầu tiên kể từ lúc xuất phát, tốc độ tức thời $v(t)$ (đơn vị: $\\text{m/s}$) của xe được biểu diễn bởi hàm số bậc ba $v(t) = at^3 + bt^2 + ct + d$ ($a \\neq 0$). Qua thiết bị đo tốc độ, người ta ghi nhận kết quả tại các thời điểm $1$ giây, $2$ giây và $3$ giây như bảng sau:<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Thời điểm $t$ (giây)</th>\n      <th>$1$</th>\n      <th>$2$</th>\n      <th>$3$</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td><strong>Tốc độ $v(t)$ ($\\text{m/s}$)</strong></td><td>$6$</td><td>$16$</td><td>$28$</td></tr>\n  </tbody>\n</table></div>Hỏi tại thời điểm $t = 5$ giây, tốc độ của chiếc xe bằng bao nhiêu $\\text{m/s}$?", "media": "", "mediaPos": "none", "unit": "m/s"}, {"id": "p3_5", "num": 5, "prompt": "Một xưởng cơ khí nhận gia công một bể chứa nước bằng inox dạng hình hộp chữ nhật không nắp, đáy là hình vuông cạnh $x\\text{ (m)}$ và chiều cao $h\\text{ (m)}$ có thể tích đúng bằng $64\\text{ m}^3$ (xem hình minh họa bên). Do yêu cầu chịu lực, tấm inox làm mặt đáy dày hơn nên có đơn giá vật liệu và gia công là $600$ nghìn đồng/$\\text{m}^2$, còn đơn giá cho bốn mặt bên là $300$ nghìn đồng/$\\text{m}^2$ (bỏ qua độ dày thành bể và các mối hàn). Hỏi tổng chi phí nhỏ nhất để làm chiếc bể nước đó bằng bao nhiêu triệu đồng?", "media": "<svg viewBox=\"0 0 250 185\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Bể chứa nước inox không nắp đáy vuông cạnh x, chiều cao h\">\n  <polygon points=\"71.0,117.0 26.4,154.9 171.9,154.9 216.5,117.0\" fill=\"#cbd5e1\" fill-opacity=\"0.78\"/>\n  <polygon points=\"26.4,154.9 171.9,154.9 171.9,63.5 26.4,63.5\" fill=\"#e0f2fe\" fill-opacity=\"0.76\"/>\n  <polygon points=\"171.9,154.9 216.5,117.0 216.5,25.6 171.9,63.5\" fill=\"#bae6fd\" fill-opacity=\"0.76\"/>\n  <line x1=\"71.0\" y1=\"117.0\" x2=\"26.4\" y2=\"154.9\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"117.0\" x2=\"216.5\" y2=\"117.0\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"117.0\" x2=\"71.0\" y2=\"25.6\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"26.4\" y1=\"154.9\" x2=\"171.9\" y2=\"154.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"171.9\" y1=\"154.9\" x2=\"216.5\" y2=\"117.0\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"117.0\" x2=\"216.5\" y2=\"25.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"216.5\" y1=\"25.6\" x2=\"71.0\" y2=\"25.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"71.0\" y1=\"25.6\" x2=\"26.4\" y2=\"63.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"26.4\" y1=\"63.5\" x2=\"26.4\" y2=\"154.9\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"26.4\" y1=\"63.5\" x2=\"171.9\" y2=\"63.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"171.9\" y1=\"63.5\" x2=\"216.5\" y2=\"25.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"171.9\" y1=\"154.9\" x2=\"171.9\" y2=\"63.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <text x=\"99.2\" y=\"170.9\" text-anchor=\"middle\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"204.5\" y=\"145.2\" text-anchor=\"start\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"226.5\" y=\"75.5\" text-anchor=\"start\" font-size=\"12.5\" font-style=\"italic\" fill=\"#0f172a\">h</text>\n  <rect x=\"94.5\" y=\"38.5\" width=\"64\" height=\"15\" fill=\"#ffffff\" fill-opacity=\"0.88\" rx=\"3\"/>\n  <text x=\"126.5\" y=\"49.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#334155\">Không nắp</text>\n</svg>", "mediaPos": "side", "unit": "triệu đồng"}, {"id": "p3_6", "num": 6, "prompt": "Một máy đo trắc địa có trọng lượng $P = 36\\text{ N}$ được đặt cân bằng tại đỉnh $S$ của một giá đỡ ba chân $SA$, $SB$, $SC$ có độ dài bằng nhau trên mặt đất phẳng nằm ngang. Ba điểm tiếp đất $A$, $B$, $C$ tạo thành tam giác đều có trọng tâm $G$ (biết $SG \\perp (ABC)$), sao cho góc giữa mỗi chân giá đỡ và mặt đất đều bằng $60^\\circ$ (xem hình minh họa bên). Trọng lực $\\overrightarrow{P}$ hướng thẳng đứng xuống dưới cân bằng với ba phản lực $\\overrightarrow{F}_1$, $\\overrightarrow{F}_2$, $\\overrightarrow{F}_3$ có cùng độ lớn $F$ tác dụng lên máy tại $S$ lần lượt dọc theo các tia $AS$, $BS$, $CS$ (tức $\\overrightarrow{F}_1 + \\overrightarrow{F}_2 + \\overrightarrow{F}_3 + \\overrightarrow{P} = \\overrightarrow{0}$). Tính độ lớn $F$ (đơn vị: niu-tơn) của lực dọc theo mỗi chân giá đỡ (không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười).", "media": "<svg viewBox=\"0 0 285 225\" class=\"exam-svg\" style=\"max-width:280px\" role=\"img\" aria-label=\"Máy đo trắc địa đặt cân bằng trên giá đỡ ba chân\">\n  <defs>\n    <marker id=\"arr-tb\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"arr-tr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <polygon points=\"15.4,208.8 235.1,208.8 269.6,102.2 49.9,102.2\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <polygon points=\"59.0,151.4 178.8,194.5 222.4,114.5\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"153.4\" y1=\"42.8\" x2=\"153.4\" y2=\"153.5\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"59.0\" y1=\"151.4\" x2=\"153.4\" y2=\"153.5\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"59.0\" y1=\"151.4\" x2=\"153.4\" y2=\"42.8\" stroke=\"#334155\" stroke-width=\"1.35\"/>\n  <line x1=\"178.8\" y1=\"194.5\" x2=\"153.4\" y2=\"42.8\" stroke=\"#334155\" stroke-width=\"1.35\"/>\n  <line x1=\"222.4\" y1=\"114.5\" x2=\"153.4\" y2=\"42.8\" stroke=\"#334155\" stroke-width=\"1.35\"/>\n  <polyline points=\"153.4,146.0 145.9,145.8 145.9,153.3\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.15\"/>\n  <path d=\"M 77.0,151.8 A 18,18 0 0,0 70.8,137.9\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.1\"/>\n  <text x=\"98.3\" y=\"129.8\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f172a\">60°</text>\n  <line x1=\"153.4\" y1=\"42.8\" x2=\"153.4\" y2=\"36.6\" stroke=\"#334155\" stroke-width=\"1.4\"/>\n  <rect x=\"139.6\" y=\"21.1\" width=\"27.6\" height=\"15.6\" fill=\"#ffedd5\" stroke=\"#c2410c\" stroke-width=\"1.35\" rx=\"2\"/>\n  <line x1=\"94.9\" y1=\"110.2\" x2=\"136.4\" y2=\"62.4\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-tb)\"/>\n  <line x1=\"171.2\" y1=\"149.0\" x2=\"160.5\" y2=\"85.3\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-tb)\"/>\n  <line x1=\"204.4\" y1=\"95.9\" x2=\"171.3\" y2=\"61.5\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-tb)\"/>\n  <line x1=\"153.4\" y1=\"42.8\" x2=\"153.4\" y2=\"100.2\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr-tr)\"/>\n  <text x=\"110.3\" y=\"75.7\" text-anchor=\"end\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">1</tspan></text>\n  <text x=\"173.1\" y=\"110.5\" text-anchor=\"start\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">2</tspan></text>\n  <text x=\"195.4\" y=\"71.1\" text-anchor=\"start\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">3</tspan></text>\n  <text x=\"144.4\" y=\"83.7\" text-anchor=\"end\" font-size=\"12\" font-style=\"italic\" font-weight=\"600\" fill=\"#dc2626\">P</text>\n  <circle cx=\"59.0\" cy=\"151.4\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"47.0\" y=\"154.4\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"178.8\" cy=\"194.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"190.8\" y=\"199.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"222.4\" cy=\"114.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"234.4\" y=\"112.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"153.4\" cy=\"153.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"152.4\" y=\"168.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">G</text><circle cx=\"153.4\" cy=\"42.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"141.4\" y=\"45.8\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">S</text>\n</svg>", "mediaPos": "side", "unit": "N"}]};
+    const _P = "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";
+let _K_CACHE = null;
+function getAnswerKey() {
+  if (_K_CACHE) return _K_CACHE;
+  const k = new TextEncoder().encode("DE0109-PT-2026-HS");
+  const bin = atob(_P);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ k[i % k.length];
+  _K_CACHE = JSON.parse(new TextDecoder("utf-8").decode(out));
+  return _K_CACHE;
+}
+    
+const currentMode = "hs";
+
+
+    let userAns = { p1: {}, p2: {}, p3: {} };
+    let submitted = false;
+    let remainingSec = EXAM.meta.durationMinutes * 60;
+    let timerId = null;
+    let timerRunning = false;
+
+    function setFontScale(scale, btn) {
+      document.documentElement.style.setProperty("--font-scale", scale);
+      document.querySelectorAll(".font-controls button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function normalizeNum(s) {
+      if (typeof s !== "string") return "";
+      let t = s.trim().replace(/\s+/g, "").replace(/\./g, ",");
+      if (/^-?\d+,\d+$/.test(t)) {
+        t = t.replace(/0+$/, "").replace(/,$/, "");
+      }
+      return t;
+    }
+
+    function scorePart2ItemCount(cnt) {
+      if (cnt === 1) return 0.1;
+      if (cnt === 2) return 0.25;
+      if (cnt === 3) return 0.5;
+      if (cnt === 4) return 1.0;
+      return 0;
+    }
+
+    function formatScore(val) {
+      return val.toFixed(2).replace(".", ",");
+    }
+
+    function saveState() {
+      if (submitted) return;
+      try {
+        const payload = {
+          userAns,
+          remainingSec,
+          stuName: document.getElementById("stuName").value || "",
+          stuClass: document.getElementById("stuClass").value || ""
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (data && data.userAns) {
+          userAns = { p1: data.userAns.p1 || {}, p2: data.userAns.p2 || {}, p3: data.userAns.p3 || {} };
+        }
+        if (typeof data.remainingSec === "number" && data.remainingSec > 0 && data.remainingSec <= EXAM.meta.durationMinutes * 60) {
+          remainingSec = data.remainingSec;
+        }
+        if (data.stuName) document.getElementById("stuName").value = data.stuName;
+        if (data.stuClass) document.getElementById("stuClass").value = data.stuClass;
+      } catch (e) {}
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      el.classList.toggle("urgent", remainingSec <= 300);
+    }
+
+    function startTimer() {
+      if (timerId || submitted || currentMode === "gv") return;
+      timerRunning = true;
+      document.getElementById("btnTimerToggle").textContent = "Tạm dừng";
+      timerId = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec--;
+          updateTimerUI();
+          if (remainingSec % 5 === 0) saveState();
+        } else {
+          stopTimer();
+          alert(`Hết thời gian làm bài ${EXAM.meta.durationMinutes} phút! Hệ thống sẽ tự động chấm điểm.`);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      const btn = document.getElementById("btnTimerToggle");
+      if (btn) btn.textContent = remainingSec < EXAM.meta.durationMinutes * 60 ? "Tiếp tục" : "Bắt đầu tính giờ";
+    }
+
+    function toggleTimer() {
+      if (submitted) return;
+      if (timerId) {
+        timerRunning = false;
+        stopTimer();
+      } else {
+        startTimer();
+      }
+    }
+
+    function selectP1(qid, idx) {
+      if (submitted || currentMode === "gv") return;
+      if (!timerId && !submitted) startTimer();
+      userAns.p1[qid] = idx;
+      saveState();
+      renderAll();
+    }
+
+    function selectP2(qid, subIdx, val) {
+      if (submitted || currentMode === "gv") return;
+      if (!timerId && !submitted) startTimer();
+      if (!userAns.p2[qid]) userAns.p2[qid] = [null, null, null, null];
+      userAns.p2[qid][subIdx] = val;
+      saveState();
+      renderAll();
+    }
+
+    function inputP3(qid, val) {
+      if (submitted || currentMode === "gv") return;
+      if (!timerId && !submitted && val.trim().length > 0) startTimer();
+      userAns.p3[qid] = val;
+      saveState();
+      updateProgressAndNav();
+    }
+
+    function isQuestionAnswered(part, qid) {
+      if (part === 1) return userAns.p1[qid] !== undefined;
+      if (part === 2) {
+        const arr = userAns.p2[qid];
+        return Array.isArray(arr) && arr.every(v => v === true || v === false);
+      }
+      if (part === 3) return (userAns.p3[qid] || "").trim().length > 0;
+      return false;
+    }
+
+    function countAnswered() {
+      let c = 0;
+      EXAM.part1.forEach(q => { if (isQuestionAnswered(1, q.id)) c++; });
+      EXAM.part2.forEach(q => { if (isQuestionAnswered(2, q.id)) c++; });
+      EXAM.part3.forEach(q => { if (isQuestionAnswered(3, q.id)) c++; });
+      return c;
+    }
+
+    function evaluateExam() {
+      const KEY = getAnswerKey();
+      let p1Score = 0, p1Right = 0;
+      let p2Score = 0, p2Full = 0, p2SubRight = 0;
+      let p3Score = 0, p3Right = 0;
+      const statusMap = {};
+
+      EXAM.part1.forEach(q => {
+        const ok = userAns.p1[q.id] === KEY[q.id].ans;
+        if (ok) { p1Score += 0.25; p1Right++; }
+        statusMap[q.id] = { state: ok ? "ok" : "bad", score: ok ? 0.25 : 0, max: 0.25 };
+      });
+
+      EXAM.part2.forEach(q => {
+        const ans = KEY[q.id].ans;
+        const u = userAns.p2[q.id] || [null, null, null, null];
+        let sub = 0;
+        for (let i = 0; i < 4; i++) {
+          if (u[i] === ans[i]) sub++;
+        }
+        p2SubRight += sub;
+        if (sub === 4) p2Full++;
+        const sc = scorePart2ItemCount(sub);
+        p2Score += sc;
+        const st = sub === 4 ? "ok" : (sub === 0 ? "bad" : "partial");
+        statusMap[q.id] = { state: st, subRight: sub, score: sc, max: 1.0 };
+      });
+
+      EXAM.part3.forEach(q => {
+        const ok = normalizeNum(userAns.p3[q.id] || "") === normalizeNum(KEY[q.id].ans);
+        if (ok) { p3Score += 0.5; p3Right++; }
+        statusMap[q.id] = { state: ok ? "ok" : "bad", score: ok ? 0.5 : 0, max: 0.5 };
+      });
+
+      const total = +(p1Score + p2Score + p3Score).toFixed(2);
+      return { total, p1Score, p1Right, p2Score, p2Full, p2SubRight, p3Score, p3Right, statusMap };
+    }
+
+    function submitExam(auto = false) {
+      if (submitted || currentMode === "gv") return;
+      const done = countAnswered();
+      if (!auto && done < 22) {
+        const ok = confirm(`Bạn mới hoàn thành ${done}/22 câu. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`);
+        if (!ok) return;
+      }
+      submitted = true;
+      timerRunning = false;
+      stopTimer();
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.getElementById("stuName").disabled = true;
+      document.getElementById("stuClass").disabled = true;
+      document.getElementById("btnSubmit").disabled = true;
+      document.getElementById("btnSubmit").textContent = "Đã nộp bài";
+      document.getElementById("btnTimerToggle").disabled = true;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetExam() {
+      if (currentMode === "gv") return;
+      const msg = submitted ? "Bạn muốn làm lại đề từ đầu? Toàn bộ kết quả hiện tại sẽ được xóa." : "Bạn có chắc muốn xóa hết đáp án đang chọn để làm lại từ đầu?";
+      if (!confirm(msg)) return;
+      submitted = false;
+      timerRunning = false;
+      stopTimer();
+      remainingSec = EXAM.meta.durationMinutes * 60;
+      userAns = { p1: {}, p2: {}, p3: {} };
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      document.getElementById("stuName").disabled = false;
+      document.getElementById("stuClass").disabled = false;
+      document.getElementById("btnSubmit").disabled = false;
+      document.getElementById("btnSubmit").textContent = "Nộp bài & Chấm điểm";
+      document.getElementById("btnTimerToggle").disabled = false;
+      document.getElementById("resultBanner").classList.add("hidden");
+      updateTimerUI();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleSol(qid, btn) {
+      const box = document.getElementById("sol-" + qid);
+      if (!box) return;
+      const willShow = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willShow);
+      btn.textContent = willShow ? "Ẩn lời giải" : "Xem lời giải";
+      if (willShow) renderMathIn(box);
+    }
+
+    function renderPromptBlock(q) {
+      if (q.media && q.mediaPos === "side") {
+        return `<div class="q-body-side"><div class="q-prompt">${q.prompt}</div><div class="q-media">${q.media}</div></div>`;
+      }
+      return `<div class="q-prompt">${q.prompt}</div>${q.media ? `<div class="center-media">${q.media}</div>` : ""}`;
+    }
+
+    function renderAll() {
+      const reveal = (currentMode === "gv") || submitted;
+      const KEY = reveal ? getAnswerKey() : null;
+      const evalRes = submitted ? evaluateExam() : null;
+      const letters = ["A", "B", "C", "D"];
+
+      // Result Banner (HS after submit)
+      const banner = document.getElementById("resultBanner");
+      if (submitted && currentMode !== "gv") {
+        const name = (document.getElementById("stuName").value || "").trim();
+        const cls = (document.getElementById("stuClass").value || "").trim();
+        const who = name ? `${name}${cls ? " – Lớp " + cls : ""}` : "Thí sinh tự do";
+        const usedSec = EXAM.meta.durationMinutes * 60 - remainingSec;
+        const usedMin = Math.floor(usedSec / 60);
+        const usedRem = usedSec % 60;
+        banner.innerHTML = `
+          <div class="result-top">
+            <div>
+              <div style="font-size:13px;text-transform:uppercase;letter-spacing:0.6px;opacity:0.85;font-weight:700;">Kết quả bài làm – Đề ôn số 9</div>
+              <div class="score-big">${formatScore(evalRes.total)} <span>/ 10,00 điểm</span></div>
+              <div class="result-meta">${who} &nbsp;•&nbsp; Thời gian làm bài: ${usedMin} phút ${usedRem} giây</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-outline" style="background:#fff;color:#1e3a8a;" onclick="expandAllSubmittedSolutions()">Mở toàn bộ lời giải</button>
+            </div>
+          </div>
+          <div class="result-breakdown">
+            <div class="rb-box">Phần I (Nhiều lựa chọn)<strong>${evalRes.p1Right}/12 câu • ${formatScore(evalRes.p1Score)} đ</strong></div>
+            <div class="rb-box">Phần II (Đúng / Sai)<strong>${evalRes.p2SubRight}/16 ý (${evalRes.p2Full}/4 câu trọn) • ${formatScore(evalRes.p2Score)} đ</strong></div>
+            <div class="rb-box">Phần III (Trả lời ngắn)<strong>${evalRes.p3Right}/6 câu • ${formatScore(evalRes.p3Score)} đ</strong></div>
+          </div>
+        `;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      let html = "";
+
+      // ===== PART I =====
+      html += `<div class="part-header"><h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h2><p>Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án (0,25 điểm/câu).</p></div>`;
+      EXAM.part1.forEach(q => {
+        const st = evalRes ? evalRes.statusMap[q.id] : null;
+        const cardCls = st ? (st.state === "ok" ? "is-correct" : "is-wrong") : "";
+        const statusHtml = st
+          ? `<span class="q-status ${st.state}">${st.state === "ok" ? "Đúng (+0,25 đ)" : "Sai (0 đ)"}</span>`
+          : (currentMode === "gv" ? `<span class="q-status ok">Đáp án: ${letters[KEY[q.id].ans]}</span>` : "");
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = "mcq-opt";
+          if (currentMode === "gv") {
+            if (idx === KEY[q.id].ans) cls += " correct-opt";
+          } else if (submitted) {
+            if (idx === KEY[q.id].ans) cls += " correct-opt";
+            else if (userAns.p1[q.id] === idx) cls += " wrong-opt";
+          } else if (userAns.p1[q.id] === idx) {
+            cls += " selected";
+          }
+          const dis = (submitted || currentMode === "gv") ? "disabled" : "";
+          return `<button type="button" class="${cls}" ${dis} onclick="selectP1('${q.id}', ${idx})">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join("");
+
+        const solBlock = reveal ? `
+          <div class="q-footer">
+            <button type="button" class="btn-sol-toggle" onclick="toggleSol('${q.id}', this)">${(currentMode === "gv" && allSolutionsVisible) ? "Ẩn lời giải" : "Xem lời giải"}</button>
+          </div>
+          <div id="sol-${q.id}" class="solution-box ${(currentMode === "gv" && allSolutionsVisible) ? "" : "hidden"}">
+            <div class="solution-title">Lời giải chi tiết</div>
+            ${KEY[q.id].sol}
+          </div>` : "";
+
+        html += `<article id="card-${q.id}" class="q-card ${cardCls}">
+          <div class="q-top"><span class="q-num">Câu ${q.num}.</span>${statusHtml}</div>
+          ${renderPromptBlock(q)}
+          <div class="mcq-grid">${optsHtml}</div>
+          ${solBlock}
+        </article>`;
+      });
+
+      // ===== PART II =====
+      html += `<div class="part-header"><h2>PHẦN II. Câu trắc nghiệm đúng sai</h2><p>Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai (1 ý: 0,10 đ; 2 ý: 0,25 đ; 3 ý: 0,50 đ; 4 ý: 1,00 đ).</p></div>`;
+      EXAM.part2.forEach(q => {
+        const st = evalRes ? evalRes.statusMap[q.id] : null;
+        const cardCls = st ? (st.state === "ok" ? "is-correct" : (st.state === "partial" ? "is-partial" : "is-wrong")) : "";
+        const statusHtml = st
+          ? `<span class="q-status ${st.state}">Đúng ${st.subRight}/4 ý (+${formatScore(st.score)} đ)</span>`
+          : (currentMode === "gv" ? `<span class="q-status ok">${KEY[q.id].ans.map((v,i)=>"abcd"[i]+":"+(v?"Đ":"S")).join(" • ")}</span>` : "");
+
+        const uArr = userAns.p2[q.id] || [null, null, null, null];
+        const rowsHtml = q.items.map((txt, idx) => {
+          const lbl = "abcd"[idx] + ")";
+          const dis = (submitted || currentMode === "gv") ? "disabled" : "";
+          let rowCls = "tf-row";
+          let btnT = "tf-btn", btnF = "tf-btn";
+          let keyTag = "";
+
+          if (currentMode === "gv") {
+            const c = KEY[q.id].ans[idx];
+            if (c) btnT += " ans-ok"; else btnF += " ans-ok";
+          } else if (submitted) {
+            const c = KEY[q.id].ans[idx];
+            const u = uArr[idx];
+            if (u === c) {
+              rowCls += " tf-ok";
+              if (c) btnT += " ans-ok"; else btnF += " ans-ok";
+            } else {
+              rowCls += " tf-bad";
+              if (u === true) btnT += " ans-bad";
+              if (u === false) btnF += " ans-bad";
+              keyTag = `<span class="tf-key-tag">Đáp án: ${c ? "Đúng" : "Sai"}</span>`;
+            }
+          } else {
+            if (uArr[idx] === true) btnT += " sel-t";
+            if (uArr[idx] === false) btnF += " sel-f";
+          }
+
+          return `<div class="${rowCls}">
+            <div class="tf-text"><span class="tf-label">${lbl}</span> ${txt}</div>
+            <div class="tf-btns">
+              <button type="button" class="${btnT}" ${dis} onclick="selectP2('${q.id}', ${idx}, true)">Đúng</button>
+              <button type="button" class="${btnF}" ${dis} onclick="selectP2('${q.id}', ${idx}, false)">Sai</button>
+              ${keyTag}
+            </div>
+          </div>`;
+        }).join("");
+
+        const solBlock = reveal ? `
+          <div class="q-footer">
+            <button type="button" class="btn-sol-toggle" onclick="toggleSol('${q.id}', this)">${(currentMode === "gv" && allSolutionsVisible) ? "Ẩn lời giải" : "Xem lời giải"}</button>
+          </div>
+          <div id="sol-${q.id}" class="solution-box ${(currentMode === "gv" && allSolutionsVisible) ? "" : "hidden"}">
+            <div class="solution-title">Lời giải chi tiết</div>
+            ${KEY[q.id].sol}
+          </div>` : "";
+
+        html += `<article id="card-${q.id}" class="q-card ${cardCls}">
+          <div class="q-top"><span class="q-num">Câu ${q.num}.</span>${statusHtml}</div>
+          ${renderPromptBlock(q)}
+          <div class="tf-list">${rowsHtml}</div>
+          ${solBlock}
+        </article>`;
+      });
+
+      // ===== PART III =====
+      html += `<div class="part-header"><h2>PHẦN III. Câu trắc nghiệm trả lời ngắn</h2><p>Thí sinh trả lời từ câu 1 đến câu 6. Nhập số kết quả (dùng dấu phẩy hoặc dấu chấm cho số thập phân; 0,50 điểm/câu).</p></div>`;
+      EXAM.part3.forEach(q => {
+        const st = evalRes ? evalRes.statusMap[q.id] : null;
+        const cardCls = st ? (st.state === "ok" ? "is-correct" : "is-wrong") : "";
+        const statusHtml = st
+          ? `<span class="q-status ${st.state}">${st.state === "ok" ? "Đúng (+0,50 đ)" : "Sai (0 đ)"}</span>`
+          : (currentMode === "gv" ? `<span class="q-status ok">Đáp án: ${KEY[q.id].ans}</span>` : "");
+
+        const val = (userAns.p3[q.id] || "").replace(/"/g, "&quot;");
+        let inputCls = "sa-input";
+        if (st) inputCls += st.state === "ok" ? " sa-ok" : " sa-bad";
+        const dis = (submitted || currentMode === "gv") ? "disabled" : "";
+
+        const saControl = currentMode === "gv"
+          ? `<span class="sa-key-badge">Đáp số: ${KEY[q.id].ans}${q.unit ? " (" + q.unit + ")" : ""}</span>`
+          : `<label class="sa-label" for="in-${q.id}">Đáp án của bạn:</label>
+             <input id="in-${q.id}" type="text" inputmode="decimal" class="${inputCls}" value="${val}" placeholder="Nhập số..." ${dis} oninput="inputP3('${q.id}', this.value)" />
+             ${q.unit ? `<span class="sa-unit">${q.unit}</span>` : ""}
+             ${submitted && st.state !== "ok" ? `<span class="sa-key-badge">Đáp án đúng: ${KEY[q.id].ans}</span>` : ""}`;
+
+        const solBlock = reveal ? `
+          <div class="q-footer">
+            <button type="button" class="btn-sol-toggle" onclick="toggleSol('${q.id}', this)">${(currentMode === "gv" && allSolutionsVisible) ? "Ẩn lời giải" : "Xem lời giải"}</button>
+          </div>
+          <div id="sol-${q.id}" class="solution-box ${(currentMode === "gv" && allSolutionsVisible) ? "" : "hidden"}">
+            <div class="solution-title">Lời giải chi tiết</div>
+            ${KEY[q.id].sol}
+          </div>` : "";
+
+        html += `<article id="card-${q.id}" class="q-card ${cardCls}">
+          <div class="q-top"><span class="q-num">Câu ${q.num}.</span>${statusHtml}</div>
+          ${renderPromptBlock(q)}
+          <div class="sa-wrap">${saControl}</div>
+          ${solBlock}
+        </article>`;
+      });
+
+      document.getElementById("examContainer").innerHTML = html;
+      updateProgressAndNav(evalRes);
+      renderMathNow();
+    }
+
+    function expandAllSubmittedSolutions() {
+      document.querySelectorAll(".solution-box").forEach(el => el.classList.remove("hidden"));
+      document.querySelectorAll(".btn-sol-toggle").forEach(b => b.textContent = "Ẩn lời giải");
+      renderMathNow();
+    }
+
+    function updateProgressAndNav(evalRes = null) {
+      const done = countAnswered();
+      document.getElementById("progressText").textContent = `${done}/22 câu`;
+      document.getElementById("progressFill").style.width = `${(done / 22) * 100}%`;
+
+      const statusMap = evalRes ? evalRes.statusMap : (submitted ? evaluateExam().statusMap : null);
+      const makeDots = (arr, part) => arr.map(q => {
+        let cls = "nav-dot";
+        if (currentMode === "gv") {
+          cls += " done";
+        } else if (statusMap) {
+          cls += " " + statusMap[q.id].state;
+        } else if (isQuestionAnswered(part, q.id)) {
+          cls += " done";
+        }
+        return `<button type="button" class="${cls}" onclick="document.getElementById('card-${q.id}').scrollIntoView({behavior:'smooth'})">${q.num}</button>`;
+      }).join("");
+
+      document.getElementById("navContainer").innerHTML = `
+        <div class="nav-group-lbl">Phần I (1–12)</div>
+        <div class="nav-grid">${makeDots(EXAM.part1, 1)}</div>
+        <div class="nav-group-lbl">Phần II (1–4)</div>
+        <div class="nav-grid">${makeDots(EXAM.part2, 2)}</div>
+        <div class="nav-group-lbl">Phần III (1–6)</div>
+        <div class="nav-grid">${makeDots(EXAM.part3, 3)}</div>
+      `;
+    }
+
+    function renderMathIn(el) {
+      if (typeof renderMathInElement === "function" && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderMathNow() {
+      renderMathIn(document.getElementById("examContainer"));
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateTimerUI();
+      renderAll();
+      let tries = 0;
+      const iv = setInterval(() => {
+        tries++;
+        if (typeof renderMathInElement === "function") {
+          renderMathNow();
+          clearInterval(iv);
+        } else if (tries > 40) {
+          clearInterval(iv);
+        }
+      }, 150);
+    });
+  </script>
+</body>
+</html>
