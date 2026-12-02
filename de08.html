@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>Đề ôn số 8 – Mã đề 0108 – Toán THPT (Dành cho Học sinh)</title>
+  <meta name="description" content="Đề ôn số 8 (Mã đề 0108) – Khảo sát chất lượng ôn thi TN THPT môn Toán – Sở GD-ĐT Phú Thọ. Tự động tính giờ 90 phút, tự động ghi điểm về Google Sheets kèm lời giải chi tiết." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Đề ôn số 8 (Mã 0108) – Ôn thi TN THPT Môn Toán" />
+  <meta property="og:description" content="Sở GD-ĐT Phú Thọ • 22 câu chuẩn cấu trúc Bộ GD&ĐT • Tự động tính giờ 90 phút • Chấm điểm & nộp tự động." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.__katexAutoRenderReady = true; if (typeof renderMathNow === 'function') renderMathNow();"></script>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --bad-border: #fca5a5;
+      --warn-bg: #fef3c7;
+      --warn: #b45309;
+      --flag: #d97706;
+      --flag-bg: #fffbeb;
+      --flag-border: #fcd34d;
+      --radius: 12px;
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: calc(15.5px * var(--font-scale));
+    }
+    .hidden { display: none !important; }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+      margin: 8px 0;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 350;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .toast.warn { background: #b45309; }
+    .toast.danger { background: #b91c1c; }
+    .toast.ok { background: #15803d; }
+
+    /* Top sticky header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .font-controls {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .font-controls button {
+      border: none;
+      background: transparent;
+      padding: 5px 9px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .font-controls button:hover { background: #f8fafc; color: var(--text); }
+    .font-controls button.active { background: var(--primary-soft); color: var(--primary); }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+    .badge-hs-locked {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 16px auto 48px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+      .layout { grid-template-columns: 1fr; margin-top: 12px; margin-bottom: 24px; }
+      .sidebar { display: none !important; }
+    }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .exam-header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 14px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 11px;
+    }
+    @media (max-width: 640px) {
+      .exam-header { padding: 14px 14px; }
+      .exam-header-grid { grid-template-columns: 1fr; gap: 8px; }
+    }
+    .hdr-org { font-weight: 700; font-size: 14px; color: var(--text); }
+    .hdr-author { font-weight: 700; font-size: 13.5px; color: #334155; margin-top: 2px; }
+    .hdr-paper { font-weight: 800; font-size: 16px; color: var(--primary-dark); margin-top: 3px; }
+    .hdr-title { font-weight: 800; font-size: 15px; color: var(--text); }
+    .hdr-sub { font-weight: 700; font-size: 13.5px; color: #334155; margin-top: 2px; }
+    .hdr-meta { font-style: italic; font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .exam-meta-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .meta-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: #334155;
+      font-weight: 500;
+    }
+
+    /* Student info card */
+    .student-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      scroll-margin-top: 74px;
+    }
+    .student-card-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .student-req-note {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: none;
+      color: #0f766e;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16a34a;
+      display: inline-block;
+      animation: pulse-dot 1.6s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .student-fields-grid {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .student-field {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1 1 200px;
+    }
+    .student-field label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .student-field label .req { color: #dc2626; margin-left: 2px; }
+    .student-field input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .student-field input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .student-field input.input-error {
+      border-color: var(--bad);
+      background: #fef2f2;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+    .stu-error-msg {
+      margin-top: 9px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--bad);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* GV Toolbar & Quick Key */
+    .gv-toolbar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .gv-toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .gv-pill {
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .gv-note { font-size: 13.5px; color: #1e3a8a; }
+    .gv-toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .quick-key-panel {
+      background: #fff;
+      border: 1px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(29, 78, 216, 0.08);
+    }
+    .qk-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .qk-head h3 { margin: 0; font-size: 15px; color: var(--primary-dark); }
+    .btn-close-qk {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .qk-section { margin-top: 10px; }
+    .qk-section h4 { margin: 0 0 7px; font-size: 13px; color: var(--muted); }
+    .qk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 6px;
+    }
+    .qk-cell {
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 7px;
+      padding: 5px 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .qk-cell strong { color: var(--primary-dark); }
+    .qk-tf-list { display: grid; gap: 6px; }
+    .qk-row {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 13px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .qk-row strong { color: var(--primary-dark); }
+
+    /* ============================================================
+       V6 MOBILE-FIRST SCREENSHOT-OPTIMIZED RESULT CARD
+       ============================================================ */
+    .result-section {
+      margin-bottom: 18px;
+      scroll-margin-top: 66px;
+    }
+    .score-shot-card {
+      background: linear-gradient(148deg, #0f172a 0%, #1e3a8a 45%, #0369a1 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .score-shot-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -50px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .shot-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .shot-org {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      opacity: 0.92;
+    }
+    .shot-code-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.2px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+    .shot-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .shot-score-block {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .score-big {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .score-max {
+      font-size: 15px;
+      font-weight: 600;
+      opacity: 0.82;
+    }
+    .shot-hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .grade-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.8px;
+      font-weight: 800;
+      background: #fef08a;
+      color: #713f12;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+    .grade-chip.good { background: #bbf7d0; color: #14532d; }
+    .grade-chip.mid { background: #fde68a; color: #78350f; }
+    .grade-chip.low { background: #fecaca; color: #7f1d1d; }
+    .shot-attempt-sub {
+      font-size: 11.5px;
+      opacity: 0.85;
+      font-weight: 600;
+    }
+
+    /* Compact 3-line student info grid (stays 2-col on mobile so never tall) */
+    .shot-student-box {
+      background: rgba(15, 23, 42, 0.30);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 9px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 10px;
+      font-size: 12.8px;
+      line-height: 1.35;
+    }
+    .shot-kv-full {
+      grid-column: 1 / -1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 5px;
+      margin-bottom: 1px;
+      font-size: 13.8px;
+    }
+    .shot-kv {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shot-kv span { opacity: 0.76; margin-right: 4px; font-weight: 500; }
+    .shot-kv strong { font-weight: 700; word-break: break-word; }
+
+    /* Compact 3-part breakdown: 3 cols on desktop, compact 3-row table on mobile */
+    .shot-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+    .rb-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2px;
+    }
+    .rb-lbl { opacity: 0.85; font-weight: 600; }
+    .rb-val { font-size: 13.8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    @media (max-width: 580px) {
+      .score-shot-card { padding: 13px 13px; border-radius: 14px; }
+      .score-big { font-size: 35px; }
+      .shot-student-box { font-size: 12.2px; padding: 7px 10px; gap: 4px 8px; }
+      .shot-kv-full { font-size: 13.5px; }
+      .shot-breakdown {
+        grid-template-columns: 1fr;
+        gap: 0;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.20);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .rb-box {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 0;
+        padding: 6px 10px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .rb-box:last-child { border-bottom: none; }
+      .rb-lbl { font-size: 12px; white-space: nowrap; }
+      .rb-val { font-size: 12.6px; text-align: right; }
+    }
+
+    .shot-audit-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      font-size: 11.4px;
+      opacity: 0.94;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.24);
+    }
+    .leave-warn-pill {
+      background: rgba(245, 158, 11, 0.34);
+      border: 1px solid rgba(252, 211, 77, 0.72);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      color: #fef3c7;
+    }
+    .verify-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .sync-status-bar {
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .sync-status-bar.sync-ok { background: rgba(22, 163, 74, 0.30); border-color: rgba(134, 239, 172, 0.58); }
+    .sync-status-bar.sync-err { background: rgba(220, 38, 38, 0.32); border-color: rgba(252, 165, 165, 0.58); }
+    .btn-retry-sync {
+      background: #fff;
+      color: #1e3a8a;
+      border: none;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11.8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .result-actions-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .result-actions-bar .btn-shot-primary {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.24);
+    }
+    .result-actions-bar .btn-shot-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Full-Screen Screenshot & Save PNG Modal */
+    .shot-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: rgba(2, 6, 23, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+    .shot-modal-inner {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .shot-modal-tip {
+      color: #cbd5e1;
+      font-size: 12.2px;
+      text-align: center;
+      margin: 0;
+    }
+    .shot-png-preview {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+    .shot-modal-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .shot-modal-btns .btn-close-shot {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .shot-modal-btns .btn-close-shot:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Section Header */
+    .part-header {
+      background: #1e293b;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px 15px;
+      margin: 20px 0 12px;
+    }
+    .part-header h2 {
+      margin: 0;
+      font-size: 14.8px;
+      letter-spacing: 0.2px;
+    }
+    .part-header p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 13px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 72px;
+      transition: border-color 0.15s;
+    }
+    @media (max-width: 600px) {
+      .q-card { padding: 14px 13px; }
+    }
+    .q-card.is-flagged { border-left: 4px solid var(--flag); background: #fffdf5; }
+    .q-card.is-correct { border-left: 4px solid var(--ok); }
+    .q-card.is-wrong { border-left: 4px solid var(--bad); }
+    .q-card.is-partial { border-left: 4px solid #d97706; }
+
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 15px;
+    }
+    .q-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-flag {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
+    }
+    .btn-flag:hover { border-color: var(--flag); color: var(--flag); }
+    .btn-flag.active {
+      background: var(--flag-bg);
+      border-color: var(--flag);
+      color: #b45309;
+    }
+
+    .q-status {
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .q-status.ok { background: var(--ok-bg); color: var(--ok); }
+    .q-status.bad { background: var(--bad-bg); color: var(--bad); }
+    .q-status.partial { background: var(--warn-bg); color: var(--warn); }
+
+    .q-body-side {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 680px) {
+      .q-body-side { grid-template-columns: 1fr; }
+    }
+    .q-prompt p { margin: 0 0 8px; }
+    .q-media {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .center-media {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+    .exam-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: center;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td:first-child { text-align: left; font-weight: 600; }
+
+    /* Part 1 Options */
+    .mcq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 11px;
+    }
+    @media (max-width: 600px) {
+      .mcq-grid { grid-template-columns: 1fr; }
+    }
+    .mcq-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 0.12s, background-color 0.12s;
+      text-align: left;
+      width: 100%;
+      font-size: inherit;
+      color: var(--text);
+      min-height: 46px;
+    }
+    .mcq-opt:hover:not(:disabled) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+    .mcq-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mcq-opt.correct-opt {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+    .mcq-opt.wrong-opt {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+    }
+    .mcq-opt:disabled { cursor: default; }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+      background: #fff;
+      color: #334155;
+    }
+    .mcq-opt.selected .opt-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .mcq-opt.correct-opt .opt-letter {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .mcq-opt.wrong-opt .opt-letter {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+
+    /* Part 2 True/False */
+    .tf-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 11px;
+    }
+    .tf-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: #fafcff;
+    }
+    @media (max-width: 600px) {
+      .tf-row { grid-template-columns: 1fr; }
+    }
+    .tf-row.tf-ok { border-color: var(--ok-border); background: #f0fdf4; }
+    .tf-row.tf-bad { border-color: var(--bad-border); background: #fef2f2; }
+    .tf-text { font-size: inherit; }
+    .tf-label { font-weight: 700; color: var(--primary-dark); margin-right: 4px; }
+    .tf-btns {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .tf-btn {
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      min-height: 36px;
+      transition: border-color 0.12s, background-color 0.12s;
+    }
+    .tf-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .tf-btn.sel-t, .tf-btn.sel-f {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tf-btn.ans-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .tf-btn.ans-bad {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+    }
+    .tf-btn:disabled { cursor: default; }
+    .tf-key-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    /* Part 3 Short Answer */
+    .sa-wrap {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+    .sa-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: #334155;
+    }
+    .sa-input {
+      width: 170px;
+      padding: 9px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      outline: none;
+    }
+    .sa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .sa-input.sa-ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+    .sa-input.sa-bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+    .sa-unit { font-size: 13.5px; color: var(--muted); }
+    .sa-key-badge {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Solution Box */
+    .q-footer {
+      margin-top: 11px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-sol-toggle {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sol-toggle:hover { background: #dbeafe; }
+    .solution-box {
+      margin-top: 11px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--primary);
+      font-size: 0.96em;
+    }
+    .solution-title {
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .solution-box p { margin: 6px 0; }
+    .sol-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+    .sol-list li { margin-bottom: 6px; }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .timer-display {
+      text-align: center;
+      font-size: 31px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+      margin: 4px 0 6px;
+    }
+    .timer-display.urgent { color: var(--bad); animation: pulse-urgent 1.2s infinite; }
+    @keyframes pulse-urgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 999px;
+      padding: 3px 10px;
+      width: fit-content;
+      margin: 0 auto 10px;
+    }
+    .timer-status-pill.paused {
+      color: #b45309;
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .timer-status-pill.done {
+      color: #334155;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .timer-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .leave-badge-side {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #b45309;
+      background: var(--flag-bg);
+      border: 1px solid var(--flag-border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      margin-bottom: 10px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.8px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.2s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-outline.active-filter {
+      background: #fee2e2;
+      color: var(--bad);
+      border-color: var(--bad-border);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--bad);
+      border: 1px solid #fecaca;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-danger-outline:hover { background: #fef2f2; }
+
+    .nav-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .flag-summary {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #b45309;
+      background: var(--flag-bg);
+      border: 1px solid var(--flag-border);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .nav-group-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin: 10px 0 6px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .nav-dot {
+      position: relative;
+      height: 32px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-dot:hover { border-color: var(--primary); color: var(--primary); }
+    .nav-dot.done { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-dark); }
+    .nav-dot.flagged {
+      border-color: var(--flag);
+      box-shadow: inset 0 0 0 1px var(--flag);
+    }
+    .nav-dot.flagged::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--flag);
+    }
+    .nav-dot.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .nav-dot.bad { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .nav-dot.partial { background: #f59e0b; border-color: #d97706; color: #fff; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .lg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .lg-swatch {
+      width: 10px; height: 10px; border-radius: 3px; display: inline-block;
+      border: 1px solid var(--border);
+    }
+
+    /* Mobile Fixed Bottom Dock */
+    .mobile-dock {
+      display: none;
+    }
+    @media (max-width: 960px) {
+      .mobile-dock {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 150;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid var(--border-soft);
+        box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.10);
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mobile-dock.gv-hide { display: none !important; }
+    }
+    .dock-timer-btn {
+      border: 1px solid var(--border-soft);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      min-width: 84px;
+    }
+    .dock-time {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary-dark);
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dock-time.urgent { color: var(--bad); }
+    .dock-prog {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .dock-nav-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .dock-flag-badge {
+      background: var(--flag);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .dock-submit-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dock-submit-btn:active { transform: scale(0.98); }
+
+    /* Mobile Bottom-Sheet Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.48);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .drawer-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.22);
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .drawer-head h3 { margin: 0; font-size: 15.5px; color: var(--text); }
+    .drawer-close {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .drawer-actions.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .exam-end {
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin: 22px 0 8px;
+    }
+
+    @media print {
+      .topbar, .sidebar, .mobile-dock, .drawer-backdrop, .shot-modal-backdrop, .toast, .gv-toolbar, .student-card, .btn-sol-toggle, .btn-flag, .result-section { display: none !important; }
+      body { background: #fff; padding-bottom: 0; }
+      .layout { display: block; margin: 0; padding: 0; }
+      .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Về đầu trang">
+        <span class="brand-badge">MÃ ĐỀ 0108</span>
+        <div>
+          <div class="brand-title">ĐỀ ÔN SỐ 8 – Môn Toán</div>
+          <div class="brand-sub">Khảo sát chất lượng ôn TN THPT • Lần 1 (2026-2027)</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="font-controls" aria-label="Cỡ chữ">
+          <button type="button" onclick="setFontScale(0.92, this)">A-</button>
+          <button type="button" class="active" onclick="setFontScale(1, this)">A</button>
+          <button type="button" onclick="setFontScale(1.14, this)">A+</button>
+        </div>
+        
+      <span class="badge-hs-locked">Chế độ Học sinh</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="main-col">
+      <div class="exam-header">
+        <div class="exam-header-grid">
+          <div>
+            <div class="hdr-org">SỞ GD-ĐT PHÚ THỌ</div>
+            <div class="hdr-paper">ĐỀ ÔN SỐ 8</div>
+            <div class="hdr-meta">Mã đề thi: 0108</div>
+          </div>
+          <div>
+            <div class="hdr-title">KHẢO SÁT CHẤT LƯỢNG ÔN TN THPT</div>
+            <div class="hdr-sub">LẦN THỨ 1 – NĂM HỌC 2026-2027</div>
+            <div class="hdr-meta">Môn: TOÁN &nbsp;•&nbsp; Thời gian: 90 phút</div>
+          </div>
+        </div>
+        <div class="exam-meta-pills">
+          <span class="meta-pill">Phần I: 12 câu TN (3,0 đ)</span>
+          <span class="meta-pill">Phần II: 4 câu Đúng/Sai (4,0 đ)</span>
+          <span class="meta-pill">Phần III: 6 câu Trả lời ngắn (3,0 đ)</span>
+          <span class="meta-pill">Tổng: 22 câu • Thang 10 điểm</span>
+        </div>
+      </div>
+
+      
+
+      <div id="studentInfoCard" class="student-card">
+        <div class="student-card-title">
+          <span>Thông tin thí sinh</span>
+          <span id="liveTimerNote" class="student-req-note"><i class="live-dot"></i> Đang tự động tính giờ • Điền đủ trước khi nộp</span>
+        </div>
+        <div class="student-fields-grid">
+          <div class="student-field" style="flex: 1.3 1 210px;">
+            <label for="stuName">Họ và tên:<span class="req">*</span></label>
+            <input id="stuName" type="text" placeholder="Nhập họ và tên..." oninput="onStudentFieldInput(this)" />
+          </div>
+          <div class="student-field" style="flex: 0.7 1 135px;">
+            <label for="stuClass">Lớp:<span class="req">*</span></label>
+            <input id="stuClass" type="text" placeholder="VD: 12A1" oninput="onStudentFieldInput(this)" />
+          </div>
+          <div class="student-field" style="flex: 1.1 1 200px;">
+            <label for="stuSchool">Trường:<span class="req">*</span></label>
+            <input id="stuSchool" type="text" placeholder="VD: THPT Lương Sơn" oninput="onStudentFieldInput(this)" />
+          </div>
+        </div>
+        <div id="stuInfoError" class="stu-error-msg hidden"></div>
+      </div>
+
+      <div id="resultSection" class="result-section hidden"></div>
+      <div id="examContainer"></div>
+      <div class="exam-end">————— HẾT —————</div>
+    </section>
+
+    <aside class="sidebar">
+      <div id="hsBar" class="side-card">
+        <div style="font-size:12.5px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;">Thời gian còn lại</div>
+        <div id="timerDisplay" class="timer-display">90:00</div>
+        <div id="timerStatusPill" class="timer-status-pill"><i class="live-dot"></i> Đang tính giờ</div>
+        <div id="desktopLeaveBadge" class="leave-badge-side hidden">⚠ Rời màn hình: 0 lần</div>
+        <div id="desktopTimerBtns" class="timer-btns hidden">
+          <button type="button" id="btnTimerToggle" class="btn btn-outline btn-sm" onclick="toggleTimer()">Tạm dừng</button>
+        </div>
+        <div class="progress-info">
+          <span>Tiến độ làm bài</span>
+          <span id="progressText">0/22 câu</span>
+        </div>
+        <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <button type="button" id="btnSubmit" class="btn btn-primary" onclick="submitExam()">Nộp bài &amp; Chấm điểm</button>
+        <button type="button" id="btnReset" class="btn btn-danger-outline" onclick="resetExam()">Làm lại từ đầu</button>
+      </div>
+
+      <div class="side-card">
+        <div class="nav-title">
+          <span>Bảng điều hướng nhanh</span>
+          <span id="desktopFlagCount" class="flag-summary hidden">⚑ 0</span>
+        </div>
+        <div id="navContainer"></div>
+        <div class="legend">
+          <span class="lg-item"><i class="lg-swatch" style="background:#fff"></i>Chưa làm</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--primary-soft);border-color:var(--primary)"></i>Đã làm</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--flag-bg);border-color:var(--flag)"></i>Đánh dấu</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--ok);border-color:var(--ok)"></i>Đúng</span>
+          <span class="lg-item"><i class="lg-swatch" style="background:var(--bad);border-color:var(--bad)"></i>Sai</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Sticky Bottom Dock -->
+  <div id="mobileDock" class="mobile-dock">
+    <button type="button" class="dock-timer-btn" onclick="onDockTimerClick()" title="Thời gian làm bài">
+      <span id="dockTimer" class="dock-time">90:00</span>
+      <span id="dockProgress" class="dock-prog">0/22 câu</span>
+    </button>
+    <button type="button" class="dock-nav-btn" onclick="openMobileDrawer()">
+      <span>☰ Bảng câu</span>
+      <span id="dockFlagBadge" class="dock-flag-badge hidden">0</span>
+    </button>
+    <button type="button" id="dockSubmitBtn" class="dock-submit-btn" onclick="onDockPrimaryAction()">Nộp bài</button>
+  </div>
+
+  <!-- Mobile Bottom-Sheet Question Drawer -->
+  <div id="mobileDrawer" class="drawer-backdrop hidden" onclick="if (event.target === this) closeMobileDrawer();">
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="Bảng điều hướng câu hỏi">
+      <div class="drawer-head">
+        <h3>Bảng 22 câu hỏi <span id="drawerFlagCount" class="flag-summary hidden" style="margin-left:6px;">⚑ 0</span></h3>
+        <button type="button" class="drawer-close" onclick="closeMobileDrawer()">Đóng</button>
+      </div>
+      <div id="drawerLeaveBadge" class="leave-badge-side hidden">⚠ Rời màn hình: 0 lần</div>
+      <div class="progress-info">
+        <span>Đã hoàn thành</span>
+        <span id="drawerProgressText">0/22 câu</span>
+      </div>
+      <div class="progress-bar"><div id="drawerProgressFill" class="progress-fill"></div></div>
+      <div id="drawerNavContainer"></div>
+      <div class="legend">
+        <span class="lg-item"><i class="lg-swatch" style="background:#fff"></i>Chưa làm</span>
+        <span class="lg-item"><i class="lg-swatch" style="background:var(--primary-soft);border-color:var(--primary)"></i>Đã làm</span>
+        <span class="lg-item"><i class="lg-swatch" style="background:var(--flag-bg);border-color:var(--flag)"></i>Đánh dấu</span>
+        <span class="lg-item"><i class="lg-swatch" style="background:var(--ok);border-color:var(--ok)"></i>Đúng</span>
+        <span class="lg-item"><i class="lg-swatch" style="background:var(--bad);border-color:var(--bad)"></i>Sai</span>
+      </div>
+      <div id="drawerActions" class="drawer-actions">
+        <button type="button" id="drawerTimerBtn" class="btn btn-outline hidden" onclick="toggleTimer()">Tạm dừng</button>
+        <button type="button" class="btn btn-danger-outline" style="margin-top:0;" onclick="closeMobileDrawer(); resetExam();">Làm lại từ đầu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Mobile Screenshot & PNG Export Modal -->
+  <div id="shotModal" class="shot-modal-backdrop hidden" onclick="if (event.target === this) closeShotModal();">
+    <div class="shot-modal-inner" role="dialog" aria-modal="true" aria-label="Phiếu điểm chụp màn hình">
+      <p class="shot-modal-tip">📸 Chụp màn hình này hoặc nhấn giữ vào ảnh để Lưu vào máy gửi Zalo</p>
+      <img id="shotPngPreview" class="shot-png-preview" alt="Phiếu kết quả bài thi" />
+      <div class="shot-modal-btns">
+        <button type="button" class="btn btn-primary" onclick="downloadScorePng()">⬇ Tải ảnh PNG</button>
+        <button type="button" class="btn btn-outline" onclick="copyResultText()">📋 Sao chép chữ</button>
+        <button type="button" class="btn btn-close-shot" onclick="closeShotModal()">Đóng để xem lời giải</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH CHUẨN v6 – KHUÔN MẪU HOÀN CHỈNH CHO BỘ ĐỀ ÔN TN THPT
+    // =========================================================================
+    const EXAM_CONFIG = {
+      sheetWebhookUrl: "https://script.google.com/macros/s/AKfycbxpwYr7dwpY2UGCOgAtCSM75p0eucKYIQxdjj_YlsNNojP5MB8pXGNFgnoPNBcoxw/exec",
+      requireStudentInfo: true,   // true = bắt buộc nhập đủ Họ tên, Lớp, Trường trước khi nộp bài
+      autoStartTimer: true,       // true = tự động đếm ngược ngay khi mở link, không cần bấm tay
+      allowPause: false,          // false = bản HS không cho tạm dừng đồng hồ thi; true = cho phép tạm dừng
+      trackTabLeave: true,        // true = ghi nhận số lần & tổng thời gian rời màn hình gửi về Google Sheets
+      warnOnReturnLeave: true,    // true = hiện nhắc nhẹ khi HS quay lại sau khi rời màn hình
+      storageKey: "DE0108_state_hs_v6",
+      attemptKey: "DE0108_attempts_hs_v6"
+    };
+
+    const EXAM = {"meta": {"org": "SỞ GD-ĐT PHÚ THỌ", "examTitle": "KHẢO SÁT CHẤT LƯỢNG ÔN TN THPT", "subtitle": "LẦN THỨ 1 – NĂM HỌC 2026-2027", "code": "0108", "paperName": "ĐỀ ÔN SỐ 8", "subject": "Môn: TOÁN", "durationMinutes": 90}, "part1": [{"id": "p1_1", "num": 1, "prompt": "Tập nghiệm của phương trình $\\cos x = \\dfrac{\\sqrt{3}}{2}$ là", "media": "", "mediaPos": "none", "options": ["$S = \\left\\{\\dfrac{\\pi}{6} + k\\pi;\\ -\\dfrac{\\pi}{6} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\dfrac{\\pi}{6} + k2\\pi;\\ -\\dfrac{\\pi}{6} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\dfrac{\\pi}{3} + k2\\pi;\\ -\\dfrac{\\pi}{3} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$", "$S = \\left\\{\\dfrac{\\pi}{6} + k2\\pi;\\ \\dfrac{5\\pi}{6} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$"]}, {"id": "p1_2", "num": 2, "prompt": "Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 3$ và công bội $q = -2$. Giá trị của $u_4$ bằng", "media": "", "mediaPos": "none", "options": ["$24$", "$-18$", "$-24$", "$48$"]}, {"id": "p1_3", "num": 3, "prompt": "Nghiệm của phương trình $2^{2x - 1} = 32$ là", "media": "", "mediaPos": "none", "options": ["$x = 2$", "$x = \\dfrac{7}{2}$", "$x = 4$", "$x = 3$"]}, {"id": "p1_4", "num": 4, "prompt": "Khảo sát cự ly chạy bền trong một tuần (đơn vị: $\\text{km}$) của $40$ học sinh câu lạc bộ điền kinh tại một trường THPT, ta thu được bảng số liệu ghép nhóm như sau:<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Cự ly ($\\text{km}$)</th>\n      <th>$[4; 6)$</th>\n      <th>$[6; 8)$</th>\n      <th>$[8; 10)$</th>\n      <th>$[10; 12)$</th>\n      <th>$[12; 14)$</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td><strong>Số học sinh</strong></td><td>$4$</td><td>$10$</td><td>$14$</td><td>$8$</td><td>$4$</td></tr>\n  </tbody>\n</table></div>Tứ phân vị thứ nhất $Q_1$ (đơn vị: $\\text{km}$) của mẫu số liệu ghép nhóm trên bằng", "media": "", "mediaPos": "none", "options": ["$7{,}2$", "$7{,}0$", "$7{,}5$", "$6{,}8$"]}, {"id": "p1_5", "num": 5, "prompt": "Cho hàm số bậc ba $y = f(x)$ có đồ thị như hình vẽ bên. Hàm số đã cho đồng biến trên khoảng nào dưới đây?", "media": "<svg viewBox=\"0 0 250 225\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Đồ thị hàm số bậc ba\">\n  <defs>\n    <clipPath id=\"clip-q5\"><rect x=\"18.1\" y=\"20.6\" width=\"209.7\" height=\"188.1\"/></clipPath>\n    <marker id=\"arr-q5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q5)\">\n    <path d=\"M32.50,-5.17 L34.01,6.70 L35.51,18.08 L37.02,28.96 L38.53,39.36 L40.04,49.28 L41.54,58.74 L43.05,67.73 L44.56,76.28 L46.07,84.38 L47.57,92.05 L49.08,99.30 L50.59,106.13 L52.10,112.55 L53.60,118.58 L55.11,124.21 L56.62,129.46 L58.13,134.34 L59.63,138.85 L61.14,143.01 L62.65,146.81 L64.16,150.28 L65.66,153.42 L67.17,156.23 L68.68,158.73 L70.19,160.92 L71.69,162.82 L73.20,164.43 L74.71,165.76 L76.21,166.81 L77.72,167.60 L79.23,168.14 L80.74,168.43 L82.24,168.48 L83.75,168.31 L85.26,167.91 L86.77,167.30 L88.27,166.49 L89.78,165.48 L91.29,164.29 L92.80,162.91 L94.30,161.37 L95.81,159.66 L97.32,157.81 L98.83,155.80 L100.33,153.67 L101.84,151.40 L103.35,149.02 L104.86,146.52 L106.36,143.92 L107.87,141.23 L109.38,138.46 L110.89,135.61 L112.39,132.69 L113.90,129.71 L115.41,126.68 L116.91,123.61 L118.42,120.50 L119.93,117.37 L121.44,114.22 L122.94,111.06 L124.45,107.91 L125.96,104.76 L127.47,101.63 L128.97,98.52 L130.48,95.45 L131.99,92.42 L133.50,89.44 L135.00,86.52 L136.51,83.67 L138.02,80.89 L139.53,78.20 L141.03,75.61 L142.54,73.11 L144.05,70.73 L145.56,68.46 L147.06,66.33 L148.57,64.32 L150.08,62.47 L151.59,60.76 L153.09,59.22 L154.60,57.84 L156.11,56.65 L157.61,55.64 L159.12,54.83 L160.63,54.22 L162.14,53.82 L163.64,53.64 L165.15,53.70 L166.66,53.99 L168.17,54.53 L169.67,55.32 L171.18,56.37 L172.69,57.70 L174.20,59.31 L175.70,61.20 L177.21,63.40 L178.72,65.90 L180.23,68.71 L181.73,71.85 L183.24,75.31 L184.75,79.12 L186.26,83.28 L187.76,87.79 L189.27,92.67 L190.78,97.92 L192.29,103.55 L193.79,109.57 L195.30,116.00 L196.81,122.83 L198.31,130.07 L199.82,137.75 L201.33,145.85 L202.84,154.40 L204.34,163.39 L205.85,172.85 L207.36,182.77 L208.87,193.17 L210.37,204.05 L211.88,215.42 L213.39,227.30\" fill=\"none\" stroke=\"#1e40af\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  </g>\n  <line x1=\"16.1\" y1=\"139.8\" x2=\"231.9\" y2=\"139.8\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q5)\"/>\n  <line x1=\"81.8\" y1=\"210.1\" x2=\"81.8\" y2=\"16.3\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q5)\"/>\n  <polyline points=\"164.1,139.8 164.1,53.6 81.8,53.6\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.15\" stroke-dasharray=\"4,3\"/>\n  <circle cx=\"81.8\" cy=\"139.8\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"81.8\" cy=\"168.5\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"164.1\" cy=\"139.8\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"164.1\" cy=\"53.6\" r=\"2.4\" fill=\"#1e293b\"/><circle cx=\"81.8\" cy=\"53.6\" r=\"2.4\" fill=\"#1e293b\"/>\n  <text x=\"227.9\" y=\"153.8\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"68.8\" y=\"26.3\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"71.8\" y=\"134.8\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"164.1\" y=\"154.8\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e293b\">2</text>\n  <text x=\"73.8\" y=\"57.6\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">3</text>\n  <text x=\"74.8\" y=\"180.5\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n</svg>", "mediaPos": "side", "options": ["$(-\\infty; 0)$", "$(2; +\\infty)$", "$(0; 2)$", "$(-1; 3)$"]}, {"id": "p1_6", "num": 6, "prompt": "Cho hàm số $y = f(x)$ liên tục trên $\\mathbb{R}$ và có bảng xét dấu của đạo hàm $f'(x)$ như sau:<div class=\"center-media\"><svg viewBox=\"0 0 500 72\" class=\"exam-svg bbt-svg\" style=\"max-width:500px\" role=\"img\" aria-label=\"Bảng xét dấu đạo hàm f'(x)\">\n  <rect x=\"1\" y=\"1\" width=\"498\" height=\"70\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\" rx=\"3\"/>\n  <line x1=\"68\" y1=\"1\" x2=\"68\" y2=\"71\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"36\" x2=\"499\" y2=\"36\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"34\" y=\"23\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"34\" y=\"58\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f'(x)</text>\n  <text x=\"98\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−∞</text><text x=\"174\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−3</text><text x=\"248\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text><text x=\"322\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">1</text><text x=\"396\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">4</text><text x=\"470\" y=\"23\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">+∞</text>\n  <text x=\"174\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text><text x=\"248\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text><text x=\"322\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text><text x=\"396\" y=\"58\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"136.0\" y=\"58\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#0f172a\">+</text><text x=\"211.0\" y=\"58\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#0f172a\">−</text><text x=\"285.0\" y=\"58\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#0f172a\">+</text><text x=\"359.0\" y=\"58\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#0f172a\">+</text><text x=\"433.0\" y=\"58\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#0f172a\">−</text>\n</svg></div>Số điểm cực trị của hàm số $y = f(x)$ là", "media": "", "mediaPos": "none", "options": ["$4$", "$3$", "$2$", "$1$"]}, {"id": "p1_7", "num": 7, "prompt": "Cho hàm số bậc ba $y = f(x)$ có bảng biến thiên trên đoạn $[-2; 3]$ như sau:<div class=\"center-media\"><svg viewBox=\"0 0 460 156\" class=\"exam-svg bbt-svg\" style=\"max-width:460px\" role=\"img\" aria-label=\"Bảng biến thiên hàm số bậc ba trên đoạn [-2; 3]\">\n  <defs>\n    <marker id=\"arr-bbt7\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <rect x=\"1\" y=\"1\" width=\"458\" height=\"154\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"1.2\" rx=\"3\"/>\n  <line x1=\"66\" y1=\"1\" x2=\"66\" y2=\"155\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"34\" x2=\"459\" y2=\"34\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <line x1=\"1\" y1=\"68\" x2=\"459\" y2=\"68\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n  <text x=\"33\" y=\"22\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">x</text>\n  <text x=\"33\" y=\"56\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f'(x)</text>\n  <text x=\"33\" y=\"116\" text-anchor=\"middle\" font-size=\"13.5\" font-style=\"italic\" fill=\"#0f172a\">f(x)</text>\n  <text x=\"98\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−2</text>\n  <text x=\"202\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text>\n  <text x=\"314\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">1</text>\n  <text x=\"424\" y=\"22\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">3</text>\n  <text x=\"150.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"202\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"258.0\" y=\"56\" text-anchor=\"middle\" font-size=\"15\" fill=\"#0f172a\">−</text>\n  <text x=\"314\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">0</text>\n  <text x=\"369.0\" y=\"56\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f172a\">+</text>\n  <text x=\"98\" y=\"143\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−3</text>\n  <text x=\"202\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">2</text>\n  <text x=\"314\" y=\"128\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">−1</text>\n  <text x=\"424\" y=\"85\" text-anchor=\"middle\" font-size=\"13\" fill=\"#0f172a\">6</text>\n  <line x1=\"112\" y1=\"135\" x2=\"190\" y2=\"110\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n  <line x1=\"214\" y1=\"110\" x2=\"300\" y2=\"120\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n  <line x1=\"328\" y1=\"120\" x2=\"412\" y2=\"87\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-bbt7)\"/>\n</svg></div>Giá trị lớn nhất của hàm số đã cho trên đoạn $[-2; 1]$ bằng", "media": "", "mediaPos": "none", "options": ["$6$", "$-1$", "$-3$", "$2$"]}, {"id": "p1_8", "num": 8, "prompt": "Cho hàm số phân thức $y = \\dfrac{ax^2 + bx + c}{px + q}$ ($a \\neq 0$, $p \\neq 0$, đa thức tử không chia hết cho đa thức mẫu) có đồ thị như hình vẽ bên. Đường tiệm cận xiên $d$ của đồ thị hàm số đã cho có phương trình là", "media": "<svg viewBox=\"0 0 255 235\" class=\"exam-svg\" style=\"max-width:250px\" role=\"img\" aria-label=\"Đồ thị hàm phân thức bậc hai trên bậc nhất có tiệm cận xiên d\">\n  <defs>\n    <clipPath id=\"clip-q8\"><rect x=\"15.6\" y=\"18.0\" width=\"217.4\" height=\"202.6\"/></clipPath>\n    <marker id=\"arr-q8\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q8)\">\n    <line x1=\"130.7\" y1=\"220.6\" x2=\"130.7\" y2=\"18.0\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <line x1=\"15.6\" y1=\"198.9\" x2=\"233.0\" y2=\"34.9\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <path d=\"M15.60,205.58 L16.66,204.85 L17.72,204.11 L18.78,203.37 L19.84,202.64 L20.91,201.90 L21.97,201.17 L23.03,200.44 L24.09,199.71 L25.15,198.99 L26.21,198.26 L27.27,197.53 L28.34,196.81 L29.40,196.09 L30.46,195.37 L31.52,194.65 L32.58,193.93 L33.64,193.22 L34.70,192.51 L35.77,191.80 L36.83,191.09 L37.89,190.38 L38.95,189.68 L40.01,188.97 L41.07,188.27 L42.14,187.58 L43.20,186.88 L44.26,186.19 L45.32,185.50 L46.38,184.81 L47.44,184.13 L48.50,183.45 L49.57,182.77 L50.63,182.09 L51.69,181.42 L52.75,180.76 L53.81,180.09 L54.87,179.43 L55.93,178.78 L57.00,178.12 L58.06,177.48 L59.12,176.83 L60.18,176.19 L61.24,175.56 L62.30,174.93 L63.36,174.31 L64.43,173.69 L65.49,173.08 L66.55,172.48 L67.61,171.88 L68.67,171.29 L69.73,170.70 L70.79,170.13 L71.86,169.56 L72.92,169.00 L73.98,168.45 L75.04,167.90 L76.10,167.37 L77.16,166.85 L78.23,166.34 L79.29,165.85 L80.35,165.36 L81.41,164.89 L82.47,164.43 L83.53,163.99 L84.59,163.57 L85.66,163.16 L86.72,162.78 L87.78,162.41 L88.84,162.06 L89.90,161.74 L90.96,161.45 L92.02,161.18 L93.09,160.94 L94.15,160.74 L95.21,160.57 L96.27,160.43 L97.33,160.35 L98.39,160.31 L99.45,160.32 L100.52,160.38 L101.58,160.51 L102.64,160.71 L103.70,160.99 L104.76,161.36 L105.82,161.83 L106.88,162.41 L107.95,163.12 L109.01,163.98 L110.07,165.01 L111.13,166.23 L112.19,167.69 L113.25,169.43 L114.31,171.49 L115.38,173.95 L116.44,176.90 L117.50,180.45 L118.56,184.75 L119.62,190.04 L120.68,196.62 L121.75,204.95\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n    <path d=\"M139.65,19.20 L140.58,26.63 L141.52,32.65 L142.45,37.61 L143.38,41.73 L144.32,45.20 L145.25,48.12 L146.18,50.61 L147.12,52.74 L148.05,54.56 L148.99,56.12 L149.92,57.47 L150.85,58.62 L151.79,59.61 L152.72,60.46 L153.65,61.17 L154.59,61.78 L155.52,62.29 L156.45,62.71 L157.39,63.06 L158.32,63.33 L159.25,63.54 L160.19,63.69 L161.12,63.79 L162.06,63.84 L162.99,63.84 L163.92,63.81 L164.86,63.74 L165.79,63.64 L166.72,63.50 L167.66,63.34 L168.59,63.15 L169.52,62.93 L170.46,62.70 L171.39,62.44 L172.32,62.16 L173.26,61.86 L174.19,61.54 L175.13,61.21 L176.06,60.86 L176.99,60.50 L177.93,60.13 L178.86,59.74 L179.79,59.34 L180.73,58.93 L181.66,58.51 L182.59,58.08 L183.53,57.63 L184.46,57.18 L185.39,56.72 L186.33,56.26 L187.26,55.78 L188.20,55.30 L189.13,54.81 L190.06,54.31 L191.00,53.81 L191.93,53.30 L192.86,52.78 L193.80,52.26 L194.73,51.74 L195.66,51.21 L196.60,50.67 L197.53,50.13 L198.46,49.58 L199.40,49.04 L200.33,48.48 L201.27,47.92 L202.20,47.36 L203.13,46.80 L204.07,46.23 L205.00,45.66 L205.93,45.08 L206.87,44.50 L207.80,43.92 L208.73,43.34 L209.67,42.75 L210.60,42.16 L211.53,41.57 L212.47,40.97 L213.40,40.37 L214.34,39.77 L215.27,39.17 L216.20,38.57 L217.14,37.96 L218.07,37.35 L219.00,36.74 L219.94,36.13 L220.87,35.51 L221.80,34.90 L222.74,34.28 L223.67,33.66 L224.60,33.04 L225.54,32.41 L226.47,31.79 L227.41,31.16 L228.34,30.53 L229.27,29.90 L230.21,29.27 L231.14,28.64 L232.07,28.01 L233.01,27.37\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  </g>\n  <line x1=\"15.6\" y1=\"136.2\" x2=\"237.8\" y2=\"136.2\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q8)\"/>\n  <line x1=\"66.8\" y1=\"220.6\" x2=\"66.8\" y2=\"14.4\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q8)\"/>\n  <circle cx=\"66.8\" cy=\"136.2\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"98.7\" cy=\"136.2\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"130.7\" cy=\"136.2\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"66.8\" cy=\"160.3\" r=\"2.3\" fill=\"#1e293b\"/>\n  <text x=\"233.8\" y=\"150.2\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"53.8\" y=\"23.4\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"57.8\" y=\"131.2\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"94.7\" y=\"130.2\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">1</text>\n  <text x=\"135.7\" y=\"149.2\" font-size=\"11.5\" fill=\"#1e293b\">2</text>\n  <text x=\"60.8\" y=\"158.3\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n  <text x=\"216.0\" y=\"66.4\" font-size=\"12.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">d</text>\n</svg>", "mediaPos": "side", "options": ["$y = x - 1$", "$y = x + 1$", "$y = -x - 1$", "$x = 2$"]}, {"id": "p1_9", "num": 9, "prompt": "Cho hàm số $y = \\dfrac{x^2 - 2x + 5}{x - 1}$. Hàm số đã cho nghịch biến trên khoảng nào dưới đây?", "media": "", "mediaPos": "none", "options": ["$(-1; 3)$", "$(1; 3)$", "$(-\\infty; -1)$", "$(3; +\\infty)$"]}, {"id": "p1_10", "num": 10, "prompt": "Đồ thị ở hình vẽ bên là đồ thị của hàm số nào trong bốn hàm số dưới đây?", "media": "<svg viewBox=\"0 0 250 225\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Đồ thị hàm số phân thức bậc nhất trên bậc nhất\">\n  <defs>\n    <clipPath id=\"clip-q10\"><rect x=\"15.5\" y=\"18.5\" width=\"212.9\" height=\"193.2\"/></clipPath>\n    <marker id=\"arr-q10\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1e293b\"/>\n    </marker>\n  </defs>\n  <g clip-path=\"url(#clip-q10)\">\n    <line x1=\"103.7\" y1=\"211.7\" x2=\"103.7\" y2=\"18.5\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <line x1=\"15.5\" y1=\"94.2\" x2=\"228.4\" y2=\"94.2\" stroke=\"#2563eb\" stroke-width=\"1.25\" stroke-dasharray=\"5,3\"/>\n    <path d=\"M15.52,67.22 L16.12,67.04 L16.72,66.85 L17.33,66.66 L17.93,66.47 L18.53,66.27 L19.13,66.07 L19.74,65.87 L20.34,65.66 L20.94,65.46 L21.54,65.24 L22.14,65.03 L22.75,64.81 L23.35,64.59 L23.95,64.37 L24.55,64.14 L25.15,63.91 L25.76,63.68 L26.36,63.44 L26.96,63.20 L27.56,62.95 L28.17,62.70 L28.77,62.45 L29.37,62.19 L29.97,61.93 L30.57,61.67 L31.18,61.39 L31.78,61.12 L32.38,60.84 L32.98,60.56 L33.58,60.27 L34.19,59.97 L34.79,59.67 L35.39,59.37 L35.99,59.06 L36.60,58.74 L37.20,58.42 L37.80,58.10 L38.40,57.76 L39.00,57.42 L39.61,57.08 L40.21,56.73 L40.81,56.37 L41.41,56.00 L42.01,55.63 L42.62,55.25 L43.22,54.86 L43.82,54.46 L44.42,54.06 L45.03,53.65 L45.63,53.23 L46.23,52.80 L46.83,52.36 L47.43,51.91 L48.04,51.45 L48.64,50.99 L49.24,50.51 L49.84,50.02 L50.44,49.52 L51.05,49.01 L51.65,48.48 L52.25,47.95 L52.85,47.40 L53.46,46.84 L54.06,46.27 L54.66,45.68 L55.26,45.07 L55.86,44.46 L56.47,43.82 L57.07,43.17 L57.67,42.50 L58.27,41.82 L58.87,41.11 L59.48,40.39 L60.08,39.65 L60.68,38.88 L61.28,38.10 L61.89,37.29 L62.49,36.46 L63.09,35.60 L63.69,34.72 L64.29,33.81 L64.90,32.87 L65.50,31.91 L66.10,30.91 L66.70,29.88 L67.30,28.81 L67.91,27.71 L68.51,26.58 L69.11,25.40 L69.71,24.18 L70.32,22.92 L70.92,21.61 L71.52,20.25 L72.12,18.84 L72.72,17.38 L73.33,15.85 L73.93,14.27 L74.53,12.62 L75.13,10.90 L75.73,9.11\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n    <path d=\"M123.78,212.88 L124.83,207.00 L125.88,201.68 L126.92,196.84 L127.97,192.41 L129.01,188.35 L130.06,184.61 L131.11,181.16 L132.15,177.97 L133.20,174.99 L134.24,172.23 L135.29,169.64 L136.34,167.22 L137.38,164.96 L138.43,162.83 L139.48,160.82 L140.52,158.93 L141.57,157.14 L142.61,155.45 L143.66,153.84 L144.71,152.32 L145.75,150.88 L146.80,149.50 L147.84,148.19 L148.89,146.94 L149.94,145.75 L150.98,144.61 L152.03,143.52 L153.08,142.47 L154.12,141.47 L155.17,140.51 L156.21,139.59 L157.26,138.70 L158.31,137.85 L159.35,137.03 L160.40,136.24 L161.44,135.48 L162.49,134.74 L163.54,134.04 L164.58,133.35 L165.63,132.69 L166.68,132.05 L167.72,131.43 L168.77,130.84 L169.81,130.26 L170.86,129.69 L171.91,129.15 L172.95,128.62 L174.00,128.11 L175.04,127.61 L176.09,127.13 L177.14,126.66 L178.18,126.21 L179.23,125.76 L180.27,125.33 L181.32,124.91 L182.37,124.51 L183.41,124.11 L184.46,123.72 L185.51,123.34 L186.55,122.98 L187.60,122.62 L188.64,122.27 L189.69,121.93 L190.74,121.59 L191.78,121.27 L192.83,120.95 L193.87,120.64 L194.92,120.34 L195.97,120.04 L197.01,119.75 L198.06,119.47 L199.11,119.19 L200.15,118.92 L201.20,118.66 L202.24,118.40 L203.29,118.14 L204.34,117.89 L205.38,117.65 L206.43,117.41 L207.47,117.18 L208.52,116.95 L209.57,116.73 L210.61,116.51 L211.66,116.29 L212.71,116.08 L213.75,115.87 L214.80,115.67 L215.84,115.47 L216.89,115.27 L217.94,115.08 L218.98,114.89 L220.03,114.70 L221.07,114.52 L222.12,114.34 L223.17,114.16 L224.21,113.99 L225.26,113.82 L226.30,113.65 L227.35,113.49 L228.40,113.33\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>\n  </g>\n  <line x1=\"15.5\" y1=\"146.4\" x2=\"233.0\" y2=\"146.4\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q10)\"/>\n  <line x1=\"134.1\" y1=\"211.7\" x2=\"134.1\" y2=\"14.6\" stroke=\"#1e293b\" stroke-width=\"1.3\" marker-end=\"url(#arr-q10)\"/>\n  <circle cx=\"134.1\" cy=\"146.4\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"103.7\" cy=\"146.4\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"134.1\" cy=\"94.2\" r=\"2.3\" fill=\"#1e293b\"/><circle cx=\"134.1\" cy=\"172.5\" r=\"2.3\" fill=\"#1e293b\"/>\n  <text x=\"229.0\" y=\"160.4\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">x</text>\n  <text x=\"121.1\" y=\"23.6\" font-size=\"12.5\" font-style=\"italic\" fill=\"#1e293b\">y</text>\n  <text x=\"124.1\" y=\"141.4\" font-size=\"11.5\" font-style=\"italic\" fill=\"#1e293b\">O</text>\n  <text x=\"97.7\" y=\"160.4\" text-anchor=\"end\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n  <text x=\"141.1\" y=\"89.2\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">2</text>\n  <text x=\"141.1\" y=\"184.5\" text-anchor=\"start\" font-size=\"11.5\" fill=\"#1e293b\">−1</text>\n</svg>", "mediaPos": "side", "options": ["$y = \\dfrac{2x + 1}{x + 1}$", "$y = \\dfrac{2x - 1}{x - 1}$", "$y = \\dfrac{2x - 1}{x + 1}$", "$y = \\dfrac{-2x - 1}{x + 1}$"]}, {"id": "p1_11", "num": 11, "prompt": "Cho hình hộp $ABCD.A'B'C'D'$ (xem hình minh họa bên). Vectơ đối của vectơ $\\overrightarrow{AB'}$ là", "media": "<svg viewBox=\"0 0 250 185\" class=\"exam-svg\" style=\"max-width:245px\" role=\"img\" aria-label=\"Hình hộp ABCD.A'B'C'D'\">\n  <line x1=\"77.3\" y1=\"116.4\" x2=\"27.4\" y2=\"155.5\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"77.3\" y1=\"116.4\" x2=\"198.8\" y2=\"116.4\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"77.3\" y1=\"116.4\" x2=\"101.1\" y2=\"29.5\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"27.4\" y1=\"155.5\" x2=\"148.9\" y2=\"155.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"148.9\" y1=\"155.5\" x2=\"198.8\" y2=\"116.4\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"198.8\" y1=\"116.4\" x2=\"222.6\" y2=\"29.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"222.6\" y1=\"29.5\" x2=\"101.1\" y2=\"29.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"101.1\" y1=\"29.5\" x2=\"51.2\" y2=\"68.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"51.2\" y1=\"68.6\" x2=\"27.4\" y2=\"155.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"51.2\" y1=\"68.6\" x2=\"172.7\" y2=\"68.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"172.7\" y1=\"68.6\" x2=\"222.6\" y2=\"29.5\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"148.9\" y1=\"155.5\" x2=\"172.7\" y2=\"68.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <circle cx=\"77.3\" cy=\"116.4\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"67.3\" y=\"109.4\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"27.4\" cy=\"155.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"17.4\" y=\"168.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"148.9\" cy=\"155.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"156.9\" y=\"168.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"198.8\" cy=\"116.4\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"209.8\" y=\"120.4\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D</text><circle cx=\"101.1\" cy=\"29.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"97.1\" y=\"20.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A'</text><circle cx=\"51.2\" cy=\"68.6\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"38.2\" y=\"71.6\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B'</text><circle cx=\"172.7\" cy=\"68.6\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"162.7\" y=\"61.6\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C'</text><circle cx=\"222.6\" cy=\"29.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"233.6\" y=\"23.5\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D'</text>\n</svg>", "mediaPos": "side", "options": ["$\\overrightarrow{A'B}$", "$\\overrightarrow{DC'}$", "$\\overrightarrow{CD'}$", "$\\overrightarrow{C'D}$"]}, {"id": "p1_12", "num": 12, "prompt": "Cho hình lập phương $ABCD.A'B'C'D'$ có cạnh bằng $a$ (xem hình minh họa bên). Tích vô hướng $\\overrightarrow{AB}\\cdot\\overrightarrow{C'A'}$ bằng", "media": "<svg viewBox=\"0 0 220 195\" class=\"exam-svg\" style=\"max-width:215px\" role=\"img\" aria-label=\"Hình lập phương ABCD.A'B'C'D'\">\n  <line x1=\"77.5\" y1=\"131.2\" x2=\"31.7\" y2=\"165.3\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"77.5\" y1=\"131.2\" x2=\"188.3\" y2=\"131.2\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"77.5\" y1=\"131.2\" x2=\"77.5\" y2=\"30.6\" stroke-dasharray=\"4,3\" stroke=\"#64748b\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"31.7\" y1=\"165.3\" x2=\"142.5\" y2=\"165.3\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"165.3\" x2=\"188.3\" y2=\"131.2\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"188.3\" y1=\"131.2\" x2=\"188.3\" y2=\"30.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"188.3\" y1=\"30.6\" x2=\"77.5\" y2=\"30.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"77.5\" y1=\"30.6\" x2=\"31.7\" y2=\"64.7\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"31.7\" y1=\"64.7\" x2=\"31.7\" y2=\"165.3\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <line x1=\"31.7\" y1=\"64.7\" x2=\"142.5\" y2=\"64.7\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"64.7\" x2=\"188.3\" y2=\"30.6\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"142.5\" y1=\"165.3\" x2=\"142.5\" y2=\"64.7\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <circle cx=\"77.5\" cy=\"131.2\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"87.5\" y=\"123.2\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"31.7\" cy=\"165.3\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"20.7\" y=\"177.3\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"142.5\" cy=\"165.3\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"150.5\" y=\"178.3\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"188.3\" cy=\"131.2\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"199.3\" y=\"135.2\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D</text><circle cx=\"77.5\" cy=\"30.6\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"73.5\" y=\"21.6\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A'</text><circle cx=\"31.7\" cy=\"64.7\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"18.7\" y=\"67.7\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B'</text><circle cx=\"142.5\" cy=\"64.7\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"132.5\" y=\"57.7\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C'</text><circle cx=\"188.3\" cy=\"30.6\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"199.3\" y=\"24.6\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D'</text>\n</svg>", "mediaPos": "side", "options": ["$-a^2$", "$a^2$", "$-a^2\\sqrt{2}$", "$a^2\\sqrt{2}$"]}], "part2": [{"id": "p2_1", "num": 1, "prompt": "Cho hàm số $f(x) = x^3 - 6x^2 + 9x + 1$.", "media": "", "mediaPos": "none", "items": ["Đạo hàm của hàm số đã cho là $f'(x) = 3x^2 - 12x + 9$.", "Hàm số đã cho đồng biến trên khoảng $(1; 3)$.", "Giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[-1; 2]$ bằng $1$.", "Có đúng $3$ giá trị nguyên của tham số $m$ để đường thẳng $y = m$ cắt đồ thị hàm số $y = f(x)$ tại ba điểm phân biệt."]}, {"id": "p2_2", "num": 2, "prompt": "Một doanh nghiệp vận tải được giao vận chuyển $150$ tấn hàng từ kho đến một khu công nghiệp bằng một loại xe tải có tải trọng tối đa $12$ tấn mỗi chuyến. Theo tính toán, khi mỗi chuyến xe chở $x$ tấn hàng ($0 < x \\le 12$), chi phí vận chuyển mỗi chuyến (triệu đồng) gồm ba khoản: khoản thứ nhất bằng $0{,}2x^2$; khoản thứ hai bằng $0{,}6x$; khoản thứ ba là chi phí cố định $15$ triệu đồng. Doanh nghiệp dự kiến chia đều $150$ tấn hàng cho các chuyến xe. Gọi $f(x)$ là chi phí bình quân để vận chuyển một tấn hàng (triệu đồng/tấn).", "media": "", "mediaPos": "none", "items": ["Hàm số biểu diễn chi phí bình quân cho một tấn hàng là $f(x) = \\dfrac{0{,}2x^2 + 0{,}6x + 15}{x}$ (triệu đồng/tấn).", "Khi mỗi chuyến xe chở $5$ tấn hàng thì chi phí bình quân là $4{,}5$ triệu đồng/tấn.", "Nếu chỉ xét bài toán tìm giá trị nhỏ nhất của hàm số $f(x)$ trên đoạn $[5; 12]$ (chưa xét điều kiện số chuyến xe phải là số nguyên dương) thì chi phí bình quân nhỏ nhất khi $x = 5\\sqrt{3}$ tấn.", "Nếu số chuyến xe phải là số nguyên dương và $150$ tấn hàng được chia đều cho các chuyến thì doanh nghiệp cần thực hiện $18$ chuyến để tổng chi phí vận chuyển là nhỏ nhất."]}, {"id": "p2_3", "num": 3, "prompt": "Một đoàn tàu thử nghiệm chuyển động trên một đường ray thẳng. Vị trí của tàu so với mốc cố định trên đường ray tại thời điểm $t$ giây ($t \\ge 0$) được xác định bởi hàm số $$s(t) = -\\dfrac{1}{3}t^3 + 3t^2 + 27t + 12 \\quad (\\text{mét})$$ cho đến khi tàu dừng hẳn.", "media": "", "mediaPos": "none", "items": ["Tại thời điểm $t = 3$ giây, vị trí của tàu cách mốc cố định $99\\text{ m}$.", "Vận tốc tức thời của tàu tại thời điểm $t$ giây là $v(t) = -t^2 + 6t + 27$ ($\\text{m/s}$).", "Trong $5$ giây đầu tiên kể từ thời điểm $t = 0$, vận tốc của tàu luôn tăng.", "Vận tốc lớn nhất mà tàu đạt được bằng $129{,}6\\text{ km/h}$ và quãng đường tàu đi được kể từ thời điểm $t = 0$ đến lúc dừng hẳn bằng $243\\text{ m}$."]}, {"id": "p2_4", "num": 4, "prompt": "Một chiếc container có trọng lượng $P = 48\\text{ kN}$ được cần cẩu nâng treo cân bằng trên không nhờ bốn sợi dây cáp không giãn, khối lượng không đáng kể $SA$, $SB$, $SC$, $SD$ có độ dài bằng nhau và bằng $5\\text{ m}$. Bốn điểm móc dây $A$, $B$, $C$, $D$ ở bốn góc mặt trên của container tạo thành một hình chữ nhật nằm ngang có tâm $O$, sao cho $SO \\perp (ABCD)$ và $SO = 4\\text{ m}$. Gọi $\\overrightarrow{F}_1$, $\\overrightarrow{F}_2$, $\\overrightarrow{F}_3$, $\\overrightarrow{F}_4$ lần lượt là các vectơ lực căng dây do bốn sợi dây cáp tác dụng lên container tại các móc $A$, $B$, $C$, $D$ (có cùng độ lớn $F > 0$ và lần lượt cùng hướng với các vectơ $\\overrightarrow{AS}$, $\\overrightarrow{BS}$, $\\overrightarrow{CS}$, $\\overrightarrow{DS}$), và gọi $\\overrightarrow{P}$ là vectơ trọng lực của container (xem hình minh họa bên).", "media": "<svg viewBox=\"0 0 295 250\" class=\"exam-svg\" style=\"max-width:290px\" role=\"img\" aria-label=\"Container treo cân bằng bằng bốn dây cáp SA, SB, SC, SD\">\n  <defs>\n    <marker id=\"arr-cb\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1d4ed8\"/>\n    </marker>\n    <marker id=\"arr-cr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#dc2626\"/>\n    </marker>\n  </defs>\n  <polygon points=\"86.8,121.5 32.2,156.8 206.1,156.8 260.7,121.5\" fill=\"#ecfeff\"/>\n  <polygon points=\"32.2,156.8 206.1,156.8 206.1,195.8 32.2,195.8\" fill=\"#cffafe\"/>\n  <polygon points=\"206.1,156.8 260.7,121.5 260.7,160.4 206.1,195.8\" fill=\"#a5f3fc\"/>\n  <line x1=\"86.8\" y1=\"121.5\" x2=\"86.8\" y2=\"160.4\" stroke=\"#94a3b8\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/><line x1=\"86.8\" y1=\"160.4\" x2=\"32.2\" y2=\"195.8\" stroke=\"#94a3b8\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/><line x1=\"86.8\" y1=\"160.4\" x2=\"260.7\" y2=\"160.4\" stroke=\"#94a3b8\" stroke-width=\"1.1\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/>\n  <line x1=\"86.8\" y1=\"121.5\" x2=\"206.1\" y2=\"156.8\" stroke=\"#64748b\" stroke-width=\"1.15\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/><line x1=\"32.2\" y1=\"156.8\" x2=\"260.7\" y2=\"121.5\" stroke=\"#64748b\" stroke-width=\"1.15\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"24.2\" x2=\"146.5\" y2=\"139.2\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/>\n  <polyline points=\"146.5,131.7 153.9,130.5 153.9,138.0\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.15\"/>\n  <line x1=\"86.8\" y1=\"121.5\" x2=\"32.2\" y2=\"156.8\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"32.2\" y1=\"156.8\" x2=\"206.1\" y2=\"156.8\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"206.1\" y1=\"156.8\" x2=\"260.7\" y2=\"121.5\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"260.7\" y1=\"121.5\" x2=\"86.8\" y2=\"121.5\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <line x1=\"32.2\" y1=\"156.8\" x2=\"32.2\" y2=\"195.8\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"32.2\" y1=\"195.8\" x2=\"206.1\" y2=\"195.8\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"206.1\" y1=\"195.8\" x2=\"260.7\" y2=\"160.4\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"260.7\" y1=\"160.4\" x2=\"260.7\" y2=\"121.5\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><line x1=\"206.1\" y1=\"156.8\" x2=\"206.1\" y2=\"195.8\" stroke=\"#0f172a\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>\n  <line x1=\"146.5\" y1=\"24.2\" x2=\"86.8\" y2=\"121.5\" stroke=\"#334155\" stroke-width=\"1.25\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"24.2\" x2=\"32.2\" y2=\"156.8\" stroke=\"#334155\" stroke-width=\"1.25\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"24.2\" x2=\"206.1\" y2=\"156.8\" stroke=\"#334155\" stroke-width=\"1.25\" stroke-linecap=\"round\"/><line x1=\"146.5\" y1=\"24.2\" x2=\"260.7\" y2=\"121.5\" stroke=\"#334155\" stroke-width=\"1.25\" stroke-linecap=\"round\"/>\n  <line x1=\"86.8\" y1=\"121.5\" x2=\"119.0\" y2=\"68.9\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-cb)\"/>\n  <line x1=\"32.2\" y1=\"156.8\" x2=\"91.7\" y2=\"87.8\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-cb)\"/>\n  <line x1=\"206.1\" y1=\"156.8\" x2=\"175.1\" y2=\"87.8\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-cb)\"/>\n  <line x1=\"260.7\" y1=\"121.5\" x2=\"201.3\" y2=\"70.9\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-cb)\"/>\n  <line x1=\"146.5\" y1=\"139.2\" x2=\"146.5\" y2=\"195.8\" stroke=\"#dc2626\" stroke-width=\"1.8\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"146.5\" y1=\"195.8\" x2=\"146.5\" y2=\"229.4\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr-cr)\"/>\n  <text x=\"122.8\" y=\"102.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">1</tspan></text>\n  <text x=\"79.7\" y=\"82.8\" text-anchor=\"end\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">2</tspan></text>\n  <text x=\"206.9\" y=\"102.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">3</tspan></text>\n  <text x=\"213.3\" y=\"65.9\" text-anchor=\"start\" font-size=\"11.5\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">4</tspan></text>\n  <text x=\"155.5\" y=\"219.3\" text-anchor=\"start\" font-size=\"12\" font-style=\"italic\" font-weight=\"600\" fill=\"#dc2626\">P</text>\n  <circle cx=\"86.8\" cy=\"121.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"75.8\" y=\"119.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"32.2\" cy=\"156.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"20.2\" y=\"158.8\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"206.1\" cy=\"156.8\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"215.1\" y=\"169.8\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"260.7\" cy=\"121.5\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"272.7\" y=\"119.5\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">D</text><circle cx=\"146.5\" cy=\"24.2\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"146.5\" y=\"15.2\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">S</text><circle cx=\"146.5\" cy=\"139.2\" r=\"2.2\" fill=\"#0f172a\"/><text x=\"137.5\" y=\"151.2\" text-anchor=\"middle\" font-size=\"11.5\" font-style=\"italic\" fill=\"#0f172a\">O</text>\n</svg>", "mediaPos": "side", "items": ["$\\overrightarrow{AS} + \\overrightarrow{BS} + \\overrightarrow{CS} + \\overrightarrow{DS} = 4\\overrightarrow{OS}$.", "Biểu diễn vectơ lực căng dây $\\overrightarrow{F}_1$ theo $\\overrightarrow{AS}$ là $\\overrightarrow{F}_1 = \\dfrac{5}{F}\\overrightarrow{AS}$.", "Đặt $\\overrightarrow{u} = \\dfrac{\\overrightarrow{OS}}{OS}$ là vectơ đơn vị hướng thẳng đứng lên trên; khi đó $\\overrightarrow{F}_1\\cdot\\overrightarrow{u} = 0{,}8F$.", "Khi container ở trạng thái cân bằng ($\\overrightarrow{F}_1 + \\overrightarrow{F}_2 + \\overrightarrow{F}_3 + \\overrightarrow{F}_4 + \\overrightarrow{P} = \\overrightarrow{0}$), độ lớn lực căng trên mỗi sợi dây cáp bằng $12\\text{ kN}$."]}], "part3": [{"id": "p3_1", "num": 1, "prompt": "Để thực hiện mục tiêu trung hòa khí thải trong năm tới, một doanh nghiệp dự định mua hai loại tín chỉ carbon: tín chỉ từ dự án Trồng rừng (giá $20$ triệu đồng mỗi tín chỉ, giúp giảm $4$ tấn $\\mathrm{CO}_2$) và tín chỉ từ dự án Năng lượng sạch (giá $30$ triệu đồng mỗi tín chỉ, giúp giảm $5$ tấn $\\mathrm{CO}_2$). Theo kế hoạch, doanh nghiệp chi tối đa $600$ triệu đồng để mua tín chỉ và tổng số tín chỉ mua vào không vượt quá $25$ tín chỉ. Hỏi tổng lượng khí $\\mathrm{CO}_2$ mà doanh nghiệp có thể giảm được tối đa bằng bao nhiêu tấn?", "media": "", "mediaPos": "none", "unit": "tấn"}, {"id": "p3_2", "num": 2, "prompt": "Tại một vị trí $O$ trong không gian, có ba lực $\\overrightarrow{F}_1$, $\\overrightarrow{F}_2$, $\\overrightarrow{F}_3$ cùng tác dụng vào một vật thể với độ lớn lần lượt là $\\left|\\overrightarrow{F}_1\\right| = 15\\text{ N}$, $\\left|\\overrightarrow{F}_2\\right| = 24\\text{ N}$ và $\\left|\\overrightarrow{F}_3\\right| = 20\\text{ N}$. Biết góc giữa hai vectơ lực $\\overrightarrow{F}_1$ và $\\overrightarrow{F}_2$ bằng $120^\\circ$, đồng thời lực $\\overrightarrow{F}_3$ vuông góc với cả hai lực $\\overrightarrow{F}_1$ và $\\overrightarrow{F}_2$ (xem hình minh họa bên). Độ lớn của hợp lực $\\overrightarrow{F} = \\overrightarrow{F}_1 + \\overrightarrow{F}_2 + \\overrightarrow{F}_3$ tác dụng lên vật thể bằng bao nhiêu niu-tơn?", "media": "<svg viewBox=\"0 0 280 195\" class=\"exam-svg\" style=\"max-width:275px\" role=\"img\" aria-label=\"Ba vectơ lực đồng quy tại O với góc 120 độ và lực F3 vuông góc\">\n  <defs>\n    <marker id=\"arr-f2\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6.5\" markerHeight=\"6.5\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1d4ed8\"/>\n    </marker>\n  </defs>\n  <polygon points=\"18.1,176.6 229.4,176.6 261.9,86.1 50.6,86.1\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"1.2\"/>\n  <polyline points=\"113.6,106.6 104.7,113.6 104.7,126.7\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.05\"/>\n  <polyline points=\"113.6,106.6 125.0,107.4 125.0,120.5\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.05\"/>\n  <path d=\"M87.59,139.74 L89.31,140.62 L91.10,141.43 L92.96,142.18 L94.87,142.86 L96.84,143.48 L98.86,144.02 L100.93,144.50 L103.02,144.90 L105.15,145.23 L107.31,145.49 L109.48,145.67 L111.67,145.77 L113.86,145.80 L116.05,145.75 L118.23,145.63 L120.40,145.43 L122.55,145.16 L124.67,144.81 L126.76,144.39 L128.81,143.90 L130.82,143.33 L132.78,142.70 L134.68,142.00 L136.52,141.24 L138.30,140.41 L140.00,139.53 L141.62,138.58 L143.17,137.58 L144.63,136.53 L146.00,135.43 L147.27,134.28 L148.45,133.10 L149.52,131.87 L150.49,130.60 L151.35,129.31 L152.11,127.98 L152.75,126.64 L153.27,125.27 L153.69,123.89 L153.98,122.49\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.05\"/>\n  <text x=\"134.7\" y=\"162.9\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#0f172a\">120°</text>\n  <line x1=\"113.6\" y1=\"119.7\" x2=\"66.9\" y2=\"156.1\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-f2)\"/>\n  <line x1=\"113.6\" y1=\"119.7\" x2=\"213.1\" y2=\"126.7\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-f2)\"/>\n  <line x1=\"113.6\" y1=\"119.7\" x2=\"113.6\" y2=\"24.0\" stroke=\"#1d4ed8\" stroke-width=\"2\" marker-end=\"url(#arr-f2)\"/>\n  <text x=\"58.9\" y=\"160.1\" text-anchor=\"end\" font-size=\"12\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">1</tspan></text>\n  <text x=\"221.1\" y=\"130.7\" text-anchor=\"start\" font-size=\"12\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">2</tspan></text>\n  <text x=\"122.6\" y=\"41.4\" text-anchor=\"start\" font-size=\"12\" font-style=\"italic\" font-weight=\"600\" fill=\"#1d4ed8\">F<tspan dy=\"3\" font-size=\"8.5\" font-style=\"normal\">3</tspan></text>\n  <circle cx=\"113.6\" cy=\"119.7\" r=\"2.4\" fill=\"#0f172a\"/>\n  <text x=\"117.6\" y=\"133.7\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">O</text>\n</svg>", "mediaPos": "side", "unit": "N"}, {"id": "p3_3", "num": 3, "prompt": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh bằng $6$, cạnh bên $SA$ vuông góc với mặt phẳng $(ABCD)$ và số đo của góc nhị diện $[S, BC, A]$ bằng $60^\\circ$ (xem hình minh họa bên). Khoảng cách giữa hai đường thẳng $SC$ và $BD$ bằng bao nhiêu (không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm)?", "media": "<svg viewBox=\"0 0 230 210\" class=\"exam-svg\" style=\"max-width:225px\" role=\"img\" aria-label=\"Hình chóp S.ABCD có SA vuông góc với đáy hình vuông ABCD\">\n  <line x1=\"76.3\" y1=\"139.4\" x2=\"29.9\" y2=\"181.8\" stroke=\"#64748b\" stroke-width=\"1.35\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/><line x1=\"76.3\" y1=\"139.4\" x2=\"200.1\" y2=\"139.4\" stroke=\"#64748b\" stroke-width=\"1.35\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/><line x1=\"76.3\" y1=\"28.2\" x2=\"76.3\" y2=\"139.4\" stroke=\"#64748b\" stroke-width=\"1.35\" stroke-dasharray=\"4,3\" stroke-linecap=\"round\"/>\n  \n  <polyline points=\"76.3,131.9 83.8,131.9 83.8,139.4\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.15\"/>\n  <line x1=\"76.3\" y1=\"28.2\" x2=\"29.9\" y2=\"181.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"29.9\" y1=\"181.8\" x2=\"153.7\" y2=\"181.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"153.7\" y1=\"181.8\" x2=\"200.1\" y2=\"139.4\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"200.1\" y1=\"139.4\" x2=\"76.3\" y2=\"28.2\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/><line x1=\"76.3\" y1=\"28.2\" x2=\"153.7\" y2=\"181.8\" stroke=\"#0f172a\" stroke-width=\"1.45\" stroke-linecap=\"round\"/>\n  <circle cx=\"76.3\" cy=\"139.4\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"64.3\" y=\"135.4\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">A</text><circle cx=\"29.9\" cy=\"181.8\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"19.9\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">B</text><circle cx=\"153.7\" cy=\"181.8\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"162.7\" y=\"193.8\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">C</text><circle cx=\"200.1\" cy=\"139.4\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"211.1\" y=\"143.4\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">D</text><circle cx=\"76.3\" cy=\"28.2\" r=\"2.3\" fill=\"#0f172a\"/><text x=\"76.3\" y=\"19.2\" text-anchor=\"middle\" font-size=\"12\" font-style=\"italic\" fill=\"#0f172a\">S</text>\n  \n</svg>", "mediaPos": "side", "unit": ""}, {"id": "p3_4", "num": 4, "prompt": "Một doanh nghiệp chế biến nông sản có công suất tối đa $150$ tấn nguyên liệu mỗi tháng. Nếu doanh nghiệp chế biến và tiêu thụ hết $x$ tấn nguyên liệu trong một tháng ($x \\in \\mathbb{N}^*$, $1 \\le x \\le 150$) thì chi phí sản xuất là $C(x) = 0{,}0025x^3 + 24x + 150$ (triệu đồng) và doanh thu là $R(x) = 80x$ (triệu đồng). Ngoài ra, mỗi tháng doanh nghiệp phải nộp một khoản thuế bằng $10\\%$ doanh thu và chi thêm $250$ triệu đồng cho công tác quản lý, vận hành (chưa tính trong $C(x)$). Hỏi lợi nhuận lớn nhất mà doanh nghiệp có thể đạt được trong một tháng là bao nhiêu triệu đồng?", "media": "", "mediaPos": "none", "unit": "triệu đồng"}, {"id": "p3_5", "num": 5, "prompt": "Có hai hộp đựng các viên bi giống nhau về kích thước và khối lượng. Hộp thứ nhất đựng $5$ viên bi trắng và $3$ viên bi đỏ; hộp thứ hai đựng $4$ viên bi trắng và $6$ viên bi đỏ. Lấy ngẫu nhiên đồng thời $2$ viên bi từ hộp thứ nhất bỏ sang hộp thứ hai, sau đó lấy ngẫu nhiên $1$ viên bi từ hộp thứ hai. Tính xác suất để viên bi lấy ra ở hộp thứ hai là viên bi đỏ (không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm).", "media": "", "mediaPos": "none", "unit": ""}, {"id": "p3_6", "num": 6, "prompt": "Trong chương trình giao lưu Toán học của Cụm $08$ trường THPT tỉnh Phú Thọ, bốn trường THPT Tử Đà, Yển Khê, Lương Sơn và Lạc Thủy mỗi trường cử $4$ học sinh tham gia. Kết quả kiểm tra đầu vào giả định được thống kê trong bảng sau:<div class=\"table-wrap\"><table class=\"data-table\">\n  <thead>\n    <tr>\n      <th>Trường THPT</th>\n      <th>Tổng số học sinh</th>\n      <th>Số học sinh đạt loại giỏi</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Tử Đà</td><td>$4$</td><td>$1$</td></tr>\n    <tr><td>Yển Khê</td><td>$4$</td><td>$3$</td></tr>\n    <tr><td>Lương Sơn</td><td>$4$</td><td>$2$</td></tr>\n    <tr><td>Lạc Thủy</td><td>$4$</td><td>$2$</td></tr>\n  </tbody>\n</table></div>Ban tổ chức chọn ngẫu nhiên đồng thời $4$ học sinh trong số $16$ học sinh trên để thành lập một đội dự thi đồng đội. Tính xác suất để đội được chọn có đại diện của cả bốn trường và có đúng $2$ học sinh đạt loại giỏi (không làm tròn các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần trăm).", "media": "", "mediaPos": "none", "unit": ""}]};
+    const _P = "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";
+let _K_CACHE = null;
+function getAnswerKey() {
+  if (_K_CACHE) return _K_CACHE;
+  const k = new TextEncoder().encode("DE0108-PT-2026-HS-V6");
+  const bin = atob(_P);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) ^ k[i % k.length];
+  _K_CACHE = JSON.parse(new TextDecoder("utf-8").decode(out));
+  return _K_CACHE;
+}
+    
+const currentMode = "hs";
+
+
+    const TOTAL_DURATION_SEC = EXAM.meta.durationMinutes * 60;
+    let userAns = { p1: {}, p2: {}, p3: {} };
+    let flagged = {};
+    let submitted = false;
+    let remainingSec = TOTAL_DURATION_SEC;
+    let endTimeMs = null;       // Mốc thời gian thực (ms) chống sai lệch khi khóa màn hình / đổi tab
+    let timerId = null;
+    let timerRunning = false;
+    let warned10 = false;
+    let warned5 = false;
+    let leaveCount = 0;         // Tổng số lần rời màn hình / chuyển tab
+    let leaveTotalSec = 0;      // Tổng số giây ở ngoài màn hình làm bài
+    let hiddenAtMs = null;      // Mốc thời điểm bắt đầu rời màn hình
+    let wrongOnlyMode = false;
+    let lastSubmissionRecord = null;
+    let lastShotDataUrl = "";
+    let syncState = "idle";     // idle | sending | ok | error | unconfigured
+    let toastTimeout = null;
+
+    function showToast(msg, type = "") {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.className = "toast show" + (type ? " " + type : "");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.remove("show");
+      }, 3800);
+    }
+
+    function setFontScale(scale, btn) {
+      document.documentElement.style.setProperty("--font-scale", scale);
+      document.querySelectorAll(".font-controls button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function normalizeNum(s) {
+      if (typeof s !== "string") return "";
+      let t = s.trim()
+        .replace(/[\u2212\u2013\u2014]/g, "-")
+        .replace(/\s+/g, "")
+        .replace(/;/g, "")
+        .replace(/\./g, ",");
+      if (/^-?\d+,\d+$/.test(t)) {
+        t = t.replace(/0+$/, "").replace(/,$/, "");
+      }
+      return t;
+    }
+
+    function scorePart2ItemCount(cnt) {
+      if (cnt === 1) return 0.1;
+      if (cnt === 2) return 0.25;
+      if (cnt === 3) return 0.5;
+      if (cnt === 4) return 1.0;
+      return 0;
+    }
+
+    function formatScore(val) {
+      return val.toFixed(2).replace(".", ",");
+    }
+
+    function formatDurationShort(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      if (s < 60) return `${s} giây`;
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return r > 0 ? `${m} phút ${r} giây` : `${m} phút`;
+    }
+
+    function formatDurationCompact(sec) {
+      const s = Math.max(0, Math.round(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}p ${String(r).padStart(2, "0")}s`;
+    }
+
+    function formatLeaveSummary(cnt, sec) {
+      if (!cnt) return "0 lần";
+      return sec > 0 ? `${cnt} lần (${formatDurationShort(sec)})` : `${cnt} lần`;
+    }
+
+    function formatLeaveCompact(cnt, sec) {
+      if (!cnt) return "0 lần";
+      return sec > 0 ? `${cnt} lần (${formatDurationCompact(sec)})` : `${cnt} lần`;
+    }
+
+    function formatDateTimeVN(d) {
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function computeVerifyCode(seedStr) {
+      let h = 2166136261;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      const hex = (h >>> 0).toString(36).toUpperCase().padStart(5, "0").slice(0, 5);
+      return `${EXAM.meta.code}-${hex}`;
+    }
+
+    function getAttemptCount() {
+      try {
+        return parseInt(localStorage.getItem(EXAM_CONFIG.attemptKey) || "0", 10) || 0;
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function incrementAttemptCount() {
+      const next = getAttemptCount() + 1;
+      try { localStorage.setItem(EXAM_CONFIG.attemptKey, String(next)); } catch (e) {}
+      return next;
+    }
+
+    function onStudentFieldInput(inputEl) {
+      inputEl.classList.remove("input-error");
+      const errBox = document.getElementById("stuInfoError");
+      if (errBox && !errBox.classList.contains("hidden")) {
+        const allOk = ["stuName", "stuClass", "stuSchool"].every(id => (document.getElementById(id).value || "").trim().length > 0);
+        if (allOk) errBox.classList.add("hidden");
+      }
+      saveState();
+    }
+
+    function updateLeaveBadgeUI() {
+      const show = EXAM_CONFIG.trackTabLeave && !submitted && currentMode !== "gv" && leaveCount > 0;
+      const txt = `⚠ Rời màn hình: ${formatLeaveSummary(leaveCount, leaveTotalSec)}`;
+      const b1 = document.getElementById("desktopLeaveBadge");
+      const b2 = document.getElementById("drawerLeaveBadge");
+      if (b1) { b1.textContent = txt; b1.classList.toggle("hidden", !show); }
+      if (b2) { b2.textContent = txt; b2.classList.toggle("hidden", !show); }
+    }
+
+    function saveState() {
+      if (submitted) return;
+      try {
+        const payload = {
+          userAns,
+          flagged,
+          remainingSec,
+          endTimeMs,
+          timerRunning,
+          leaveCount,
+          leaveTotalSec,
+          stuName: document.getElementById("stuName").value || "",
+          stuClass: document.getElementById("stuClass").value || "",
+          stuSchool: document.getElementById("stuSchool").value || ""
+        };
+        localStorage.setItem(EXAM_CONFIG.storageKey, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      let expiredOnLoad = false;
+      try {
+        const raw = localStorage.getItem(EXAM_CONFIG.storageKey);
+        if (!raw) return false;
+        const data = JSON.parse(raw);
+        if (data && data.userAns) {
+          userAns = { p1: data.userAns.p1 || {}, p2: data.userAns.p2 || {}, p3: data.userAns.p3 || {} };
+        }
+        if (data && data.flagged && typeof data.flagged === "object") {
+          flagged = data.flagged;
+        }
+        if (typeof data.leaveCount === "number" && data.leaveCount >= 0) {
+          leaveCount = data.leaveCount;
+        }
+        if (typeof data.leaveTotalSec === "number" && data.leaveTotalSec >= 0) {
+          leaveTotalSec = data.leaveTotalSec;
+        }
+        if (data.stuName) document.getElementById("stuName").value = data.stuName;
+        if (data.stuClass) document.getElementById("stuClass").value = data.stuClass;
+        if (data.stuSchool) document.getElementById("stuSchool").value = data.stuSchool;
+
+        if (typeof data.endTimeMs === "number" && data.endTimeMs > 0) {
+          const rem = Math.ceil((data.endTimeMs - Date.now()) / 1000);
+          if (rem <= 0) {
+            remainingSec = 0;
+            endTimeMs = data.endTimeMs;
+            expiredOnLoad = true;
+          } else {
+            remainingSec = Math.min(TOTAL_DURATION_SEC, rem);
+            endTimeMs = data.endTimeMs;
+          }
+        } else if (typeof data.remainingSec === "number" && data.remainingSec > 0 && data.remainingSec <= TOTAL_DURATION_SEC) {
+          remainingSec = data.remainingSec;
+        }
+      } catch (e) {}
+      return expiredOnLoad;
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      const txt = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      const isUrgent = remainingSec <= 300;
+      const el = document.getElementById("timerDisplay");
+      if (el) {
+        el.textContent = txt;
+        el.classList.toggle("urgent", isUrgent);
+      }
+      const dockEl = document.getElementById("dockTimer");
+      if (dockEl) {
+        dockEl.textContent = txt;
+        dockEl.classList.toggle("urgent", isUrgent);
+      }
+    }
+
+    function updateTimerControlsUI() {
+      const showPause = EXAM_CONFIG.allowPause && !submitted && currentMode !== "gv";
+      const deskBtns = document.getElementById("desktopTimerBtns");
+      const drawerBtn = document.getElementById("drawerTimerBtn");
+      const drawerActions = document.getElementById("drawerActions");
+      if (deskBtns) deskBtns.classList.toggle("hidden", !showPause);
+      if (drawerBtn) drawerBtn.classList.toggle("hidden", !showPause);
+      if (drawerActions) drawerActions.classList.toggle("single-col", !showPause);
+
+      const pill = document.getElementById("timerStatusPill");
+      const liveNote = document.getElementById("liveTimerNote");
+      if (submitted) {
+        if (pill) { pill.className = "timer-status-pill done"; pill.innerHTML = "✓ Đã kết thúc"; }
+        if (liveNote) liveNote.textContent = "Bài làm đã được khóa sau khi nộp";
+      } else if (timerId) {
+        if (pill) { pill.className = "timer-status-pill"; pill.innerHTML = '<i class="live-dot"></i> Đang tính giờ'; }
+        if (liveNote) liveNote.innerHTML = '<i class="live-dot"></i> Đang tự động tính giờ • Điền đủ trước khi nộp';
+      } else {
+        if (pill) { pill.className = "timer-status-pill paused"; pill.innerHTML = "⏸ Đang tạm dừng"; }
+        if (liveNote) liveNote.textContent = "Bắt buộc điền đủ trước khi nộp bài";
+      }
+
+      const label = timerId ? "Tạm dừng" : (remainingSec < TOTAL_DURATION_SEC ? "Tiếp tục" : "Bắt đầu tính giờ");
+      const b1 = document.getElementById("btnTimerToggle");
+      if (b1) b1.textContent = label;
+      if (drawerBtn) drawerBtn.textContent = label;
+      updateLeaveBadgeUI();
+    }
+
+    function syncClockFromRealTime() {
+      if (!timerId || !endTimeMs || submitted || currentMode === "gv") return;
+      const rem = Math.max(0, Math.ceil((endTimeMs - Date.now()) / 1000));
+      remainingSec = rem;
+      updateTimerUI();
+
+      if (rem <= 600 && rem > 300 && !warned10) {
+        warned10 = true;
+        showToast("⏰ Còn 10 phút làm bài! Hãy rà soát lại các câu đã đánh dấu.", "warn");
+      } else if (rem <= 300 && rem > 0 && !warned5) {
+        warned5 = true;
+        showToast("⚠ Còn 5 phút nữa sẽ tự động nộp bài! Kiểm tra thông tin thí sinh.", "danger");
+      }
+
+      if (rem <= 0) {
+        pauseTimerInternal();
+        showToast(`Hết thời gian ${EXAM.meta.durationMinutes} phút! Hệ thống đang tự động chấm điểm...`, "danger");
+        submitExam(true);
+      }
+    }
+
+    function startTimer() {
+      if (timerId || submitted || currentMode === "gv") return;
+      timerRunning = true;
+      if (!endTimeMs || endTimeMs <= Date.now()) {
+        endTimeMs = Date.now() + remainingSec * 1000;
+      }
+      saveState();
+      syncClockFromRealTime();
+      timerId = setInterval(() => {
+        syncClockFromRealTime();
+        if (remainingSec % 5 === 0) saveState();
+      }, 1000);
+      updateTimerControlsUI();
+    }
+
+    function pauseTimerInternal() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+      if (endTimeMs && !submitted) {
+        remainingSec = Math.max(0, Math.ceil((endTimeMs - Date.now()) / 1000));
+      }
+      endTimeMs = null;
+      updateTimerControlsUI();
+    }
+
+    function toggleTimer() {
+      if (submitted || currentMode === "gv" || !EXAM_CONFIG.allowPause) return;
+      if (timerId) {
+        timerRunning = false;
+        pauseTimerInternal();
+        saveState();
+      } else {
+        startTimer();
+      }
+    }
+
+    function onDockTimerClick() {
+      if (EXAM_CONFIG.allowPause && !submitted && currentMode !== "gv") {
+        toggleTimer();
+      } else {
+        openMobileDrawer();
+      }
+    }
+
+    // ===== ZERO-LAG TARGETED INTERACTION HANDLERS =====
+    function selectP1(qid, idx) {
+      if (submitted || currentMode === "gv") return;
+      if (!timerId) startTimer();
+      userAns.p1[qid] = idx;
+      const card = document.getElementById("card-" + qid);
+      if (card) {
+        card.querySelectorAll(".mcq-opt").forEach((btn, i) => {
+          btn.classList.toggle("selected", i === idx);
+        });
+      }
+      saveState();
+      updateProgressAndNav();
+    }
+
+    function selectP2(qid, subIdx, val) {
+      if (submitted || currentMode === "gv") return;
+      if (!timerId) startTimer();
+      if (!userAns.p2[qid]) userAns.p2[qid] = [null, null, null, null];
+      userAns.p2[qid][subIdx] = val;
+      const row = document.getElementById(`tf-row-${qid}-${subIdx}`);
+      if (row) {
+        const btns = row.querySelectorAll(".tf-btn");
+        if (btns[0]) btns[0].classList.toggle("sel-t", val === true);
+        if (btns[1]) btns[1].classList.toggle("sel-f", val === false);
+      }
+      saveState();
+      updateProgressAndNav();
+    }
+
+    function inputP3(qid, val) {
+      if (submitted || currentMode === "gv") return;
+      if (!timerId && val.trim().length > 0) startTimer();
+      userAns.p3[qid] = val;
+      saveState();
+      updateProgressAndNav();
+    }
+
+    function toggleFlag(qid) {
+      if (submitted || currentMode === "gv") return;
+      flagged[qid] = !flagged[qid];
+      if (!flagged[qid]) delete flagged[qid];
+      const card = document.getElementById("card-" + qid);
+      if (card) {
+        card.classList.toggle("is-flagged", !!flagged[qid]);
+        const btn = card.querySelector(".btn-flag");
+        if (btn) {
+          btn.classList.toggle("active", !!flagged[qid]);
+          btn.textContent = flagged[qid] ? "⚑ Đã đánh dấu" : "⚑ Đánh dấu";
+        }
+      }
+      saveState();
+      updateProgressAndNav();
+    }
+
+    function isQuestionAnswered(part, qid) {
+      if (part === 1) return userAns.p1[qid] !== undefined;
+      if (part === 2) {
+        const arr = userAns.p2[qid];
+        return Array.isArray(arr) && arr.every(v => v === true || v === false);
+      }
+      if (part === 3) return (userAns.p3[qid] || "").trim().length > 0;
+      return false;
+    }
+
+    function countAnswered() {
+      let c = 0;
+      EXAM.part1.forEach(q => { if (isQuestionAnswered(1, q.id)) c++; });
+      EXAM.part2.forEach(q => { if (isQuestionAnswered(2, q.id)) c++; });
+      EXAM.part3.forEach(q => { if (isQuestionAnswered(3, q.id)) c++; });
+      return c;
+    }
+
+    function countFlagged() {
+      return Object.keys(flagged).filter(k => flagged[k]).length;
+    }
+
+    function evaluateExam() {
+      const KEY = getAnswerKey();
+      let p1Score = 0, p1Right = 0;
+      let p2Score = 0, p2Full = 0, p2SubRight = 0;
+      const p2PerQ = [];
+      let p3Score = 0, p3Right = 0;
+      const statusMap = {};
+
+      EXAM.part1.forEach(q => {
+        const ok = userAns.p1[q.id] === KEY[q.id].ans;
+        if (ok) { p1Score += 0.25; p1Right++; }
+        statusMap[q.id] = { state: ok ? "ok" : "bad", score: ok ? 0.25 : 0, max: 0.25 };
+      });
+
+      EXAM.part2.forEach(q => {
+        const ans = KEY[q.id].ans;
+        const u = userAns.p2[q.id] || [null, null, null, null];
+        let sub = 0;
+        for (let i = 0; i < 4; i++) {
+          if (u[i] === ans[i]) sub++;
+        }
+        p2SubRight += sub;
+        if (sub === 4) p2Full++;
+        p2PerQ.push(`${sub}/${ans.length}`);
+        const sc = scorePart2ItemCount(sub);
+        p2Score += sc;
+        const st = sub === 4 ? "ok" : (sub === 0 ? "bad" : "partial");
+        statusMap[q.id] = { state: st, subRight: sub, score: sc, max: 1.0 };
+      });
+
+      EXAM.part3.forEach(q => {
+        const ok = normalizeNum(userAns.p3[q.id] || "") === normalizeNum(KEY[q.id].ans);
+        if (ok) { p3Score += 0.5; p3Right++; }
+        statusMap[q.id] = { state: ok ? "ok" : "bad", score: ok ? 0.5 : 0, max: 0.5 };
+      });
+
+      const total = +(p1Score + p2Score + p3Score).toFixed(2);
+      const p2BreakdownText = p2PerQ.join("; ");
+      return { total, p1Score, p1Right, p2Score, p2Full, p2SubRight, p2BreakdownText, p3Score, p3Right, statusMap };
+    }
+
+    // V6: Phần III dùng dấu chấm phẩy ";" ngăn cách giữa các câu và chuẩn hóa số thập phân (dấu chấm/phẩy về dấu phẩy)
+    function buildAnswersCompactString() {
+      const letters = ["A", "B", "C", "D"];
+      const s1 = EXAM.part1.map(q => {
+        const v = userAns.p1[q.id];
+        return `${q.num}${v !== undefined ? letters[v] : "-"}`;
+      }).join(",");
+      const s2 = EXAM.part2.map(q => {
+        const arr = userAns.p2[q.id] || [null, null, null, null];
+        const bits = arr.map(v => v === true ? "Đ" : (v === false ? "S" : "-")).join("");
+        return `${q.num}:${bits}`;
+      }).join(",");
+      const s3 = EXAM.part3.map(q => {
+        const v = normalizeNum(userAns.p3[q.id] || "") || "-";
+        return `${q.num}:${v}`;
+      }).join(";");
+      return `I[${s1}] | II[${s2}] | III[${s3}]`;
+    }
+
+    function validateStudentInfo() {
+      if (!EXAM_CONFIG.requireStudentInfo) return true;
+      const fields = [
+        { id: "stuName", label: "Họ và tên" },
+        { id: "stuClass", label: "Lớp" },
+        { id: "stuSchool", label: "Trường" }
+      ];
+      const missing = [];
+      let firstEl = null;
+      fields.forEach(f => {
+        const el = document.getElementById(f.id);
+        const val = (el.value || "").trim();
+        if (!val) {
+          el.classList.add("input-error");
+          missing.push(f.label);
+          if (!firstEl) firstEl = el;
+        } else {
+          el.classList.remove("input-error");
+        }
+      });
+      const errBox = document.getElementById("stuInfoError");
+      if (missing.length > 0) {
+        errBox.textContent = `Vui lòng nhập đầy đủ: ${missing.join(", ")} trước khi nộp bài.`;
+        errBox.classList.remove("hidden");
+        document.getElementById("studentInfoCard").scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => { if (firstEl) firstEl.focus(); }, 350);
+        return false;
+      }
+      errBox.classList.add("hidden");
+      return true;
+    }
+
+    async function sendScoreToGoogleSheet(record, attempt = 1) {
+      const url = (EXAM_CONFIG.sheetWebhookUrl || "").trim();
+      if (!url) {
+        syncState = "unconfigured";
+        updateSyncBannerUI();
+        return;
+      }
+      syncState = "sending";
+      updateSyncBannerUI();
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(record)
+        });
+        if (res.ok || res.type === "opaque") {
+          syncState = "ok";
+        } else {
+          throw new Error("HTTP " + res.status);
+        }
+      } catch (e1) {
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record)
+          });
+          syncState = "ok";
+        } catch (e2) {
+          if (attempt < 2) {
+            setTimeout(() => sendScoreToGoogleSheet(record, attempt + 1), 2200);
+            return;
+          }
+          syncState = "error";
+        }
+      }
+      updateSyncBannerUI();
+    }
+
+    function updateSyncBannerUI() {
+      const bar = document.getElementById("syncStatusBar");
+      if (!bar) return;
+      bar.className = "sync-status-bar";
+      if (syncState === "unconfigured") {
+        bar.innerHTML = `<span>📸 Chụp màn hình phiếu điểm này nộp cho giáo viên</span>`;
+      } else if (syncState === "sending") {
+        bar.innerHTML = `<span>⏳ Đang tự động gửi điểm về bảng tính giáo viên...</span>`;
+      } else if (syncState === "ok") {
+        bar.classList.add("sync-ok");
+        bar.innerHTML = `<span>✓ Đã lưu điểm tự động lên Google Sheets</span>`;
+      } else if (syncState === "error") {
+        bar.classList.add("sync-err");
+        bar.innerHTML = `<span>⚠ Gửi tự động chưa thành công (kiểm tra mạng)</span><button type="button" class="btn-retry-sync" onclick="retrySendScore()">Gửi lại</button>`;
+      }
+      // Cập nhật lại ảnh phiếu điểm nếu modal chụp ảnh đang mở
+      if (!document.getElementById("shotModal").classList.contains("hidden")) {
+        refreshShotModalImage();
+      }
+    }
+
+    function retrySendScore() {
+      if (lastSubmissionRecord) sendScoreToGoogleSheet(lastSubmissionRecord, 1);
+    }
+
+    // ===== V6: HIGH-DPI PNG SCORE CARD GENERATOR (100% OFFLINE CANVAS) =====
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function truncateText(ctx, text, maxW) {
+      const s = String(text || "");
+      if (ctx.measureText(s).width <= maxW) return s;
+      let cut = s;
+      while (cut.length > 1 && ctx.measureText(cut + "…").width > maxW) {
+        cut = cut.slice(0, -1);
+      }
+      return cut + "…";
+    }
+
+    function generateScoreCardDataUrl() {
+      if (!lastSubmissionRecord) return "";
+      const r = lastSubmissionRecord;
+      const gm = getGradeMeta(r.totalScoreNum);
+      const W = 900;
+      const H = 980;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+
+      // Outer gradient card background
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(0.45, "#1e3a8a");
+      grad.addColorStop(1, "#0369a1");
+      drawRoundRect(ctx, 0, 0, W, H, 36);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle glow top-right
+      const rad = ctx.createRadialGradient(W - 90, 90, 10, W - 90, 90, 260);
+      rad.addColorStop(0, "rgba(56, 189, 248, 0.28)");
+      rad.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle inner border
+      drawRoundRect(ctx, 3, 3, W - 6, H - 6, 34);
+      ctx.strokeStyle = "rgba(255,255,255,0.24)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      const padX = 48;
+      // Header bar
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.textAlign = "left";
+      ctx.fillText(EXAM.meta.author ? `${EXAM.meta.org} • ${EXAM.meta.author}` : EXAM.meta.org, padX, 66);
+
+      // Exam pill
+      const pillText = `${EXAM.meta.paperName} • MÃ ${EXAM.meta.code}`;
+      ctx.font = `800 21px ${fontFamily}`;
+      const pillW = ctx.measureText(pillText).width + 36;
+      drawRoundRect(ctx, W - padX - pillW, 38, pillW, 42, 21);
+      ctx.fillStyle = "rgba(255,255,255,0.18)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.34)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.fillText(pillText, W - padX - pillW / 2, 66);
+
+      // Divider
+      ctx.beginPath();
+      ctx.moveTo(padX, 98);
+      ctx.lineTo(W - padX, 98);
+      ctx.strokeStyle = "rgba(255,255,255,0.20)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Title
+      ctx.fillStyle = "rgba(224,242,254,0.92)";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.textAlign = "left";
+      ctx.fillText("PHIẾU KẾT QUẢ BÀI THI TRỰC TUYẾN – MÔN TOÁN", padX, 140);
+
+      // Big Score
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 108px ${fontFamily}`;
+      ctx.fillText(r.totalScore, padX, 248);
+      const scoreW = ctx.measureText(r.totalScore).width;
+      ctx.fillStyle = "rgba(255,255,255,0.82)";
+      ctx.font = `600 36px ${fontFamily}`;
+      ctx.fillText("/ 10,00 điểm", padX + scoreW + 14, 242);
+
+      // Grade chip on right
+      let chipBg = "#fde68a", chipFg = "#78350f";
+      if (gm.cls === "good") { chipBg = "#bbf7d0"; chipFg = "#14532d"; }
+      else if (gm.cls === "low") { chipBg = "#fecaca"; chipFg = "#7f1d1d"; }
+      ctx.font = `800 28px ${fontFamily}`;
+      const chipW = ctx.measureText(gm.label).width + 52;
+      drawRoundRect(ctx, W - padX - chipW, 174, chipW, 54, 27);
+      ctx.fillStyle = chipBg;
+      ctx.fill();
+      ctx.fillStyle = chipFg;
+      ctx.textAlign = "center";
+      ctx.fillText(gm.label, W - padX - chipW / 2, 211);
+
+      ctx.fillStyle = "rgba(255,255,255,0.86)";
+      ctx.font = `600 23px ${fontFamily}`;
+      ctx.textAlign = "right";
+      ctx.fillText(`Lượt làm: Lần ${r.attemptNo}`, W - padX, 258);
+
+      // Student Info Card
+      const boxY = 286;
+      const boxH = 224;
+      drawRoundRect(ctx, padX, boxY, W - padX * 2, boxH, 20);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.34)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      // Row 1: Full Name
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Thí sinh:", padX + 26, boxY + 52);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `800 30px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, r.studentName, W - padX * 2 - 170), padX + 142, boxY + 52);
+
+      // Divider inside student box
+      ctx.beginPath();
+      ctx.moveTo(padX + 24, boxY + 76);
+      ctx.lineTo(W - padX - 24, boxY + 76);
+      ctx.strokeStyle = "rgba(255,255,255,0.14)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Row 2: Class & School
+      const col2X = padX + 340;
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Lớp:", padX + 26, boxY + 126);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, r.studentClass, 230), padX + 92, boxY + 126);
+
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Trường:", col2X, boxY + 126);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, r.studentSchool, W - padX - col2X - 125), col2X + 104, boxY + 126);
+
+      // Row 3: Duration & Leave count
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Thời gian:", padX + 26, boxY + 184);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 26px ${fontFamily}`;
+      ctx.fillText(r.durationText, padX + 150, boxY + 184);
+
+      ctx.fillStyle = "rgba(255,255,255,0.74)";
+      ctx.font = `600 24px ${fontFamily}`;
+      ctx.fillText("Rời màn hình:", col2X, boxY + 184);
+      ctx.fillStyle = r.leaveCount > 0 ? "#fde68a" : "#bbf7d0";
+      ctx.font = `800 26px ${fontFamily}`;
+      ctx.fillText(truncateText(ctx, formatLeaveCompact(r.leaveCount, r.leaveTotalSec), W - padX - col2X - 185), col2X + 170, boxY + 184);
+
+      // 3-Part Breakdown Box
+      const bdY = 536;
+      const bdH = 224;
+      drawRoundRect(ctx, padX, bdY, W - padX * 2, bdH, 20);
+      ctx.fillStyle = "rgba(255,255,255,0.13)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const rows = [
+        ["Phần I (Trắc nghiệm)", `${r.p1Right} câu   •   ${r.p1Score} đ`],
+        ["Phần II (Đúng / Sai)", `${r.p2Summary}   •   ${r.p2Score} đ`],
+        ["Phần III (Trả lời ngắn)", `${r.p3Right} câu   •   ${r.p3Score} đ`]
+      ];
+      rows.forEach((row, idx) => {
+        const ry = bdY + 49 + idx * 74;
+        if (idx > 0) {
+          ctx.beginPath();
+          ctx.moveTo(padX + 24, bdY + idx * 74 + 2);
+          ctx.lineTo(W - padX - 24, bdY + idx * 74 + 2);
+          ctx.strokeStyle = "rgba(255,255,255,0.16)";
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+        }
+        ctx.textAlign = "left";
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = `600 25px ${fontFamily}`;
+        ctx.fillText(row[0], padX + 26, ry);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `800 27px ${fontFamily}`;
+        ctx.fillText(row[1], W - padX - 26, ry);
+      });
+
+      // Audit Footer
+      ctx.beginPath();
+      ctx.setLineDash([8, 6]);
+      ctx.moveTo(padX, 796);
+      ctx.lineTo(W - padX, 796);
+      ctx.strokeStyle = "rgba(255,255,255,0.28)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "rgba(255,255,255,0.90)";
+      ctx.font = `600 23px ${fontFamily}`;
+      ctx.fillText(`Nộp lúc: ${r.timestamp}`, padX, 842);
+
+      const codeTxt = `Mã xác nhận: ${r.verifyCode}`;
+      ctx.textAlign = "right";
+      ctx.font = `700 23px ui-monospace, Menlo, Consolas, monospace`;
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillText(codeTxt, W - padX, 842);
+
+      // Sync Status Pill at bottom
+      const stY = 876;
+      drawRoundRect(ctx, padX, stY, W - padX * 2, 58, 14);
+      if (syncState === "ok") {
+        ctx.fillStyle = "rgba(22, 163, 74, 0.36)";
+        ctx.strokeStyle = "rgba(134, 239, 172, 0.65)";
+      } else if (syncState === "error") {
+        ctx.fillStyle = "rgba(220, 38, 38, 0.36)";
+        ctx.strokeStyle = "rgba(252, 165, 165, 0.65)";
+      } else {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      }
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      let statusLabel = `Phiếu kết quả chính thức – ${EXAM.meta.paperName} (Mã ${EXAM.meta.code})`;
+      if (syncState === "ok") statusLabel = "✓ Đã ghi nhận điểm tự động lên Google Sheets của giáo viên";
+      else if (syncState === "sending") statusLabel = "⏳ Đang đồng bộ điểm lên Google Sheets của giáo viên...";
+      else if (syncState === "error") statusLabel = "⚠ Chưa đồng bộ được mạng – Hãy gửi ảnh này cho giáo viên";
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.fillText(statusLabel, W / 2, stY + 37);
+
+      return canvas.toDataURL("image/png");
+    }
+
+    function refreshShotModalImage() {
+      lastShotDataUrl = generateScoreCardDataUrl();
+      const img = document.getElementById("shotPngPreview");
+      if (img && lastShotDataUrl) img.src = lastShotDataUrl;
+    }
+
+    function openShotModal() {
+      if (!lastSubmissionRecord) return;
+      refreshShotModalImage();
+      document.getElementById("shotModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeShotModal() {
+      document.getElementById("shotModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function downloadScorePng() {
+      if (!lastSubmissionRecord) return;
+      if (!lastShotDataUrl) refreshShotModalImage();
+      try {
+        const safeName = (lastSubmissionRecord.studentName || "ThiSinh")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "ThiSinh";
+        const a = document.createElement("a");
+        a.href = lastShotDataUrl;
+        a.download = `KetQua_DE${EXAM.meta.code}_${safeName}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("✓ Đã tải ảnh phiếu điểm! Nếu trình duyệt Zalo chặn tải, hãy nhấn giữ vào ảnh để Lưu.", "ok");
+      } catch (e) {
+        showToast("Hãy nhấn giữ trực tiếp vào ảnh để Lưu vào máy hoặc chụp màn hình.", "warn");
+      }
+    }
+
+    function copyResultText() {
+      if (!lastSubmissionRecord) return;
+      const r = lastSubmissionRecord;
+      const txt = [
+        `KẾT QUẢ ${r.paperName} (MÃ ${r.examCode}) – MÔN TOÁN`,
+        `Thí sinh: ${r.studentName} | Lớp: ${r.studentClass} | Trường: ${r.studentSchool}`,
+        `Điểm tổng: ${r.totalScore}/10 (P.I: ${r.p1Right} • ${r.p1Score} đ | P.II: ${r.p2Summary} • ${r.p2Score} đ | P.III: ${r.p3Right} • ${r.p3Score} đ)`,
+        `Thời gian làm: ${r.durationText} | Lượt làm: Lần ${r.attemptNo} | Rời màn hình: ${r.leaveSummary}`,
+        `Nộp lúc: ${r.timestamp} | Mã xác nhận: ${r.verifyCode}`
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast("✓ Đã sao chép phiếu điểm! Có thể dán gửi vào nhóm Zalo.", "ok");
+        }).catch(() => {
+          prompt("Sao chép nội dung dưới đây:", txt);
+        });
+      } else {
+        prompt("Sao chép nội dung dưới đây:", txt);
+      }
+    }
+
+    function submitExam(auto = false) {
+      if (submitted || currentMode === "gv") return;
+      closeMobileDrawer();
+      if (!auto && !validateStudentInfo()) return;
+
+      const done = countAnswered();
+      const flagCnt = countFlagged();
+      if (!auto) {
+        const notes = [];
+        if (done < 22) notes.push(`mới hoàn thành ${done}/22 câu`);
+        if (flagCnt > 0) notes.push(`còn ${flagCnt} câu đang đánh dấu phân vân`);
+        const promptMsg = notes.length > 0
+          ? `Bạn ${notes.join(" và ")}. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`
+          : `Bạn đã hoàn thành 22/22 câu. Xác nhận nộp bài và chấm điểm?`;
+        if (!confirm(promptMsg)) return;
+      }
+
+      if (hiddenAtMs) {
+        leaveTotalSec += Math.max(1, Math.round((Date.now() - hiddenAtMs) / 1000));
+        hiddenAtMs = null;
+      }
+      if (endTimeMs) {
+        remainingSec = Math.max(0, Math.ceil((endTimeMs - Date.now()) / 1000));
+      }
+      submitted = true;
+      timerRunning = false;
+      wrongOnlyMode = false;
+      pauseTimerInternal();
+      try { localStorage.removeItem(EXAM_CONFIG.storageKey); } catch (e) {}
+
+      const now = new Date();
+      const attemptNo = incrementAttemptCount();
+      const evalRes = evaluateExam();
+      const stuName = (document.getElementById("stuName").value || "").trim() || "Thí sinh tự do";
+      const stuClass = (document.getElementById("stuClass").value || "").trim() || "—";
+      const stuSchool = (document.getElementById("stuSchool").value || "").trim() || "—";
+      const usedSec = Math.min(TOTAL_DURATION_SEC, Math.max(1, TOTAL_DURATION_SEC - remainingSec));
+      const usedMin = Math.floor(usedSec / 60);
+      const usedRem = usedSec % 60;
+      const submittedAt = formatDateTimeVN(now);
+      const answersDetail = buildAnswersCompactString();
+      const verifyCode = computeVerifyCode(`${stuName}|${stuClass}|${evalRes.total}|${submittedAt}|${answersDetail}`);
+      const leaveSummary = formatLeaveSummary(leaveCount, leaveTotalSec);
+
+      lastSubmissionRecord = {
+        timestamp: submittedAt,
+        examCode: EXAM.meta.code,
+        paperName: EXAM.meta.paperName,
+        attemptNo,
+        verifyCode,
+        leaveCount,
+        leaveTotalSec,
+        leaveSummary,
+        studentName: stuName,
+        studentClass: stuClass,
+        studentSchool: stuSchool,
+        durationText: `${usedMin} phút ${usedRem} giây`,
+        durationCompact: formatDurationCompact(usedSec),
+        durationSec: usedSec,
+        totalScore: formatScore(evalRes.total),
+        totalScoreNum: evalRes.total,
+        p1Right: `${evalRes.p1Right}/12`,
+        p1Score: formatScore(evalRes.p1Score),
+        p2Summary: evalRes.p2BreakdownText,
+        p2Score: formatScore(evalRes.p2Score),
+        p3Right: `${evalRes.p3Right}/6`,
+        p3Score: formatScore(evalRes.p3Score),
+        answersDetail
+      };
+
+      ["stuName", "stuClass", "stuSchool"].forEach(id => { document.getElementById(id).disabled = true; });
+      document.getElementById("btnSubmit").disabled = true;
+      document.getElementById("btnSubmit").textContent = "Đã nộp bài";
+      document.getElementById("dockSubmitBtn").textContent = "Xem điểm";
+
+      updateTimerUI();
+      updateTimerControlsUI();
+      renderAll(evalRes);
+      sendScoreToGoogleSheet(lastSubmissionRecord, 1);
+      document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function resetExam() {
+      if (currentMode === "gv") return;
+      const msg = submitted
+        ? `Bạn muốn làm lại đề từ đầu? Đồng hồ ${EXAM.meta.durationMinutes} phút sẽ tự động tính lại cho lượt mới.`
+        : "Bạn có chắc muốn xóa hết đáp án đang chọn để làm lại từ đầu?";
+      if (!confirm(msg)) return;
+      closeShotModal();
+      submitted = false;
+      timerRunning = false;
+      wrongOnlyMode = false;
+      lastSubmissionRecord = null;
+      lastShotDataUrl = "";
+      syncState = "idle";
+      warned10 = false;
+      warned5 = false;
+      leaveCount = 0;
+      leaveTotalSec = 0;
+      hiddenAtMs = null;
+      pauseTimerInternal();
+      remainingSec = TOTAL_DURATION_SEC;
+      endTimeMs = null;
+      userAns = { p1: {}, p2: {}, p3: {} };
+      flagged = {};
+      try { localStorage.removeItem(EXAM_CONFIG.storageKey); } catch (e) {}
+      ["stuName", "stuClass", "stuSchool"].forEach(id => {
+        const el = document.getElementById(id);
+        el.disabled = false;
+        el.classList.remove("input-error");
+      });
+      document.getElementById("stuInfoError").classList.add("hidden");
+      document.getElementById("btnSubmit").disabled = false;
+      document.getElementById("btnSubmit").textContent = "Nộp bài & Chấm điểm";
+      document.getElementById("dockSubmitBtn").textContent = "Nộp bài";
+      document.getElementById("resultSection").classList.add("hidden");
+      updateTimerUI();
+      renderAll();
+      if (EXAM_CONFIG.autoStartTimer) startTimer();
+      else updateTimerControlsUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function onDockPrimaryAction() {
+      if (submitted) {
+        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        submitExam();
+      }
+    }
+
+    function openMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeMobileDrawer() {
+      document.getElementById("mobileDrawer").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function jumpToQuestion(qid) {
+      closeMobileDrawer();
+      const el = document.getElementById("card-" + qid);
+      if (el) {
+        if (el.classList.contains("hidden")) {
+          toggleWrongOnlyFilter(false);
+        }
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function toggleSol(qid, btn) {
+      const box = document.getElementById("sol-" + qid);
+      if (!box) return;
+      const willShow = box.classList.contains("hidden");
+      box.classList.toggle("hidden", !willShow);
+      btn.textContent = willShow ? "Ẩn lời giải" : "Xem lời giải";
+      if (willShow) renderMathIn(box);
+    }
+
+    function expandAllSubmittedSolutions() {
+      const boxes = Array.from(document.querySelectorAll(".solution-box"));
+      const anyHidden = boxes.some(b => b.classList.contains("hidden"));
+      boxes.forEach(el => el.classList.toggle("hidden", !anyHidden));
+      document.querySelectorAll(".btn-sol-toggle").forEach(b => b.textContent = anyHidden ? "Ẩn lời giải" : "Xem lời giải");
+      const btn = document.getElementById("btnExpandAllSol");
+      if (btn) btn.textContent = anyHidden ? "Thu gọn lời giải" : "Mở toàn bộ lời giải";
+      if (anyHidden) renderMathNow();
+    }
+
+    function toggleWrongOnlyFilter(forceVal) {
+      wrongOnlyMode = (typeof forceVal === "boolean") ? forceVal : !wrongOnlyMode;
+      const btn = document.getElementById("btnWrongOnly");
+      if (btn) {
+        btn.classList.toggle("active-filter", wrongOnlyMode);
+        btn.textContent = wrongOnlyMode ? "Đang lọc: Câu sai / chưa trọn" : "Chỉ xem câu sai";
+      }
+      document.querySelectorAll(".q-card").forEach(card => {
+        const hide = wrongOnlyMode && card.classList.contains("is-correct");
+        card.classList.toggle("hidden", hide);
+      });
+    }
+
+    function getGradeMeta(score) {
+      if (score >= 9.0) return { label: "Xuất sắc", cls: "good" };
+      if (score >= 8.0) return { label: "Giỏi", cls: "good" };
+      if (score >= 6.5) return { label: "Khá", cls: "mid" };
+      if (score >= 5.0) return { label: "Đạt yêu cầu", cls: "mid" };
+      return { label: "Cần cố gắng thêm", cls: "low" };
+    }
+
+    function renderPromptBlock(q) {
+      if (q.media && q.mediaPos === "side") {
+        return `<div class="q-body-side"><div class="q-prompt">${q.prompt}</div><div class="q-media">${q.media}</div></div>`;
+      }
+      return `<div class="q-prompt">${q.prompt}</div>${q.media ? `<div class="center-media">${q.media}</div>` : ""}`;
+    }
+
+    function renderAll(preEval = null) {
+      const reveal = (currentMode === "gv") || submitted;
+      const KEY = reveal ? getAnswerKey() : null;
+      const evalRes = preEval || (submitted ? evaluateExam() : null);
+      const letters = ["A", "B", "C", "D"];
+
+      // V6 Mobile-Optimized Screenshot Result Card
+      const resSec = document.getElementById("resultSection");
+      if (submitted && currentMode !== "gv" && lastSubmissionRecord) {
+        const r = lastSubmissionRecord;
+        const gm = getGradeMeta(evalRes.total);
+        const leaveCompact = formatLeaveCompact(r.leaveCount, r.leaveTotalSec);
+        const leaveCell = EXAM_CONFIG.trackTabLeave
+          ? `<div class="shot-kv"><span>Rời MH:</span><strong class="${r.leaveCount > 0 ? "leave-warn-pill" : ""}">${leaveCompact}</strong></div>`
+          : `<div class="shot-kv"><span>Lượt làm:</span><strong>Lần ${r.attemptNo}</strong></div>`;
+        resSec.innerHTML = `
+          <div id="scoreShotCard" class="score-shot-card">
+            <div class="shot-top-bar">
+              <span class="shot-org">${EXAM.meta.author ? `${EXAM.meta.org} • ${EXAM.meta.author}` : EXAM.meta.org}</span>
+              <span class="shot-code-pill">${EXAM.meta.paperName} • MÃ ${EXAM.meta.code}</span>
+            </div>
+            <div class="shot-hero">
+              <div class="shot-score-block">
+                <span class="score-big">${r.totalScore}</span>
+                <span class="score-max">/ 10,00 đ</span>
+              </div>
+              <div class="shot-hero-right">
+                <span class="grade-chip ${gm.cls}">${gm.label}</span>
+                <span class="shot-attempt-sub">Lượt làm: Lần ${r.attemptNo}</span>
+              </div>
+            </div>
+            <div class="shot-student-box">
+              <div class="shot-kv shot-kv-full"><span>Thí sinh:</span><strong>${escapeHtml(r.studentName)}</strong></div>
+              <div class="shot-kv"><span>Lớp:</span><strong>${escapeHtml(r.studentClass)}</strong></div>
+              <div class="shot-kv"><span>Trường:</span><strong>${escapeHtml(r.studentSchool)}</strong></div>
+              <div class="shot-kv"><span>Thời gian:</span><strong>${r.durationCompact}</strong></div>
+              ${leaveCell}
+            </div>
+            <div class="shot-breakdown">
+              <div class="rb-box"><span class="rb-lbl">Phần I (TN)</span><span class="rb-val">${r.p1Right} câu • ${r.p1Score} đ</span></div>
+              <div class="rb-box"><span class="rb-lbl">Phần II (Đ/S)</span><span class="rb-val">${r.p2Summary} • ${r.p2Score} đ</span></div>
+              <div class="rb-box"><span class="rb-lbl">Phần III (TLN)</span><span class="rb-val">${r.p3Right} câu • ${r.p3Score} đ</span></div>
+            </div>
+            <div class="shot-audit-strip">
+              <span>Nộp lúc: <strong>${r.timestamp}</strong></span>
+              <span>Mã: <strong class="verify-code">${r.verifyCode}</strong></span>
+            </div>
+            <div id="syncStatusBar" class="sync-status-bar"></div>
+          </div>
+          <div class="result-actions-bar">
+            <button type="button" class="btn btn-shot-primary" onclick="openShotModal()">📸 Phóng to chụp ảnh / Lưu ảnh phiếu điểm</button>
+            <button type="button" id="btnExpandAllSol" class="btn btn-outline" onclick="expandAllSubmittedSolutions()">Mở toàn bộ lời giải</button>
+            <button type="button" id="btnWrongOnly" class="btn btn-outline" onclick="toggleWrongOnlyFilter()">Chỉ xem câu sai</button>
+            <button type="button" class="btn btn-outline" onclick="copyResultText()">Sao chép kết quả</button>
+            <button type="button" class="btn btn-danger-outline" style="margin-top:0;width:auto;" onclick="resetExam()">Làm lại lượt mới</button>
+          </div>
+        `;
+        resSec.classList.remove("hidden");
+        updateSyncBannerUI();
+      } else {
+        resSec.classList.add("hidden");
+      }
+
+      let html = "";
+
+      const makeFlagBtn = (qid) => {
+        if (submitted || currentMode === "gv") return "";
+        const isF = !!flagged[qid];
+        return `<button type="button" class="btn-flag ${isF ? "active" : ""}" onclick="toggleFlag('${qid}')">${isF ? "⚑ Đã đánh dấu" : "⚑ Đánh dấu"}</button>`;
+      };
+
+      // ===== PART I =====
+      html += `<div class="part-header"><h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h2><p>Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi thí sinh chỉ chọn một phương án (0,25 điểm/câu).</p></div>`;
+      EXAM.part1.forEach(q => {
+        const st = evalRes ? evalRes.statusMap[q.id] : null;
+        const cardCls = st
+          ? (st.state === "ok" ? "is-correct" : "is-wrong")
+          : (flagged[q.id] ? "is-flagged" : "");
+        const statusHtml = st
+          ? `<span class="q-status ${st.state}">${st.state === "ok" ? "Đúng (+0,25 đ)" : "Sai (0 đ)"}</span>`
+          : (currentMode === "gv" ? `<span class="q-status ok">Đáp án: ${letters[KEY[q.id].ans]}</span>` : "");
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = "mcq-opt";
+          if (currentMode === "gv") {
+            if (idx === KEY[q.id].ans) cls += " correct-opt";
+          } else if (submitted) {
+            if (idx === KEY[q.id].ans) cls += " correct-opt";
+            else if (userAns.p1[q.id] === idx) cls += " wrong-opt";
+          } else if (userAns.p1[q.id] === idx) {
+            cls += " selected";
+          }
+          const dis = (submitted || currentMode === "gv") ? "disabled" : "";
+          return `<button type="button" class="${cls}" ${dis} onclick="selectP1('${q.id}', ${idx})">
+            <span class="opt-letter">${letters[idx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join("");
+
+        const solBlock = reveal ? `
+          <div class="q-footer">
+            <button type="button" class="btn-sol-toggle" onclick="toggleSol('${q.id}', this)">${(currentMode === "gv" && allSolutionsVisible) ? "Ẩn lời giải" : "Xem lời giải"}</button>
+          </div>
+          <div id="sol-${q.id}" class="solution-box ${(currentMode === "gv" && allSolutionsVisible) ? "" : "hidden"}">
+            <div class="solution-title">Lời giải chi tiết</div>
+            ${KEY[q.id].sol}
+          </div>` : "";
+
+        html += `<article id="card-${q.id}" class="q-card ${cardCls}">
+          <div class="q-top"><span class="q-num">Câu ${q.num}.</span><div class="q-top-right">${makeFlagBtn(q.id)}${statusHtml}</div></div>
+          ${renderPromptBlock(q)}
+          <div class="mcq-grid">${optsHtml}</div>
+          ${solBlock}
+        </article>`;
+      });
+
+      // ===== PART II =====
+      html += `<div class="part-header"><h2>PHẦN II. Câu trắc nghiệm đúng sai</h2><p>Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai (1 ý: 0,10 đ; 2 ý: 0,25 đ; 3 ý: 0,50 đ; 4 ý: 1,00 đ).</p></div>`;
+      EXAM.part2.forEach(q => {
+        const st = evalRes ? evalRes.statusMap[q.id] : null;
+        const cardCls = st
+          ? (st.state === "ok" ? "is-correct" : (st.state === "partial" ? "is-partial" : "is-wrong"))
+          : (flagged[q.id] ? "is-flagged" : "");
+        const statusHtml = st
+          ? `<span class="q-status ${st.state}">Đúng ${st.subRight}/4 ý (+${formatScore(st.score)} đ)</span>`
+          : (currentMode === "gv" ? `<span class="q-status ok">${KEY[q.id].ans.map((v,i)=>"abcd"[i]+":"+(v?"Đ":"S")).join(" • ")}</span>` : "");
+
+        const uArr = userAns.p2[q.id] || [null, null, null, null];
+        const rowsHtml = q.items.map((txt, idx) => {
+          const lbl = "abcd"[idx] + ")";
+          const dis = (submitted || currentMode === "gv") ? "disabled" : "";
+          let rowCls = "tf-row";
+          let btnT = "tf-btn", btnF = "tf-btn";
+          let keyTag = "";
+
+          if (currentMode === "gv") {
+            const c = KEY[q.id].ans[idx];
+            if (c) btnT += " ans-ok"; else btnF += " ans-ok";
+          } else if (submitted) {
+            const c = KEY[q.id].ans[idx];
+            const u = uArr[idx];
+            if (u === c) {
+              rowCls += " tf-ok";
+              if (c) btnT += " ans-ok"; else btnF += " ans-ok";
+            } else {
+              rowCls += " tf-bad";
+              if (u === true) btnT += " ans-bad";
+              if (u === false) btnF += " ans-bad";
+              keyTag = `<span class="tf-key-tag">Đáp án: ${c ? "Đúng" : "Sai"}</span>`;
+            }
+          } else {
+            if (uArr[idx] === true) btnT += " sel-t";
+            if (uArr[idx] === false) btnF += " sel-f";
+          }
+
+          return `<div id="tf-row-${q.id}-${idx}" class="${rowCls}">
+            <div class="tf-text"><span class="tf-label">${lbl}</span> ${txt}</div>
+            <div class="tf-btns">
+              <button type="button" class="${btnT}" ${dis} onclick="selectP2('${q.id}', ${idx}, true)">Đúng</button>
+              <button type="button" class="${btnF}" ${dis} onclick="selectP2('${q.id}', ${idx}, false)">Sai</button>
+              ${keyTag}
+            </div>
+          </div>`;
+        }).join("");
+
+        const solBlock = reveal ? `
+          <div class="q-footer">
+            <button type="button" class="btn-sol-toggle" onclick="toggleSol('${q.id}', this)">${(currentMode === "gv" && allSolutionsVisible) ? "Ẩn lời giải" : "Xem lời giải"}</button>
+          </div>
+          <div id="sol-${q.id}" class="solution-box ${(currentMode === "gv" && allSolutionsVisible) ? "" : "hidden"}">
+            <div class="solution-title">Lời giải chi tiết</div>
+            ${KEY[q.id].sol}
+          </div>` : "";
+
+        html += `<article id="card-${q.id}" class="q-card ${cardCls}">
+          <div class="q-top"><span class="q-num">Câu ${q.num}.</span><div class="q-top-right">${makeFlagBtn(q.id)}${statusHtml}</div></div>
+          ${renderPromptBlock(q)}
+          <div class="tf-list">${rowsHtml}</div>
+          ${solBlock}
+        </article>`;
+      });
+
+      // ===== PART III =====
+      html += `<div class="part-header"><h2>PHẦN III. Câu trắc nghiệm trả lời ngắn</h2><p>Thí sinh trả lời từ câu 1 đến câu 6. Nhập số kết quả (dùng dấu phẩy hoặc dấu chấm cho số thập phân; 0,50 điểm/câu).</p></div>`;
+      EXAM.part3.forEach(q => {
+        const st = evalRes ? evalRes.statusMap[q.id] : null;
+        const cardCls = st
+          ? (st.state === "ok" ? "is-correct" : "is-wrong")
+          : (flagged[q.id] ? "is-flagged" : "");
+        const statusHtml = st
+          ? `<span class="q-status ${st.state}">${st.state === "ok" ? "Đúng (+0,50 đ)" : "Sai (0 đ)"}</span>`
+          : (currentMode === "gv" ? `<span class="q-status ok">Đáp án: ${KEY[q.id].ans}</span>` : "");
+
+        const val = escapeHtml(userAns.p3[q.id] || "");
+        let inputCls = "sa-input";
+        if (st) inputCls += st.state === "ok" ? " sa-ok" : " sa-bad";
+        const dis = (submitted || currentMode === "gv") ? "disabled" : "";
+
+        const saControl = currentMode === "gv"
+          ? `<span class="sa-key-badge">Đáp số: ${KEY[q.id].ans}${q.unit ? " (" + q.unit + ")" : ""}</span>`
+          : `<label class="sa-label" for="in-${q.id}">Đáp án của bạn:</label>
+             <input id="in-${q.id}" type="text" inputmode="decimal" class="${inputCls}" value="${val}" placeholder="Nhập số..." ${dis} oninput="inputP3('${q.id}', this.value)" />
+             ${q.unit ? `<span class="sa-unit">${q.unit}</span>` : ""}
+             ${submitted && st.state !== "ok" ? `<span class="sa-key-badge">Đáp án đúng: ${KEY[q.id].ans}</span>` : ""}`;
+
+        const solBlock = reveal ? `
+          <div class="q-footer">
+            <button type="button" class="btn-sol-toggle" onclick="toggleSol('${q.id}', this)">${(currentMode === "gv" && allSolutionsVisible) ? "Ẩn lời giải" : "Xem lời giải"}</button>
+          </div>
+          <div id="sol-${q.id}" class="solution-box ${(currentMode === "gv" && allSolutionsVisible) ? "" : "hidden"}">
+            <div class="solution-title">Lời giải chi tiết</div>
+            ${KEY[q.id].sol}
+          </div>` : "";
+
+        html += `<article id="card-${q.id}" class="q-card ${cardCls}">
+          <div class="q-top"><span class="q-num">Câu ${q.num}.</span><div class="q-top-right">${makeFlagBtn(q.id)}${statusHtml}</div></div>
+          ${renderPromptBlock(q)}
+          <div class="sa-wrap">${saControl}</div>
+          ${solBlock}
+        </article>`;
+      });
+
+      document.getElementById("examContainer").innerHTML = html;
+      updateProgressAndNav(evalRes);
+      renderMathNow();
+    }
+
+    function updateProgressAndNav(evalRes = null) {
+      const done = countAnswered();
+      const flagCnt = countFlagged();
+      const pct = (done / 22) * 100;
+
+      document.getElementById("progressText").textContent = `${done}/22 câu`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("dockProgress").textContent = `${done}/22 câu`;
+      document.getElementById("drawerProgressText").textContent = `${done}/22 câu`;
+      document.getElementById("drawerProgressFill").style.width = `${pct}%`;
+
+      const showFlags = !submitted && currentMode !== "gv" && flagCnt > 0;
+      const dFlag = document.getElementById("desktopFlagCount");
+      const mFlag = document.getElementById("dockFlagBadge");
+      const drFlag = document.getElementById("drawerFlagCount");
+      if (dFlag) { dFlag.textContent = `⚑ ${flagCnt}`; dFlag.classList.toggle("hidden", !showFlags); }
+      if (mFlag) { mFlag.textContent = `⚑${flagCnt}`; mFlag.classList.toggle("hidden", !showFlags); }
+      if (drFlag) { drFlag.textContent = `⚑ ${flagCnt}`; drFlag.classList.toggle("hidden", !showFlags); }
+
+      const statusMap = evalRes ? evalRes.statusMap : (submitted ? evaluateExam().statusMap : null);
+      const makeDots = (arr, part) => arr.map(q => {
+        let cls = "nav-dot";
+        if (currentMode === "gv") {
+          cls += " done";
+        } else if (statusMap) {
+          cls += " " + statusMap[q.id].state;
+        } else {
+          if (isQuestionAnswered(part, q.id)) cls += " done";
+          if (flagged[q.id]) cls += " flagged";
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion('${q.id}')">${q.num}</button>`;
+      }).join("");
+
+      const navHtml = `
+        <div class="nav-group-lbl">Phần I (1–12)</div>
+        <div class="nav-grid">${makeDots(EXAM.part1, 1)}</div>
+        <div class="nav-group-lbl">Phần II (1–4)</div>
+        <div class="nav-grid">${makeDots(EXAM.part2, 2)}</div>
+        <div class="nav-group-lbl">Phần III (1–6)</div>
+        <div class="nav-grid">${makeDots(EXAM.part3, 3)}</div>
+      `;
+      document.getElementById("navContainer").innerHTML = navHtml;
+      document.getElementById("drawerNavContainer").innerHTML = navHtml;
+    }
+
+    function renderMathIn(el) {
+      if (typeof renderMathInElement === "function" && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+        return true;
+      }
+      return false;
+    }
+
+    function renderMathNow() {
+      renderMathIn(document.getElementById("examContainer"));
+    }
+
+    // Ghi nhận chính xác số lần & tổng thời gian rời màn hình khi HS chuyển tab / ẩn ứng dụng
+    document.addEventListener("visibilitychange", () => {
+      if (submitted || currentMode === "gv") return;
+      if (document.hidden) {
+        if (EXAM_CONFIG.trackTabLeave && timerId) {
+          hiddenAtMs = Date.now();
+          leaveCount++;
+          saveState();
+        }
+      } else {
+        if (hiddenAtMs) {
+          const awaySec = Math.max(1, Math.round((Date.now() - hiddenAtMs) / 1000));
+          leaveTotalSec += awaySec;
+          hiddenAtMs = null;
+          saveState();
+          updateLeaveBadgeUI();
+          if (EXAM_CONFIG.warnOnReturnLeave) {
+            showToast(`⚠ Hệ thống đã ghi nhận lần rời màn hình thứ ${leaveCount} (tổng ${formatDurationShort(leaveTotalSec)}).`, "warn");
+          }
+        }
+        syncClockFromRealTime();
+      }
+    });
+
+    // Cảnh báo nếu lỡ bấm đóng tab / tải lại khi đã chọn đáp án mà chưa nộp
+    window.addEventListener("beforeunload", (e) => {
+      if (!submitted && currentMode !== "gv" && countAnswered() > 0) {
+        saveState();
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const expiredOnLoad = loadState();
+      updateTimerUI();
+      renderAll();
+
+      if (expiredOnLoad && currentMode !== "gv") {
+        showToast("Hết thời gian làm bài ở phiên trước! Đang tự động chấm điểm...", "danger");
+        submitExam(true);
+      } else if (EXAM_CONFIG.autoStartTimer && currentMode !== "gv") {
+        startTimer();
+      } else {
+        updateTimerControlsUI();
+      }
+
+      if (!renderMathIn(document.getElementById("examContainer"))) {
+        let tries = 0;
+        const iv = setInterval(() => {
+          tries++;
+          if (renderMathIn(document.getElementById("examContainer")) || tries > 200) {
+            clearInterval(iv);
+          }
+        }, 200);
+      }
+    });
+  </script>
+</body>
+</html>
